@@ -5,10 +5,12 @@ import {
   breed, crossBrains, DEFAULT_EVOLUTION, Evolution, firstPopulation, mutateBrain, pickParent,
   rank, summarise,
 } from '../src/sim/evolution.ts';
+import { PREDATOR } from '../src/sim/predators.ts';
 import { Rng } from '../src/sim/rng.ts';
 import { INPUTS } from '../src/sim/senses.ts';
-import { HAND_WIRED, RANDOM } from '../src/render/progress.ts';
-import { testBrains, TEST_PREDATORS } from '../src/sim/evaluate.ts';
+import { HAND_WIRED, HUNTER, RANDOM } from '../src/render/progress.ts';
+import { Chaser } from '../src/sim/chaser.ts';
+import { HUNTER_TEST, testBrains, testHunters, TEST_PREDATORS } from '../src/sim/evaluate.ts';
 import { BRAIN_SIZE, clones, handWiredBrain, HIDDEN, randomBrains } from '../src/sim/thinker.ts';
 
 const small = (): Evolution =>
@@ -139,6 +141,52 @@ describe('a run', () => {
   });
 });
 
+describe('hunters that learn', () => {
+  const start = (hunters = 8): Evolution =>
+    Evolution.start(
+      { ...DEFAULT_SETTINGS, creatures: 20, predators: 2 },
+      { ...DEFAULT_EVOLUTION, seconds: 5, hunters },
+    );
+
+  it('breeds new hunters, but never changes their bodies', () => {
+    const run = start();
+    const before = run.hunters!;
+    const record = run.runGeneration();
+    expect(record.hunters!.best).toBeGreaterThanOrEqual(record.hunters!.mean);
+    expect(run.hunters!.size).toBe(8);
+    expect(run.hunters!.brains).not.toEqual(before.brains);
+    expect(new Set(run.hunters!.topSpeeds)).toEqual(new Set([PREDATOR.topSpeed]));
+  }, 30_000);
+
+  it('starts prey exactly as the scripted mode does', () => {
+    const learning = start();
+    const scripted = start(0);
+    expect(learning.population).toEqual(scripted.population);
+    expect(learning.world.settings).toEqual(scripted.world.settings);
+    expect(learning.world.fingerprint()).toBe(scripted.world.fingerprint());
+  });
+
+  it('continues exactly after saving and loading', () => {
+    const original = start();
+    original.runGeneration();
+    const restored = new Evolution(loadRun(saveRun(original.checkpoint())));
+    expect(restored.runGeneration()).toEqual(original.runGeneration());
+    expect(restored.hunters).toEqual(original.hunters);
+  }, 30_000);
+
+  it('needs groups that divide evenly', () => {
+    expect(() => start(7)).toThrow('divide evenly');
+  });
+
+  it('measures skill in the first generation and then every fifth', () => {
+    const run = small();
+    const measured = Array.from({ length: 5 }, () => run.runGeneration())
+      .filter((r) => r.skill !== null)
+      .map((r) => r.generation);
+    expect(measured).toEqual([1, 5]);
+  }, 30_000);
+});
+
 describe('reference lines on the progress chart', () => {
   it('match what the baselines really score', () => {
     const hand = clones(handWiredBrain(), 150);
@@ -147,5 +195,6 @@ describe('reference lines on the progress chart', () => {
     expect(testBrains(hand, TEST_PREDATORS)).toBeCloseTo(HAND_WIRED.hunted, 1);
     expect(testBrains(random)).toBeCloseTo(RANDOM.alone, 1);
     expect(testBrains(random, TEST_PREDATORS)).toBeCloseTo(RANDOM.hunted, 1);
+    expect(testHunters((_, seed) => new Chaser(seed, HUNTER_TEST.hunters))).toBeCloseTo(HUNTER.scripted, 1);
   }, 30_000);
 });

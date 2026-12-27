@@ -45,4 +45,10 @@ Evolution on the same laptop, including the skill test after each generation:
 
 Same laptop, headless Chrome, 1440 × 900 at 2x, 500 evolving creatures and 6 predators: median frame 16.7 ms, 99th percentile 16.8 ms, which is 60 fps. Eight runs of 60 generations, now with a second skill test that includes predators, took 1.1 to 1.3 minutes on 8 processes.
 
+## Phase 2: learning predators
+
+Profiling one co-evolution run (8 generations, one process) showed three avoidable costs: `tanh`, sines and cosines for every ray, and rebuilding the food index when no food had changed. Fixing them, and giving the hunters' scoring worlds food in proportion to their smaller number of prey, took a generation from 2.42 to 1.93 seconds. What remained was mostly the network itself, and about half the work was testing skill rather than evolving. Testing every fifth generation instead of every one cut 8 scripted runs of 60 generations from 1.1 to 0.4 minutes.
+
+Fast-forward with learning hunters, in headless Chromium while other work ran on the same laptop: 15 generations in 12 seconds.
+
 No phone has been measured yet.

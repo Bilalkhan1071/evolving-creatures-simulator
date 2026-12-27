@@ -1,6 +1,16 @@
 import { BODY, ENERGY, WORLD_HEIGHT, WORLD_WIDTH } from '../sim/config.ts';
 import { PREDATOR } from '../sim/predators.ts';
-import { DANGER_WIDTH, FOOD_AT, PREDATOR_AT, RAY_WIDTH, RAYS, VIEW_RANGE, WALL_AT } from '../sim/senses.ts';
+import {
+  DANGER_WIDTH,
+  FOOD_AT,
+  HUNTER_WALL_AT,
+  PREDATOR_AT,
+  PREY_AT,
+  RAY_WIDTH,
+  RAYS,
+  VIEW_RANGE,
+  WALL_AT,
+} from '../sim/senses.ts';
 import {
   F_ALIVE,
   F_CAUGHT,
@@ -85,21 +95,24 @@ export class ChartRenderer {
     return this.top + (this.turned ? x : y) * this.scale;
   }
 
-  /** The living creature nearest a point on the canvas, or -1 if none is close. */
-  pick(px: number, py: number, frame: Frame): number {
-    let best = -1;
+  /** The living creature or predator nearest a point on the canvas, or null if none is close. */
+  pick(px: number, py: number, frame: Frame): { kind: 'prey' | 'hunter'; index: number } | null {
+    let best: { kind: 'prey' | 'hunter'; index: number } | null = null;
     let bestDistance = 28; // Pixels: roomy enough for a fingertip.
-    const c = frame.creatures;
-    for (let i = 0, k = 0; k < c.length; i++, k += FIELDS) {
-      if (!c[k + F_ALIVE]) continue;
-      const d = Math.hypot(
-        this.sx(c[k + F_X]!, c[k + F_Y]!) - px,
-        this.sy(c[k + F_X]!, c[k + F_Y]!) - py,
-      );
+    const consider = (kind: 'prey' | 'hunter', index: number, x: number, y: number): void => {
+      const d = Math.hypot(this.sx(x, y) - px, this.sy(x, y) - py);
       if (d < bestDistance) {
-        best = i;
+        best = { kind, index };
         bestDistance = d;
       }
+    };
+    const c = frame.creatures;
+    for (let i = 0, k = 0; k < c.length; i++, k += FIELDS) {
+      if (c[k + F_ALIVE]) consider('prey', i, c[k + F_X]!, c[k + F_Y]!);
+    }
+    const p = frame.predators;
+    for (let i = 0, k = 0; k < p.length; i++, k += PREDATOR_FIELDS) {
+      consider('hunter', i, p[k]!, p[k + 1]!);
     }
     return best;
   }
@@ -143,15 +156,20 @@ export class ChartRenderer {
   /** Vision, drawn like the light sectors around a lighthouse. */
   private drawVision(from: Frame, to: Frame, mix: number, seen: Inspection): void {
     const { ctx } = this;
-    const k = seen.creature * FIELDS;
-    const a = from.creatures;
-    const b = to.creatures;
-    if (!a[k + F_ALIVE]) return;
-    const x = a[k + F_X]! + (b[k + F_X]! - a[k + F_X]!) * mix;
-    const y = a[k + F_Y]! + (b[k + F_Y]! - a[k + F_Y]!) * mix;
+    const isPrey = seen.kind === 'prey';
+    const fields = isPrey ? FIELDS : PREDATOR_FIELDS;
+    const a = isPrey ? from.creatures : from.predators;
+    const b = isPrey ? to.creatures : to.predators;
+    // Both layouts begin with x, y, and heading.
+    const k = seen.index * fields;
+    if (k >= a.length || (isPrey && !a[k + F_ALIVE])) return;
+    const x = a[k]! + (b[k]! - a[k]!) * mix;
+    const y = a[k + 1]! + (b[k + 1]! - a[k + 1]!) * mix;
     const px = this.sx(x, y);
     const py = this.sy(x, y);
-    const heading = between(a[k + F_HEADING]!, b[k + F_HEADING]!, mix) + (this.turned ? Math.PI / 2 : 0);
+    const heading = between(a[k + 2]!, b[k + 2]!, mix) + (this.turned ? Math.PI / 2 : 0);
+    const wallAt = isPrey ? WALL_AT : HUNTER_WALL_AT;
+    const targetAt = isPrey ? FOOD_AT : PREY_AT;
 
     ctx.save();
     ctx.beginPath();
@@ -167,8 +185,8 @@ export class ChartRenderer {
     for (let ray = 0; ray < RAYS; ray++) {
       const start = heading + (ray - RAYS / 2) * RAY_WIDTH;
       // Undo the scaling in senses.ts: 1 is touching, 0 is out of range.
-      const reach = (1 - seen.inputs[WALL_AT + ray]!) * VIEW_RANGE * this.scale;
-      const food = seen.inputs[FOOD_AT + ray]!;
+      const reach = (1 - seen.inputs[wallAt + ray]!) * VIEW_RANGE * this.scale;
+      const food = seen.inputs[targetAt + ray]!;
       ctx.beginPath();
       ctx.moveTo(px, py);
       ctx.arc(px, py, reach, start, start + RAY_WIDTH);
@@ -179,7 +197,7 @@ export class ChartRenderer {
       ctx.stroke();
       ctx.globalAlpha = 1;
       if (food > 0) {
-        // Shade out to the food this ray reports. Closer food shades darker.
+        // Shade out to the food or prey this ray reports. Closer shades darker.
         ctx.beginPath();
         ctx.moveTo(px, py);
         ctx.arc(px, py, (1 - food) * VIEW_RANGE * this.scale, start, start + RAY_WIDTH);
@@ -191,7 +209,7 @@ export class ChartRenderer {
     // Predators are sensed all around, so mark the slice each one is in.
     ctx.strokeStyle = DANGER_RED;
     ctx.lineWidth = 3;
-    for (let slice = 0; slice < RAYS; slice++) {
+    for (let slice = 0; isPrey && slice < RAYS; slice++) {
       const near = seen.inputs[PREDATOR_AT + slice]!;
       if (near <= 0) continue;
       const start = heading + (slice - RAYS / 2) * DANGER_WIDTH;
@@ -204,7 +222,7 @@ export class ChartRenderer {
     ctx.strokeStyle = MAGENTA;
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.arc(px, py, Math.max(10, BODY.radius * this.scale * 2.4), 0, Math.PI * 2);
+    ctx.arc(px, py, Math.max(isPrey ? 10 : 15, BODY.radius * this.scale * (isPrey ? 2.4 : 3.6)), 0, Math.PI * 2);
     ctx.stroke();
   }
 

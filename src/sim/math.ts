@@ -11,6 +11,7 @@ export const PI = 3.141592653589793;
 export const TAU = 6.283185307179586;
 const HALF_PI = 1.5707963267948966;
 const LN2 = 0.6931471805599453;
+const INVERSE_LN2 = 1.4426950408889634;
 
 /** Wraps an angle into [-PI, PI). */
 export function wrapAngle(a: number): number {
@@ -38,21 +39,25 @@ export function cos(a: number): number {
   return sin(a + HALF_PI);
 }
 
-/** e^x for |x| up to about 700. */
+/** 1/n! for n from 0 to 13. Multiplying by these is much faster than dividing. */
+const INVERSE_FACTORIALS = new Float64Array(14).fill(1);
+for (let n = 1; n < 14; n++) INVERSE_FACTORIALS[n] = INVERSE_FACTORIALS[n - 1]! / n;
+
+/** Exact powers of two, from 2^-64 to 2^64. */
+const POWERS = new Float64Array(129).fill(1);
+for (let k = 1; k <= 64; k++) {
+  POWERS[64 + k] = POWERS[64 + k - 1]! * 2;
+  POWERS[64 - k] = POWERS[64 - k + 1]! / 2;
+}
+
+/** e^x for |x| up to 44, which is all that tanh needs. */
 export function exp(x: number): number {
   // Split x = k*ln2 + r with |r| <= ln2/2, so e^x = 2^k * e^r.
-  const k = Math.floor(x / LN2 + 0.5);
+  const k = Math.floor(x * INVERSE_LN2 + 0.5);
   const r = x - k * LN2;
-  let term = 1;
-  let sum = 1;
-  for (let i = 1; i <= 13; i++) {
-    term *= r / i;
-    sum += term;
-  }
-  // Doubling and halving are exact, so this loop adds no error.
-  const factor = k < 0 ? 0.5 : 2;
-  for (let i = Math.abs(k); i > 0; i--) sum *= factor;
-  return sum;
+  let sum = INVERSE_FACTORIALS[13]!;
+  for (let n = 12; n >= 0; n--) sum = sum * r + INVERSE_FACTORIALS[n]!;
+  return sum * POWERS[64 + k]!;
 }
 
 /** Hyperbolic tangent: squashes any number into (-1, 1). */

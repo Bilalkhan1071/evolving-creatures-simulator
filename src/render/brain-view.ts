@@ -1,10 +1,36 @@
-import { ENERGY_AT, FOOD_AT, INPUTS, PREDATOR_AT, RAYS, SPEED_AT, WALL_AT } from '../sim/senses.ts';
+import {
+  ENERGY_AT,
+  FOOD_AT,
+  HUNTER_SPEED_AT,
+  HUNTER_WALL_AT,
+  PREDATOR_AT,
+  PREY_AT,
+  RAYS,
+  SPEED_AT,
+  WALL_AT,
+} from '../sim/senses.ts';
 import type { Inspection } from '../worker/protocol.ts';
 import { INK, MAGENTA } from './chart.ts';
 
 const BLUE = '#1f5f86';
 const FONT = '"Alegreya Sans", sans-serif';
 const TOP = 12;
+
+/** What the inputs mean, in order: a label, the first input, and how many there are. */
+const GROUPS: Record<Inspection['kind'], [string, number, number][]> = {
+  prey: [
+    ['Food', FOOD_AT, RAYS],
+    ['Predators', PREDATOR_AT, RAYS],
+    ['Walls', WALL_AT, RAYS],
+    ['Energy', ENERGY_AT, 1],
+    ['Speed', SPEED_AT, 1],
+  ],
+  hunter: [
+    ['Prey', PREY_AT, RAYS],
+    ['Walls', HUNTER_WALL_AT, RAYS],
+    ['Speed', HUNTER_SPEED_AT, 1],
+  ],
+};
 /** Outputs smaller than this are too gentle to call a turn or a change of speed. */
 const STILL = 0.2;
 
@@ -40,10 +66,11 @@ export class BrainView {
     const midX = inX + (width - 90 - inX) * 0.52;
     const outX = width - 90;
     // A small gap separates the groups of senses.
+    const groups = GROUPS[seen.kind];
     const gap = 8;
-    const row = (height - TOP * 2 - gap * 3) / (INPUTS - 1);
+    const row = (height - TOP * 2 - gap * (groups.length - 1)) / (inputs.length - 1);
     const inY = (i: number): number =>
-      TOP + i * row + gap * (i >= ENERGY_AT ? 3 : i >= WALL_AT ? 2 : i >= PREDATOR_AT ? 1 : 0);
+      TOP + i * row + gap * (groups.filter(([, first]) => first <= i).length - 1);
     const midY = (h: number): number => TOP + 8 + (h * (height - TOP * 2 - 16)) / (hidden.length - 1);
     const outY = (o: number): number => height * (o === 0 ? 0.33 : 0.67);
 
@@ -72,12 +99,7 @@ export class BrainView {
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
     ctx.font = `400 14px ${FONT}`;
-    const middle = (RAYS - 1) / 2;
-    ctx.fillText('Food', inX - 10, inY(FOOD_AT + middle));
-    ctx.fillText('Walls', inX - 10, inY(WALL_AT + middle));
-    ctx.fillText('Energy', inX - 10, inY(ENERGY_AT) - 3);
-    ctx.fillText('Speed', inX - 10, inY(SPEED_AT) + 3);
-    ctx.fillText('Predators', inX - 10, inY(PREDATOR_AT + middle));
+    for (const [label, first, count] of groups) ctx.fillText(label, inX - 10, inY(first + (count - 1) / 2));
     ctx.textAlign = 'left';
     ctx.font = `700 14px ${FONT}`;
     ctx.fillText(turnWord(outputs[0]!), outX + 15, outY(0));
@@ -151,19 +173,28 @@ export function describe(seen: Inspection, withAction: boolean): string {
     const sides = left && right ? 'on both sides' : left ? 'to its left' : right ? 'to its right' : '';
     return [ahead ? 'straight ahead' : '', sides].filter(Boolean).join(' and ');
   };
-  const food = places(FOOD_AT, 0);
-  const wall = places(WALL_AT, 0.6);
-  const danger = seen.inputs.subarray(PREDATOR_AT, PREDATOR_AT + RAYS);
-  const closest = danger.indexOf(Math.max(...danger));
-  // Predators are sensed all around: slice 3 is ahead, and 0 and 6 are behind.
-  const direction = ['behind it', 'to its left', 'to its left', 'ahead', 'to its right', 'to its right', 'behind it'];
-  const predator = danger[closest]! > 0 ? `a predator ${direction[closest]}` : '';
-  const sees = [predator, food && `food ${food}`, wall && `a wall close by ${wall}`].filter(Boolean);
-  const text = `Creature ${seen.creature + 1} senses ${list(sees) || 'nothing nearby'}.`;
+  const isPrey = seen.kind === 'prey';
+  const target = places(isPrey ? FOOD_AT : PREY_AT, 0);
+  const wall = places(isPrey ? WALL_AT : HUNTER_WALL_AT, 0.6);
+  const sees = [
+    isPrey && nearestPredator(seen),
+    target && `${isPrey ? 'food' : 'prey'} ${target}`,
+    wall && `a wall close by ${wall}`,
+  ].filter(Boolean);
+  const name = `${isPrey ? 'Creature' : 'Hunter'} ${seen.index + 1}`;
+  const text = `${name} senses ${list(sees) || 'nothing nearby'}.`;
   if (!withAction) return text;
   const turn = seen.outputs[0]!;
   const push = seen.outputs[1]!;
   const steering = Math.abs(turn) < STILL ? 'go straight' : `turn ${turn < 0 ? 'left' : 'right'}`;
   const pace = Math.abs(push) < STILL ? 'hold its speed' : push > 0 ? 'speed up' : 'slow down';
   return `${text} It will ${steering} and ${pace}.`;
+}
+
+/** Predators are sensed all around: slice 3 is ahead, and slices 0 and 6 are behind. */
+function nearestPredator(seen: Inspection): string {
+  const danger = seen.inputs.subarray(PREDATOR_AT, PREDATOR_AT + RAYS);
+  const closest = danger.indexOf(Math.max(...danger));
+  const directions = ['behind it', 'to its left', 'to its left', 'ahead', 'to its right', 'to its right', 'behind it'];
+  return danger[closest]! > 0 ? `a predator ${directions[closest]}` : '';
 }

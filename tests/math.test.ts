@@ -10,7 +10,7 @@ describe('portable math', () => {
   });
 
   it('matches the built-in exp and tanh closely', () => {
-    for (let x = -30; x <= 30; x += 0.037) {
+    for (let x = -40; x <= 40; x += 0.037) {
       expect(Math.abs(exp(x) / Math.exp(x) - 1)).toBeLessThan(1e-12);
       expect(Math.abs(tanh(x) - Math.tanh(x))).toBeLessThan(1e-12);
     }

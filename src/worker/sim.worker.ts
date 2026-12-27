@@ -1,6 +1,12 @@
 import { Chaser } from '../sim/chaser.ts';
-import { Evolution, type GenerationRecord } from '../sim/evolution.ts';
-import { BRAIN_SIZE, clones, handWiredBrain, randomBrains, Thinker } from '../sim/thinker.ts';
+import type { Controller } from '../sim/controller.ts';
+import {
+  DEFAULT_EVOLUTION,
+  Evolution,
+  HUNTER_POPULATION,
+  type GenerationRecord,
+} from '../sim/evolution.ts';
+import { clones, handWiredBrain, randomBrains, Thinker } from '../sim/thinker.ts';
 import { World } from '../sim/world.ts';
 import {
   FIELDS,
@@ -17,11 +23,14 @@ const FAST_FORWARD_CHUNK = 40;
 
 let world: World | null = null;
 let thinker: Thinker | null = null;
-let hunter: Chaser | null = null;
+/** A Thinker if hunters have brains, otherwise the script. */
+let hunter: Controller | null = null;
 /** Set only while evolving. It then owns the world and the brains. */
 let evolution: Evolution | null = null;
 let unsent: GenerationRecord[] = [];
 let selected = 0;
+/** Follow a hunter instead of a creature. */
+let followHunter = false;
 let worldId = 0;
 let fastForwarding = false;
 
@@ -39,8 +48,9 @@ function step(): boolean {
   unsent.push(evolution.history[evolution.history.length - 1]!);
   world = evolution.world;
   thinker = evolution.thinker;
+  hunter = evolution.hunter;
   // Children are ordered with the elites first, so this follows the best brain so far.
-  selected = 0;
+  if (!followHunter) selected = 0;
   return true;
 }
 
@@ -53,7 +63,8 @@ function takeRecords(): GenerationRecord[] {
 function sendMap(w: World, t: Thinker): void {
   const { x, y, r } = w.land;
   const frame = capture(w, t);
-  post({ type: 'newMap', world: worldId, land: { x, y, r }, frame, records: takeRecords() }, [
+  const huntersThink = hunter instanceof Thinker;
+  post({ type: 'newMap', world: worldId, huntersThink, land: { x, y, r }, frame, records: takeRecords() }, [
     frame.creatures.buffer,
     frame.food.buffer,
   ]);
@@ -81,16 +92,27 @@ function measure(w: World): Stats {
 }
 
 function inspect(w: World, t: Thinker): Inspection | null {
+  if (followHunter && hunter instanceof Thinker) {
+    selected %= w.predators.count;
+    return snapshot(w, hunter, 'hunter');
+  }
+  followHunter = false;
   if (w.aliveCount === 0) return null;
+  selected %= w.count;
   // When the followed creature dies, move on to the next living one.
   while (!w.alive[selected]) selected = (selected + 1) % w.count;
+  return snapshot(w, t, 'prey');
+}
+
+function snapshot(w: World, t: Thinker, kind: 'prey' | 'hunter'): Inspection {
   t.think(w, selected);
   return {
-    creature: selected,
+    kind,
+    index: selected,
     inputs: t.inputs.slice(),
     hidden: t.hidden.slice(),
     outputs: t.outputs.slice(),
-    weights: t.brains.slice(selected * BRAIN_SIZE, (selected + 1) * BRAIN_SIZE),
+    weights: t.brains.slice(selected * t.size, (selected + 1) * t.size),
   };
 }
 
@@ -143,10 +165,15 @@ self.onmessage = (event: MessageEvent<ToWorker>): void => {
       worldId = message.world;
       unsent = [];
       selected = 0;
+      followHunter = false;
       if (message.brains === 'evolving') {
-        evolution = Evolution.start(message.settings);
+        evolution = Evolution.start(message.settings, {
+          ...DEFAULT_EVOLUTION,
+          hunters: message.huntersLearn ? HUNTER_POPULATION : 0,
+        });
         world = evolution.world;
         thinker = evolution.thinker;
+        hunter = evolution.hunter;
       } else {
         evolution = null;
         world = new World(message.settings);
@@ -162,7 +189,8 @@ self.onmessage = (event: MessageEvent<ToWorker>): void => {
     }
     case 'select':
       if (!world || !thinker) return;
-      selected = message.creature % world.count;
+      followHunter = message.kind === 'hunter';
+      selected = message.index;
       post({ type: 'inspected', world: worldId, inspection: inspect(world, thinker) });
       break;
     case 'run':

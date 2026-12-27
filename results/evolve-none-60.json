@@ -1,0 +1,5670 @@
+{
+ "mode": "none",
+ "settings": {
+  "seed": 0,
+  "creatures": 150,
+  "foodCapacity": 260,
+  "foodPerSecond": 9,
+  "islands": 7,
+  "predators": 0
+ },
+ "evolution": {
+  "seconds": 40,
+  "elites": 4,
+  "tournament": 4,
+  "crossover": 0.5,
+  "mutationRate": 0.08,
+  "mutationSize": 0.4,
+  "speedMutation": 5,
+  "hunters": 0
+ },
+ "generations": 60,
+ "baselines": {
+  "random": {
+   "alone": 1.58,
+   "hunted": 0.9466666666666667
+  },
+  "wandering": {
+   "alone": 6.22,
+   "hunted": 3.2733333333333334
+  },
+  "handWired": {
+   "alone": 30.933333333333334,
+   "hunted": 19.053333333333335
+  }
+ },
+ "runs": [
+  {
+   "seed": 1,
+   "history": [
+    {
+     "generation": 1,
+     "best": 37,
+     "median": 0,
+     "worst": 0,
+     "mean": 2.06,
+     "meanTopSpeed": 83.452833887736,
+     "survivors": 86,
+     "caught": 0,
+     "skill": {
+      "alone": 2.08,
+      "hunted": 1.34
+     }
+    },
+    {
+     "generation": 2,
+     "best": 30,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.1866666666666665,
+     "meanTopSpeed": 85.79942598978678,
+     "survivors": 80,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 3,
+     "best": 39,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.56,
+     "meanTopSpeed": 86.82142720540365,
+     "survivors": 78,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 4,
+     "best": 29,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.76,
+     "meanTopSpeed": 91.78423194885254,
+     "survivors": 63,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 5,
+     "best": 44,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 92.75960563659667,
+     "survivors": 60,
+     "caught": 0,
+     "skill": {
+      "alone": 13.766666666666667,
+      "hunted": 7.56
+     }
+    },
+    {
+     "generation": 6,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.7933333333333334,
+     "meanTopSpeed": 96.48572209676107,
+     "survivors": 57,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 7,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 97.69418375651041,
+     "survivors": 51,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 8,
+     "best": 22,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 93.2478116607666,
+     "survivors": 59,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 9,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8133333333333335,
+     "meanTopSpeed": 94.45251805623373,
+     "survivors": 53,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 10,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 95.26256454467773,
+     "survivors": 55,
+     "caught": 0,
+     "skill": {
+      "alone": 18.36,
+      "hunted": 9.353333333333333
+     }
+    },
+    {
+     "generation": 11,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 95.00770848592123,
+     "survivors": 56,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 12,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 90.8590550994873,
+     "survivors": 54,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 13,
+     "best": 26,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 95.7779833984375,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 14,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 97.16957420349121,
+     "survivors": 53,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 15,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8066666666666666,
+     "meanTopSpeed": 99.7463432820638,
+     "survivors": 41,
+     "caught": 0,
+     "skill": {
+      "alone": 23.36,
+      "hunted": 13.426666666666666
+     }
+    },
+    {
+     "generation": 16,
+     "best": 35,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 101.79253506978353,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 17,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8066666666666666,
+     "meanTopSpeed": 102.5451409403483,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 18,
+     "best": 25,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 102.49179255167643,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 19,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 98.22589988708496,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 20,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 98.3407041422526,
+     "survivors": 41,
+     "caught": 0,
+     "skill": {
+      "alone": 26.893333333333334,
+      "hunted": 14.546666666666667
+     }
+    },
+    {
+     "generation": 21,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8466666666666667,
+     "meanTopSpeed": 98.34521148681641,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 22,
+     "best": 19,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 102.02092320760092,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 23,
+     "best": 17,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 102.04047459920247,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 24,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 98.36526186625163,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 25,
+     "best": 18,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 94.44559921264648,
+     "survivors": 48,
+     "caught": 0,
+     "skill": {
+      "alone": 28.813333333333333,
+      "hunted": 15.3
+     }
+    },
+    {
+     "generation": 26,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 96.8587825012207,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 27,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 96.73557950337728,
+     "survivors": 50,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 28,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 92.82317067464193,
+     "survivors": 61,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 29,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 95.90352533976237,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 30,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 97.78964769999186,
+     "survivors": 51,
+     "caught": 0,
+     "skill": {
+      "alone": 24.933333333333334,
+      "hunted": 14.073333333333334
+     }
+    },
+    {
+     "generation": 31,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 93.61308583577474,
+     "survivors": 58,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 32,
+     "best": 20,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.8733333333333335,
+     "meanTopSpeed": 94.84380823771158,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 33,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8733333333333335,
+     "meanTopSpeed": 99.71802838643391,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 34,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 105.7319638824463,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 35,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 103.77967407226562,
+     "survivors": 45,
+     "caught": 0,
+     "skill": {
+      "alone": 26.30666666666667,
+      "hunted": 14.846666666666666
+     }
+    },
+    {
+     "generation": 36,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 102.05475537618001,
+     "survivors": 50,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 37,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 105.78066426595052,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 38,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 102.26761207580566,
+     "survivors": 58,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 39,
+     "best": 32,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 105.29846761067708,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 40,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 102.6396082051595,
+     "survivors": 49,
+     "caught": 0,
+     "skill": {
+      "alone": 27.546666666666667,
+      "hunted": 13.893333333333333
+     }
+    },
+    {
+     "generation": 41,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 103.02092948913574,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 42,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 103.82144276936849,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 43,
+     "best": 27,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.84,
+     "meanTopSpeed": 103.98421134948731,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 44,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 104.554314066569,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 45,
+     "best": 27,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 104.98543965657552,
+     "survivors": 34,
+     "caught": 0,
+     "skill": {
+      "alone": 29.133333333333333,
+      "hunted": 17.893333333333334
+     }
+    },
+    {
+     "generation": 46,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 104.85212730407714,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 47,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 104.50655227661133,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 48,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 103.54732462565104,
+     "survivors": 28,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 49,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 101.79231831868489,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 50,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 104.54115432739258,
+     "survivors": 33,
+     "caught": 0,
+     "skill": {
+      "alone": 33.66,
+      "hunted": 16.533333333333335
+     }
+    },
+    {
+     "generation": 51,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 103.94915293375651,
+     "survivors": 28,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 52,
+     "best": 31,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 102.75626561482747,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 53,
+     "best": 30,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.86,
+     "meanTopSpeed": 101.24006088256836,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 54,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 101.4768716430664,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 55,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 101.20769610087076,
+     "survivors": 25,
+     "caught": 0,
+     "skill": {
+      "alone": 33.053333333333335,
+      "hunted": 18.386666666666667
+     }
+    },
+    {
+     "generation": 56,
+     "best": 39,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 101.36891924540201,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 57,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 104.217447458903,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 58,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 104.59121706644694,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 59,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 102.679299214681,
+     "survivors": 29,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 60,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 103.69825887044271,
+     "survivors": 29,
+     "caught": 0,
+     "skill": {
+      "alone": 31.113333333333333,
+      "hunted": 16.686666666666667
+     }
+    }
+   ]
+  },
+  {
+   "seed": 2,
+   "history": [
+    {
+     "generation": 1,
+     "best": 49,
+     "median": 0,
+     "worst": 0,
+     "mean": 2.5733333333333333,
+     "meanTopSpeed": 87.29789305369059,
+     "survivors": 85,
+     "caught": 0,
+     "skill": {
+      "alone": 2.5866666666666664,
+      "hunted": 1.3266666666666667
+     }
+    },
+    {
+     "generation": 2,
+     "best": 27,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.6266666666666665,
+     "meanTopSpeed": 90.92927616119385,
+     "survivors": 77,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 3,
+     "best": 25,
+     "median": 0,
+     "worst": 0,
+     "mean": 3.4266666666666667,
+     "meanTopSpeed": 92.58369786580404,
+     "survivors": 58,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 4,
+     "best": 25,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.546666666666667,
+     "meanTopSpeed": 93.9813715616862,
+     "survivors": 67,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 5,
+     "best": 38,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.6266666666666665,
+     "meanTopSpeed": 94.79634607950847,
+     "survivors": 55,
+     "caught": 0,
+     "skill": {
+      "alone": 7.046666666666667,
+      "hunted": 4.286666666666667
+     }
+    },
+    {
+     "generation": 6,
+     "best": 25,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.7066666666666666,
+     "meanTopSpeed": 94.43349067687988,
+     "survivors": 53,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 7,
+     "best": 28,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.6533333333333333,
+     "meanTopSpeed": 93.68817423502604,
+     "survivors": 59,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 8,
+     "best": 27,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.86,
+     "meanTopSpeed": 94.92155174255372,
+     "survivors": 59,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 9,
+     "best": 28,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.82,
+     "meanTopSpeed": 94.79561513264974,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 10,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 91.5608598836263,
+     "survivors": 60,
+     "caught": 0,
+     "skill": {
+      "alone": 13.386666666666667,
+      "hunted": 8.3
+     }
+    },
+    {
+     "generation": 11,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8733333333333335,
+     "meanTopSpeed": 92.95912445068359,
+     "survivors": 52,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 12,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 90.89056996663412,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 13,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 90.93626233418783,
+     "survivors": 59,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 14,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 92.60878957112631,
+     "survivors": 58,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 15,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 93.11491500854493,
+     "survivors": 49,
+     "caught": 0,
+     "skill": {
+      "alone": 21.18,
+      "hunted": 12.013333333333334
+     }
+    },
+    {
+     "generation": 16,
+     "best": 23,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 92.39630722045898,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 17,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 93.88286781311035,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 18,
+     "best": 25,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 95.55224856058757,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 19,
+     "best": 26,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 96.97970367431641,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 20,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 99.87357854207357,
+     "survivors": 38,
+     "caught": 0,
+     "skill": {
+      "alone": 23.613333333333333,
+      "hunted": 12.973333333333333
+     }
+    },
+    {
+     "generation": 21,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8733333333333335,
+     "meanTopSpeed": 98.93480656941732,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 22,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 96.78887461344401,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 23,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 96.9480692545573,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 24,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 99.86194208780924,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 25,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 100.21846501668294,
+     "survivors": 45,
+     "caught": 0,
+     "skill": {
+      "alone": 25.84,
+      "hunted": 14.26
+     }
+    },
+    {
+     "generation": 26,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.993333333333333,
+     "meanTopSpeed": 100.31777837117512,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 27,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 100.66321111043294,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 28,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 104.4961457824707,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 29,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 103.37643447875976,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 30,
+     "best": 27,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 100.84096341451009,
+     "survivors": 39,
+     "caught": 0,
+     "skill": {
+      "alone": 28.886666666666667,
+      "hunted": 15.48
+     }
+    },
+    {
+     "generation": 31,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 100.91959073384602,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 32,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 99.4939887746175,
+     "survivors": 51,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 33,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.993333333333333,
+     "meanTopSpeed": 105.22036437988281,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 34,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 103.84406400044759,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 35,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 102.51597635904947,
+     "survivors": 49,
+     "caught": 0,
+     "skill": {
+      "alone": 31.846666666666668,
+      "hunted": 19.153333333333332
+     }
+    },
+    {
+     "generation": 36,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 98.87716583251954,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 37,
+     "best": 22,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.993333333333333,
+     "meanTopSpeed": 97.78614641825358,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 38,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 103.14019053141276,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 39,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 104.23174570719401,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 40,
+     "best": 21,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 102.30745061238606,
+     "survivors": 40,
+     "caught": 0,
+     "skill": {
+      "alone": 31.4,
+      "hunted": 18.086666666666666
+     }
+    },
+    {
+     "generation": 41,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 101.10934079488119,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 42,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 100.15296264648437,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 43,
+     "best": 25,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 100.02517265319824,
+     "survivors": 34,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 44,
+     "best": 21,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 100.0325350189209,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 45,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 98.17668429056803,
+     "survivors": 43,
+     "caught": 0,
+     "skill": {
+      "alone": 31.533333333333335,
+      "hunted": 16.713333333333335
+     }
+    },
+    {
+     "generation": 46,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 99.74127360026041,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 47,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 101.53819371541341,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 48,
+     "best": 28,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.013333333333334,
+     "meanTopSpeed": 102.42506098429362,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 49,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 102.2478330485026,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 50,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 101.3667296854655,
+     "survivors": 39,
+     "caught": 0,
+     "skill": {
+      "alone": 33.446666666666665,
+      "hunted": 19.266666666666666
+     }
+    },
+    {
+     "generation": 51,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 104.32054847717285,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 52,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 103.49442370096843,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 53,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.033333333333333,
+     "meanTopSpeed": 104.14607818603515,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 54,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 104.2959523010254,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 55,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 104.94933672587077,
+     "survivors": 38,
+     "caught": 0,
+     "skill": {
+      "alone": 33.346666666666664,
+      "hunted": 17.613333333333333
+     }
+    },
+    {
+     "generation": 56,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 103.95468569437662,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 57,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 106.7844510904948,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 58,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.02,
+     "meanTopSpeed": 108.57829630533854,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 59,
+     "best": 17,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 108.26173886617025,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 60,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 108.41015955607097,
+     "survivors": 40,
+     "caught": 0,
+     "skill": {
+      "alone": 33.913333333333334,
+      "hunted": 18.233333333333334
+     }
+    }
+   ]
+  },
+  {
+   "seed": 3,
+   "history": [
+    {
+     "generation": 1,
+     "best": 30,
+     "median": 0,
+     "worst": 0,
+     "mean": 2.52,
+     "meanTopSpeed": 91.62621854146322,
+     "survivors": 77,
+     "caught": 0,
+     "skill": {
+      "alone": 2.013333333333333,
+      "hunted": 1.26
+     }
+    },
+    {
+     "generation": 2,
+     "best": 32,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.0733333333333333,
+     "meanTopSpeed": 95.23987377166748,
+     "survivors": 75,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 3,
+     "best": 28,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.7733333333333334,
+     "meanTopSpeed": 98.51387471516927,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 4,
+     "best": 39,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.8333333333333335,
+     "meanTopSpeed": 100.62869110107422,
+     "survivors": 52,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 5,
+     "best": 36,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.7866666666666666,
+     "meanTopSpeed": 98.4903958638509,
+     "survivors": 47,
+     "caught": 0,
+     "skill": {
+      "alone": 10.226666666666667,
+      "hunted": 4.76
+     }
+    },
+    {
+     "generation": 6,
+     "best": 28,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 95.86715672810872,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 7,
+     "best": 21,
+     "median": 1.5,
+     "worst": 0,
+     "mean": 3.86,
+     "meanTopSpeed": 97.25045117696126,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 8,
+     "best": 33,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.7866666666666666,
+     "meanTopSpeed": 99.46340194702148,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 9,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 99.0118891398112,
+     "survivors": 52,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 10,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 95.41283164978027,
+     "survivors": 53,
+     "caught": 0,
+     "skill": {
+      "alone": 14.213333333333333,
+      "hunted": 9.566666666666666
+     }
+    },
+    {
+     "generation": 11,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 98.65704935709635,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 12,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 100.334898147583,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 13,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8733333333333335,
+     "meanTopSpeed": 97.63624641418457,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 14,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 98.96532473246256,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 15,
+     "best": 24,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.86,
+     "meanTopSpeed": 99.44964263916016,
+     "survivors": 38,
+     "caught": 0,
+     "skill": {
+      "alone": 20.066666666666666,
+      "hunted": 11.173333333333334
+     }
+    },
+    {
+     "generation": 16,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 101.77344830830891,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 17,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 103.5308540089925,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 18,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 104.49278564453125,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 19,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 105.86403783162434,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 20,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8466666666666667,
+     "meanTopSpeed": 104.28375696818034,
+     "survivors": 34,
+     "caught": 0,
+     "skill": {
+      "alone": 21.873333333333335,
+      "hunted": 12.6
+     }
+    },
+    {
+     "generation": 21,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 104.22252192179361,
+     "survivors": 30,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 22,
+     "best": 25,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 99.48344645182291,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 23,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 102.57271692911785,
+     "survivors": 27,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 24,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 104.0465089670817,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 25,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 101.34392934163411,
+     "survivors": 34,
+     "caught": 0,
+     "skill": {
+      "alone": 23.386666666666667,
+      "hunted": 12.893333333333333
+     }
+    },
+    {
+     "generation": 26,
+     "best": 22,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 102.6159777323405,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 27,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 101.59193834940592,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 28,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 102.22350021362304,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 29,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 105.52303057352702,
+     "survivors": 26,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 30,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.86,
+     "meanTopSpeed": 104.60950556437174,
+     "survivors": 37,
+     "caught": 0,
+     "skill": {
+      "alone": 29.88,
+      "hunted": 17.34
+     }
+    },
+    {
+     "generation": 31,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.86,
+     "meanTopSpeed": 109.06919733683269,
+     "survivors": 25,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 32,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.86,
+     "meanTopSpeed": 108.12969690958658,
+     "survivors": 25,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 33,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 107.62140627543131,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 34,
+     "best": 26,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 109.30841313680013,
+     "survivors": 34,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 35,
+     "best": 21,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 105.37660832722982,
+     "survivors": 31,
+     "caught": 0,
+     "skill": {
+      "alone": 28.82,
+      "hunted": 15.873333333333333
+     }
+    },
+    {
+     "generation": 36,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 103.89183710734049,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 37,
+     "best": 23,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 102.43568196614584,
+     "survivors": 51,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 38,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 98.05875895182292,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 39,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 97.83418668111166,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 40,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 99.0775257619222,
+     "survivors": 40,
+     "caught": 0,
+     "skill": {
+      "alone": 29.953333333333333,
+      "hunted": 16.74
+     }
+    },
+    {
+     "generation": 41,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 101.03486498514812,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 42,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 102.83995407104493,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 43,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 103.79123204549154,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 44,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 101.66346483866374,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 45,
+     "best": 28,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.02,
+     "meanTopSpeed": 100.40955472310384,
+     "survivors": 41,
+     "caught": 0,
+     "skill": {
+      "alone": 30.986666666666668,
+      "hunted": 15.786666666666667
+     }
+    },
+    {
+     "generation": 46,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 100.78140576680501,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 47,
+     "best": 33,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 101.27911323547363,
+     "survivors": 31,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 48,
+     "best": 24,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 102.43338877360026,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 49,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 106.89217870076497,
+     "survivors": 26,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 50,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 105.71874671936035,
+     "survivors": 31,
+     "caught": 0,
+     "skill": {
+      "alone": 26.233333333333334,
+      "hunted": 14.926666666666666
+     }
+    },
+    {
+     "generation": 51,
+     "best": 26,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 106.19991541544596,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 52,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 107.09947392781575,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 53,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 105.32264386494954,
+     "survivors": 30,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 54,
+     "best": 33,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 106.1472173055013,
+     "survivors": 30,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 55,
+     "best": 22,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 108.03433464050293,
+     "survivors": 34,
+     "caught": 0,
+     "skill": {
+      "alone": 31.16,
+      "hunted": 19.006666666666668
+     }
+    },
+    {
+     "generation": 56,
+     "best": 29,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 108.18537584940593,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 57,
+     "best": 21,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8466666666666667,
+     "meanTopSpeed": 107.19096204121908,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 58,
+     "best": 27,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 106.30332107543946,
+     "survivors": 34,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 59,
+     "best": 29,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 103.25146532694498,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 60,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 103.69767247517903,
+     "survivors": 39,
+     "caught": 0,
+     "skill": {
+      "alone": 32.1,
+      "hunted": 17.033333333333335
+     }
+    }
+   ]
+  },
+  {
+   "seed": 4,
+   "history": [
+    {
+     "generation": 1,
+     "best": 62,
+     "median": 0,
+     "worst": 0,
+     "mean": 2.26,
+     "meanTopSpeed": 86.80891714731852,
+     "survivors": 83,
+     "caught": 0,
+     "skill": {
+      "alone": 1.9666666666666666,
+      "hunted": 0.9733333333333334
+     }
+    },
+    {
+     "generation": 2,
+     "best": 36,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.3866666666666667,
+     "meanTopSpeed": 89.34886993408203,
+     "survivors": 76,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 3,
+     "best": 29,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.54,
+     "meanTopSpeed": 87.34884480794271,
+     "survivors": 74,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 4,
+     "best": 34,
+     "median": 1.5,
+     "worst": 0,
+     "mean": 3.6933333333333334,
+     "meanTopSpeed": 84.08142765045166,
+     "survivors": 87,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 5,
+     "best": 33,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.7866666666666666,
+     "meanTopSpeed": 81.47136852264404,
+     "survivors": 81,
+     "caught": 0,
+     "skill": {
+      "alone": 6.973333333333334,
+      "hunted": 3.36
+     }
+    },
+    {
+     "generation": 6,
+     "best": 21,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.74,
+     "meanTopSpeed": 79.77028820037842,
+     "survivors": 90,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 7,
+     "best": 24,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.72,
+     "meanTopSpeed": 85.10467730204265,
+     "survivors": 72,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 8,
+     "best": 28,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.82,
+     "meanTopSpeed": 87.11822756449382,
+     "survivors": 60,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 9,
+     "best": 35,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.84,
+     "meanTopSpeed": 89.83163146972656,
+     "survivors": 54,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 10,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8466666666666667,
+     "meanTopSpeed": 90.68291482289632,
+     "survivors": 55,
+     "caught": 0,
+     "skill": {
+      "alone": 15.786666666666667,
+      "hunted": 9.846666666666666
+     }
+    },
+    {
+     "generation": 11,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 92.54414937337239,
+     "survivors": 56,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 12,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 94.63159164428711,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 13,
+     "best": 26,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 93.39592430114746,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 14,
+     "best": 32,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 92.83290832519532,
+     "survivors": 54,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 15,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.7133333333333334,
+     "meanTopSpeed": 94.58184816996257,
+     "survivors": 39,
+     "caught": 0,
+     "skill": {
+      "alone": 17.96,
+      "hunted": 8.246666666666666
+     }
+    },
+    {
+     "generation": 16,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 94.11308382670084,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 17,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 94.3643835957845,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 18,
+     "best": 16,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 94.19707611083984,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 19,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 95.71320500691732,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 20,
+     "best": 22,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 94.66266779581706,
+     "survivors": 40,
+     "caught": 0,
+     "skill": {
+      "alone": 22.786666666666665,
+      "hunted": 11.453333333333333
+     }
+    },
+    {
+     "generation": 21,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 94.2134759012858,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 22,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 93.99837885538737,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 23,
+     "best": 30,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 92.89577245076498,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 24,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 94.33476051330567,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 25,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 95.02402470906576,
+     "survivors": 51,
+     "caught": 0,
+     "skill": {
+      "alone": 23.846666666666668,
+      "hunted": 12.72
+     }
+    },
+    {
+     "generation": 26,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 98.60893257141113,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 27,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 100.64114466349284,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 28,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 95.03325757344564,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 29,
+     "best": 28,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 97.51222806294759,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 30,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 99.45958422342936,
+     "survivors": 45,
+     "caught": 0,
+     "skill": {
+      "alone": 26.62,
+      "hunted": 15.233333333333333
+     }
+    },
+    {
+     "generation": 31,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 100.50481381734213,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 32,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 99.9844164276123,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 33,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.013333333333334,
+     "meanTopSpeed": 99.07592206319173,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 34,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 102.38785079956055,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 35,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 104.40209060668946,
+     "survivors": 44,
+     "caught": 0,
+     "skill": {
+      "alone": 31.64,
+      "hunted": 17.36
+     }
+    },
+    {
+     "generation": 36,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 104.1241695658366,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 37,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 103.1900235493978,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 38,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 100.83189702351888,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 39,
+     "best": 14,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 96.65958048502604,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 40,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 92.98417050679525,
+     "survivors": 54,
+     "caught": 0,
+     "skill": {
+      "alone": 32.79333333333334,
+      "hunted": 18.266666666666666
+     }
+    },
+    {
+     "generation": 41,
+     "best": 26,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 96.86784612019856,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 42,
+     "best": 21,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 92.70626645406087,
+     "survivors": 51,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 43,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.013333333333334,
+     "meanTopSpeed": 94.25017051696777,
+     "survivors": 50,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 44,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 92.772767868042,
+     "survivors": 56,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 45,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 96.30978757222493,
+     "survivors": 43,
+     "caught": 0,
+     "skill": {
+      "alone": 31.6,
+      "hunted": 17.64666666666667
+     }
+    },
+    {
+     "generation": 46,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 103.24419596354167,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 47,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.993333333333333,
+     "meanTopSpeed": 102.05087094624837,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 48,
+     "best": 26,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 103.99376457214356,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 49,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 104.5738500213623,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 50,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 102.08415682474772,
+     "survivors": 41,
+     "caught": 0,
+     "skill": {
+      "alone": 30.566666666666666,
+      "hunted": 15.946666666666667
+     }
+    },
+    {
+     "generation": 51,
+     "best": 31,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 100.75094100952148,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 52,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 106.8367470296224,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 53,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 105.22073771158854,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 54,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 103.8406822458903,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 55,
+     "best": 18,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 103.49456258138021,
+     "survivors": 33,
+     "caught": 0,
+     "skill": {
+      "alone": 34.89333333333333,
+      "hunted": 19.993333333333332
+     }
+    },
+    {
+     "generation": 56,
+     "best": 16,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.013333333333334,
+     "meanTopSpeed": 102.6465813700358,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 57,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 102.75010897318522,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 58,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 100.06645261128743,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 59,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 4.026666666666666,
+     "meanTopSpeed": 95.19496843973796,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 60,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 94.59725908915202,
+     "survivors": 38,
+     "caught": 0,
+     "skill": {
+      "alone": 37.93333333333333,
+      "hunted": 20.326666666666668
+     }
+    }
+   ]
+  },
+  {
+   "seed": 5,
+   "history": [
+    {
+     "generation": 1,
+     "best": 36,
+     "median": 0,
+     "worst": 0,
+     "mean": 2,
+     "meanTopSpeed": 86.5237319946289,
+     "survivors": 84,
+     "caught": 0,
+     "skill": {
+      "alone": 2.54,
+      "hunted": 1.7
+     }
+    },
+    {
+     "generation": 2,
+     "best": 31,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.2733333333333334,
+     "meanTopSpeed": 88.25835601806641,
+     "survivors": 83,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 3,
+     "best": 36,
+     "median": 0,
+     "worst": 0,
+     "mean": 3.42,
+     "meanTopSpeed": 85.47981704711914,
+     "survivors": 85,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 4,
+     "best": 42,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.56,
+     "meanTopSpeed": 87.47236750284831,
+     "survivors": 74,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 5,
+     "best": 23,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 88.42647532145182,
+     "survivors": 84,
+     "caught": 0,
+     "skill": {
+      "alone": 8.653333333333334,
+      "hunted": 5.28
+     }
+    },
+    {
+     "generation": 6,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 86.88232256571452,
+     "survivors": 78,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 7,
+     "best": 29,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 84.78733601888021,
+     "survivors": 86,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 8,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 93.26847910563151,
+     "survivors": 72,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 9,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8466666666666667,
+     "meanTopSpeed": 92.30587860107421,
+     "survivors": 72,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 10,
+     "best": 34,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 94.24424514770507,
+     "survivors": 72,
+     "caught": 0,
+     "skill": {
+      "alone": 10.58,
+      "hunted": 5.593333333333334
+     }
+    },
+    {
+     "generation": 11,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 93.93983139038086,
+     "survivors": 68,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 12,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 92.4917436726888,
+     "survivors": 75,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 13,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8466666666666667,
+     "meanTopSpeed": 87.12571873982748,
+     "survivors": 77,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 14,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 89.98958422342936,
+     "survivors": 80,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 15,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 90.16885597229003,
+     "survivors": 65,
+     "caught": 0,
+     "skill": {
+      "alone": 13.32,
+      "hunted": 8.646666666666667
+     }
+    },
+    {
+     "generation": 16,
+     "best": 21,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8133333333333335,
+     "meanTopSpeed": 95.50464408874512,
+     "survivors": 62,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 17,
+     "best": 26,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 98.71563446044922,
+     "survivors": 60,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 18,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 98.5818032836914,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 19,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 102.09010543823243,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 20,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 102.6902870686849,
+     "survivors": 43,
+     "caught": 0,
+     "skill": {
+      "alone": 20.266666666666666,
+      "hunted": 9.4
+     }
+    },
+    {
+     "generation": 21,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 103.91084645589193,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 22,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 104.76906117757161,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 23,
+     "best": 19,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 107.29053248087565,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 24,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 108.86014328002929,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 25,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8466666666666667,
+     "meanTopSpeed": 108.70446818033854,
+     "survivors": 43,
+     "caught": 0,
+     "skill": {
+      "alone": 21.573333333333334,
+      "hunted": 11.64
+     }
+    },
+    {
+     "generation": 26,
+     "best": 27,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 106.6782037862142,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 27,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 103.9266776529948,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 28,
+     "best": 29,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 102.63931373596192,
+     "survivors": 61,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 29,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 100.18055374145507,
+     "survivors": 51,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 30,
+     "best": 24,
+     "median": 3,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 102.18935251871744,
+     "survivors": 48,
+     "caught": 0,
+     "skill": {
+      "alone": 24.066666666666666,
+      "hunted": 12.366666666666667
+     }
+    },
+    {
+     "generation": 31,
+     "best": 16,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 98.2698289489746,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 32,
+     "best": 26,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 99.13182652791342,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 33,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 99.5677480316162,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 34,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 100.98160415649414,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 35,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 100.02840235392253,
+     "survivors": 42,
+     "caught": 0,
+     "skill": {
+      "alone": 28.84,
+      "hunted": 15.433333333333334
+     }
+    },
+    {
+     "generation": 36,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 102.11824658711751,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 37,
+     "best": 31,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 99.75215184529623,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 38,
+     "best": 22,
+     "median": 1.5,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 96.27440511067708,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 39,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 100.65040133158367,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 40,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 99.45072929382324,
+     "survivors": 36,
+     "caught": 0,
+     "skill": {
+      "alone": 28.486666666666668,
+      "hunted": 15.893333333333333
+     }
+    },
+    {
+     "generation": 41,
+     "best": 23,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 100.47423299153645,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 42,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.86,
+     "meanTopSpeed": 103.10169354756673,
+     "survivors": 34,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 43,
+     "best": 34,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 107.11070594787597,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 44,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 105.28296859741211,
+     "survivors": 34,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 45,
+     "best": 24,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 109.09235860188802,
+     "survivors": 35,
+     "caught": 0,
+     "skill": {
+      "alone": 32.22,
+      "hunted": 19.066666666666666
+     }
+    },
+    {
+     "generation": 46,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 106.39688069661459,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 47,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 107.86016682942709,
+     "survivors": 34,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 48,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 108.2268989054362,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 49,
+     "best": 22,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 109.51406407674153,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 50,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 108.87299039204915,
+     "survivors": 41,
+     "caught": 0,
+     "skill": {
+      "alone": 33.693333333333335,
+      "hunted": 17.16
+     }
+    },
+    {
+     "generation": 51,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 102.83128575642904,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 52,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.993333333333333,
+     "meanTopSpeed": 96.23869338989257,
+     "survivors": 53,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 53,
+     "best": 22,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 95.1828949991862,
+     "survivors": 51,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 54,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 95.85938016255696,
+     "survivors": 52,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 55,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 96.62640548706055,
+     "survivors": 44,
+     "caught": 0,
+     "skill": {
+      "alone": 32.06666666666667,
+      "hunted": 17.84
+     }
+    },
+    {
+     "generation": 56,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 97.23725756327312,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 57,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 100.73385475158692,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 58,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 101.59659451802571,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 59,
+     "best": 19,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 103.5670743560791,
+     "survivors": 34,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 60,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 103.9520445505778,
+     "survivors": 36,
+     "caught": 0,
+     "skill": {
+      "alone": 32.34,
+      "hunted": 15.46
+     }
+    }
+   ]
+  },
+  {
+   "seed": 6,
+   "history": [
+    {
+     "generation": 1,
+     "best": 38,
+     "median": 0,
+     "worst": 0,
+     "mean": 2.7066666666666666,
+     "meanTopSpeed": 84.94489789326985,
+     "survivors": 89,
+     "caught": 0,
+     "skill": {
+      "alone": 2.4466666666666668,
+      "hunted": 1.6733333333333333
+     }
+    },
+    {
+     "generation": 2,
+     "best": 38,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.48,
+     "meanTopSpeed": 86.49566139221191,
+     "survivors": 81,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 3,
+     "best": 28,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.7733333333333334,
+     "meanTopSpeed": 84.5670322672526,
+     "survivors": 71,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 4,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 85.49844853719075,
+     "survivors": 73,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 5,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 81.42963228861491,
+     "survivors": 81,
+     "caught": 0,
+     "skill": {
+      "alone": 12.373333333333333,
+      "hunted": 8.086666666666666
+     }
+    },
+    {
+     "generation": 6,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 79.29569488525391,
+     "survivors": 73,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 7,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8333333333333335,
+     "meanTopSpeed": 76.31015225728353,
+     "survivors": 81,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 8,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 73.294718653361,
+     "survivors": 97,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 9,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 72.26307248433432,
+     "survivors": 105,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 10,
+     "best": 14,
+     "median": 4,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 74.78305363972981,
+     "survivors": 92,
+     "caught": 0,
+     "skill": {
+      "alone": 23.433333333333334,
+      "hunted": 14.026666666666667
+     }
+    },
+    {
+     "generation": 11,
+     "best": 14,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.993333333333333,
+     "meanTopSpeed": 76.85075871785482,
+     "survivors": 93,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 12,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 78.21047991434733,
+     "survivors": 76,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 13,
+     "best": 14,
+     "median": 3.5,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 79.60043612162272,
+     "survivors": 72,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 14,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 82.06926216125488,
+     "survivors": 66,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 15,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 85.02602294921876,
+     "survivors": 57,
+     "caught": 0,
+     "skill": {
+      "alone": 22.093333333333334,
+      "hunted": 13.06
+     }
+    },
+    {
+     "generation": 16,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.993333333333333,
+     "meanTopSpeed": 83.80607205708822,
+     "survivors": 66,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 17,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 86.76373029073079,
+     "survivors": 57,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 18,
+     "best": 22,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 84.13428410847982,
+     "survivors": 66,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 19,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 89.0057304128011,
+     "survivors": 57,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 20,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 86.4952156829834,
+     "survivors": 64,
+     "caught": 0,
+     "skill": {
+      "alone": 24.993333333333332,
+      "hunted": 14.193333333333333
+     }
+    },
+    {
+     "generation": 21,
+     "best": 29,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 86.92212397257487,
+     "survivors": 56,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 22,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 87.20370941162109,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 23,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 88.16378710428874,
+     "survivors": 56,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 24,
+     "best": 16,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 95.81325441996256,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 25,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 97.46686365763347,
+     "survivors": 40,
+     "caught": 0,
+     "skill": {
+      "alone": 30.64,
+      "hunted": 16.566666666666666
+     }
+    },
+    {
+     "generation": 26,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 98.76809585571289,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 27,
+     "best": 22,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 103.66302457173666,
+     "survivors": 25,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 28,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 101.6016352335612,
+     "survivors": 31,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 29,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 97.52208122253418,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 30,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 96.29879597981771,
+     "survivors": 37,
+     "caught": 0,
+     "skill": {
+      "alone": 31.906666666666666,
+      "hunted": 18.96
+     }
+    },
+    {
+     "generation": 31,
+     "best": 19,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 94.87750839233398,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 32,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 98.4507607014974,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 33,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 100.11048695882161,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 34,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 98.84876912434896,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 35,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 96.84125137329102,
+     "survivors": 46,
+     "caught": 0,
+     "skill": {
+      "alone": 31.1,
+      "hunted": 19.766666666666666
+     }
+    },
+    {
+     "generation": 36,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 4.04,
+     "meanTopSpeed": 94.13185020446777,
+     "survivors": 54,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 37,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 93.64511372884114,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 38,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 97.27229848225912,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 39,
+     "best": 27,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 94.35933924357096,
+     "survivors": 53,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 40,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 95.76477289835611,
+     "survivors": 48,
+     "caught": 0,
+     "skill": {
+      "alone": 31.06,
+      "hunted": 16.80666666666667
+     }
+    },
+    {
+     "generation": 41,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 95.19924947102865,
+     "survivors": 52,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 42,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 96.95451766967773,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 43,
+     "best": 17,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 94.56354242960612,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 44,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 95.64386494954427,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 45,
+     "best": 24,
+     "median": 3,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 98.99488019307455,
+     "survivors": 40,
+     "caught": 0,
+     "skill": {
+      "alone": 28.16,
+      "hunted": 17.093333333333334
+     }
+    },
+    {
+     "generation": 46,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8066666666666666,
+     "meanTopSpeed": 95.74893895467122,
+     "survivors": 31,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 47,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 96.84607518513998,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 48,
+     "best": 23,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 95.43237233479817,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 49,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 93.83883326212565,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 50,
+     "best": 39,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 92.20391133626302,
+     "survivors": 40,
+     "caught": 0,
+     "skill": {
+      "alone": 31.473333333333333,
+      "hunted": 17.66
+     }
+    },
+    {
+     "generation": 51,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 91.82742243448894,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 52,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 90.05947733561197,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 53,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 91.36676597595215,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 54,
+     "best": 19,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 90.15282605489095,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 55,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 89.64032290140788,
+     "survivors": 48,
+     "caught": 0,
+     "skill": {
+      "alone": 35.32,
+      "hunted": 20.733333333333334
+     }
+    },
+    {
+     "generation": 56,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 92.96685780843099,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 57,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 92.57374445597331,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 58,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 91.20046559651692,
+     "survivors": 54,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 59,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 92.54380060831706,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 60,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 92.6070327758789,
+     "survivors": 47,
+     "caught": 0,
+     "skill": {
+      "alone": 31.466666666666665,
+      "hunted": 18.773333333333333
+     }
+    }
+   ]
+  },
+  {
+   "seed": 7,
+   "history": [
+    {
+     "generation": 1,
+     "best": 21,
+     "median": 0,
+     "worst": 0,
+     "mean": 1.5933333333333333,
+     "meanTopSpeed": 86.85435197194417,
+     "survivors": 83,
+     "caught": 0,
+     "skill": {
+      "alone": 2.3266666666666667,
+      "hunted": 0.88
+     }
+    },
+    {
+     "generation": 2,
+     "best": 41,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.1333333333333333,
+     "meanTopSpeed": 76.34753398895263,
+     "survivors": 99,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 3,
+     "best": 39,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.3533333333333335,
+     "meanTopSpeed": 82.36418462117513,
+     "survivors": 82,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 4,
+     "best": 31,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.7666666666666666,
+     "meanTopSpeed": 82.7639059193929,
+     "survivors": 78,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 5,
+     "best": 25,
+     "median": 1.5,
+     "worst": 0,
+     "mean": 3.493333333333333,
+     "meanTopSpeed": 84.39018726348877,
+     "survivors": 93,
+     "caught": 0,
+     "skill": {
+      "alone": 7.626666666666667,
+      "hunted": 4.566666666666666
+     }
+    },
+    {
+     "generation": 6,
+     "best": 31,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.5733333333333333,
+     "meanTopSpeed": 91.46648932139078,
+     "survivors": 81,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 7,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.6866666666666665,
+     "meanTopSpeed": 92.06202466328939,
+     "survivors": 74,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 8,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8133333333333335,
+     "meanTopSpeed": 92.80246500651042,
+     "survivors": 71,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 9,
+     "best": 29,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.7933333333333334,
+     "meanTopSpeed": 87.1479931640625,
+     "survivors": 78,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 10,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 84.38038992563884,
+     "survivors": 82,
+     "caught": 0,
+     "skill": {
+      "alone": 12.066666666666666,
+      "hunted": 7.266666666666667
+     }
+    },
+    {
+     "generation": 11,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 86.22341112772624,
+     "survivors": 92,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 12,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 81.89187268575033,
+     "survivors": 79,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 13,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 82.82250582377115,
+     "survivors": 78,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 14,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 83.00169136047363,
+     "survivors": 75,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 15,
+     "best": 19,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 83.33577153523763,
+     "survivors": 75,
+     "caught": 0,
+     "skill": {
+      "alone": 16.98,
+      "hunted": 9.613333333333333
+     }
+    },
+    {
+     "generation": 16,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 88.28935719807943,
+     "survivors": 69,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 17,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8266666666666667,
+     "meanTopSpeed": 87.54352317810059,
+     "survivors": 72,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 18,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 86.76189987182617,
+     "survivors": 71,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 19,
+     "best": 14,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.88,
+     "meanTopSpeed": 87.73726130167643,
+     "survivors": 58,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 20,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 84.8068575032552,
+     "survivors": 63,
+     "caught": 0,
+     "skill": {
+      "alone": 19.913333333333334,
+      "hunted": 10.453333333333333
+     }
+    },
+    {
+     "generation": 21,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 86.65990366617838,
+     "survivors": 50,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 22,
+     "best": 14,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 87.96390698750814,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 23,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 86.18454004923503,
+     "survivors": 53,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 24,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 86.09041440327962,
+     "survivors": 56,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 25,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 87.4172545115153,
+     "survivors": 60,
+     "caught": 0,
+     "skill": {
+      "alone": 23.273333333333333,
+      "hunted": 11.293333333333333
+     }
+    },
+    {
+     "generation": 26,
+     "best": 14,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 87.99505915323893,
+     "survivors": 57,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 27,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 88.54112477620443,
+     "survivors": 50,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 28,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 92.43810419718424,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 29,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8333333333333335,
+     "meanTopSpeed": 93.89440058390299,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 30,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 97.02920600891113,
+     "survivors": 36,
+     "caught": 0,
+     "skill": {
+      "alone": 23.5,
+      "hunted": 13.173333333333334
+     }
+    },
+    {
+     "generation": 31,
+     "best": 23,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 98.08998102823894,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 32,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 96.118318456014,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 33,
+     "best": 28,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 98.0638385518392,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 34,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 98.33549713134765,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 35,
+     "best": 16,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 100.05488637288411,
+     "survivors": 37,
+     "caught": 0,
+     "skill": {
+      "alone": 31.88,
+      "hunted": 17.033333333333335
+     }
+    },
+    {
+     "generation": 36,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 98.44757802327474,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 37,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 97.97774116516113,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 38,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 95.69818537394205,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 39,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 97.82932777404785,
+     "survivors": 33,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 40,
+     "best": 16,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 99.22712056477864,
+     "survivors": 39,
+     "caught": 0,
+     "skill": {
+      "alone": 29.006666666666668,
+      "hunted": 16.886666666666667
+     }
+    },
+    {
+     "generation": 41,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 97.04985727945963,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 42,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 94.25259895324707,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 43,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 94.56748489379883,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 44,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 94.57728828430176,
+     "survivors": 50,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 45,
+     "best": 27,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 92.80570816040039,
+     "survivors": 51,
+     "caught": 0,
+     "skill": {
+      "alone": 30.42,
+      "hunted": 17.026666666666667
+     }
+    },
+    {
+     "generation": 46,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 91.96907119750976,
+     "survivors": 50,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 47,
+     "best": 31,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 89.4559524790446,
+     "survivors": 54,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 48,
+     "best": 18,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 88.82396151224772,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 49,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 4.04,
+     "meanTopSpeed": 90.60077662150066,
+     "survivors": 53,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 50,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 90.12394620259603,
+     "survivors": 47,
+     "caught": 0,
+     "skill": {
+      "alone": 32.00666666666667,
+      "hunted": 16.866666666666667
+     }
+    },
+    {
+     "generation": 51,
+     "best": 22,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 91.6518805440267,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 52,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 4.013333333333334,
+     "meanTopSpeed": 93.34984555562338,
+     "survivors": 52,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 53,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 93.86461296081544,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 54,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 93.03816151936849,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 55,
+     "best": 23,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 91.51494049072265,
+     "survivors": 52,
+     "caught": 0,
+     "skill": {
+      "alone": 32.24666666666667,
+      "hunted": 19.053333333333335
+     }
+    },
+    {
+     "generation": 56,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 91.3896684773763,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 57,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.02,
+     "meanTopSpeed": 91.8072162882487,
+     "survivors": 54,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 58,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 93.448146387736,
+     "survivors": 55,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 59,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 94.67407272338868,
+     "survivors": 51,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 60,
+     "best": 13,
+     "median": 3,
+     "worst": 0,
+     "mean": 4,
+     "meanTopSpeed": 93.28643880208334,
+     "survivors": 50,
+     "caught": 0,
+     "skill": {
+      "alone": 33.693333333333335,
+      "hunted": 18.273333333333333
+     }
+    }
+   ]
+  },
+  {
+   "seed": 8,
+   "history": [
+    {
+     "generation": 1,
+     "best": 44,
+     "median": 0,
+     "worst": 0,
+     "mean": 1.4066666666666667,
+     "meanTopSpeed": 86.2887412516276,
+     "survivors": 79,
+     "caught": 0,
+     "skill": {
+      "alone": 1.7733333333333334,
+      "hunted": 1.2
+     }
+    },
+    {
+     "generation": 2,
+     "best": 40,
+     "median": 0,
+     "worst": 0,
+     "mean": 2.986666666666667,
+     "meanTopSpeed": 89.65605842590332,
+     "survivors": 80,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 3,
+     "best": 38,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.56,
+     "meanTopSpeed": 91.77665278116862,
+     "survivors": 65,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 4,
+     "best": 32,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.473333333333333,
+     "meanTopSpeed": 92.83981793721517,
+     "survivors": 66,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 5,
+     "best": 23,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.566666666666667,
+     "meanTopSpeed": 90.7386017481486,
+     "survivors": 64,
+     "caught": 0,
+     "skill": {
+      "alone": 7.14,
+      "hunted": 5
+     }
+    },
+    {
+     "generation": 6,
+     "best": 27,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.6333333333333333,
+     "meanTopSpeed": 92.51925219217937,
+     "survivors": 65,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 7,
+     "best": 33,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.5533333333333332,
+     "meanTopSpeed": 93.29541974385579,
+     "survivors": 60,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 8,
+     "best": 27,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.7266666666666666,
+     "meanTopSpeed": 94.19723968505859,
+     "survivors": 57,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 9,
+     "best": 32,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.66,
+     "meanTopSpeed": 99.1568555323283,
+     "survivors": 57,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 10,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.7,
+     "meanTopSpeed": 98.51389125823975,
+     "survivors": 52,
+     "caught": 0,
+     "skill": {
+      "alone": 13.573333333333334,
+      "hunted": 8.513333333333334
+     }
+    },
+    {
+     "generation": 11,
+     "best": 25,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.68,
+     "meanTopSpeed": 104.96747057596842,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 12,
+     "best": 36,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.8866666666666667,
+     "meanTopSpeed": 109.39880330403646,
+     "survivors": 30,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 13,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8266666666666667,
+     "meanTopSpeed": 113.35958511352538,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 14,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.6666666666666665,
+     "meanTopSpeed": 111.3864252726237,
+     "survivors": 30,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 15,
+     "best": 36,
+     "median": 1,
+     "worst": 0,
+     "mean": 3.8266666666666667,
+     "meanTopSpeed": 105.56519833882649,
+     "survivors": 45,
+     "caught": 0,
+     "skill": {
+      "alone": 16.286666666666665,
+      "hunted": 9.466666666666667
+     }
+    },
+    {
+     "generation": 16,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8266666666666667,
+     "meanTopSpeed": 102.28813924153646,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 17,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8933333333333335,
+     "meanTopSpeed": 101.15275395711264,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 18,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 100.21952387491862,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 19,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9133333333333336,
+     "meanTopSpeed": 98.10273312886557,
+     "survivors": 48,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 20,
+     "best": 25,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8466666666666667,
+     "meanTopSpeed": 95.90018704732259,
+     "survivors": 42,
+     "caught": 0,
+     "skill": {
+      "alone": 20.36,
+      "hunted": 10.486666666666666
+     }
+    },
+    {
+     "generation": 21,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8666666666666667,
+     "meanTopSpeed": 96.17428304036459,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 22,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 97.01588134765625,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 23,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.84,
+     "meanTopSpeed": 98.18259867350261,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 24,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 96.94010879516601,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 25,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 92.29571756998698,
+     "survivors": 47,
+     "caught": 0,
+     "skill": {
+      "alone": 24.26,
+      "hunted": 13.973333333333333
+     }
+    },
+    {
+     "generation": 26,
+     "best": 21,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 96.39002883911132,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 27,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9066666666666667,
+     "meanTopSpeed": 99.05831654866536,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 28,
+     "best": 20,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 96.41805648803711,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 29,
+     "best": 24,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.94,
+     "meanTopSpeed": 93.26822458902994,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 30,
+     "best": 22,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.933333333333333,
+     "meanTopSpeed": 97.92709482828776,
+     "survivors": 42,
+     "caught": 0,
+     "skill": {
+      "alone": 30.76,
+      "hunted": 16.866666666666667
+     }
+    },
+    {
+     "generation": 31,
+     "best": 17,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 93.10259905497233,
+     "survivors": 40,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 32,
+     "best": 17,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 95.15271118164063,
+     "survivors": 45,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 33,
+     "best": 16,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 90.94647555033366,
+     "survivors": 54,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 34,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.96,
+     "meanTopSpeed": 93.49341845194499,
+     "survivors": 44,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 35,
+     "best": 22,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 95.03883895874023,
+     "survivors": 46,
+     "caught": 0,
+     "skill": {
+      "alone": 31.433333333333334,
+      "hunted": 17.2
+     }
+    },
+    {
+     "generation": 36,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 89.64668001810709,
+     "survivors": 50,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 37,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 4.006666666666667,
+     "meanTopSpeed": 88.17291219075521,
+     "survivors": 46,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 38,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 93.81140963236491,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 39,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 93.49247469584147,
+     "survivors": 42,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 40,
+     "best": 22,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 97.09468322753906,
+     "survivors": 38,
+     "caught": 0,
+     "skill": {
+      "alone": 32.36666666666667,
+      "hunted": 17.113333333333333
+     }
+    },
+    {
+     "generation": 41,
+     "best": 27,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 95.85859100341797,
+     "survivors": 41,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 42,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 95.09869338989257,
+     "survivors": 49,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 43,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 94.8678820292155,
+     "survivors": 43,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 44,
+     "best": 16,
+     "median": 2,
+     "worst": 0,
+     "mean": 4.013333333333334,
+     "meanTopSpeed": 91.76684303283692,
+     "survivors": 47,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 45,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 92.11468976338705,
+     "survivors": 44,
+     "caught": 0,
+     "skill": {
+      "alone": 30.553333333333335,
+      "hunted": 17.546666666666667
+     }
+    },
+    {
+     "generation": 46,
+     "best": 18,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.98,
+     "meanTopSpeed": 93.83070912679037,
+     "survivors": 39,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 47,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 94.58295255025227,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 48,
+     "best": 19,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.966666666666667,
+     "meanTopSpeed": 92.60607561747233,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 49,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9466666666666668,
+     "meanTopSpeed": 92.45788871765137,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 50,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 91.20996925354004,
+     "survivors": 41,
+     "caught": 0,
+     "skill": {
+      "alone": 32.74,
+      "hunted": 18.513333333333332
+     }
+    },
+    {
+     "generation": 51,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.92,
+     "meanTopSpeed": 93.21778099060059,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 52,
+     "best": 23,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.993333333333333,
+     "meanTopSpeed": 92.98125490824381,
+     "survivors": 37,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 53,
+     "best": 22,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.8533333333333335,
+     "meanTopSpeed": 98.59126012166341,
+     "survivors": 21,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 54,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9266666666666667,
+     "meanTopSpeed": 98.4070588429769,
+     "survivors": 32,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 55,
+     "best": 18,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.9,
+     "meanTopSpeed": 100.65567794799804,
+     "survivors": 27,
+     "caught": 0,
+     "skill": {
+      "alone": 32.406666666666666,
+      "hunted": 15.32
+     }
+    },
+    {
+     "generation": 56,
+     "best": 19,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 100.87313532511394,
+     "survivors": 35,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 57,
+     "best": 20,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.973333333333333,
+     "meanTopSpeed": 95.90960172017415,
+     "survivors": 38,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 58,
+     "best": 16,
+     "median": 2.5,
+     "worst": 0,
+     "mean": 3.986666666666667,
+     "meanTopSpeed": 92.89547192891439,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 59,
+     "best": 21,
+     "median": 2,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 92.9478628285726,
+     "survivors": 36,
+     "caught": 0,
+     "skill": null
+    },
+    {
+     "generation": 60,
+     "best": 15,
+     "median": 3,
+     "worst": 0,
+     "mean": 3.953333333333333,
+     "meanTopSpeed": 91.64280804951986,
+     "survivors": 36,
+     "caught": 0,
+     "skill": {
+      "alone": 31.126666666666665,
+      "hunted": 16.46
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -20,8 +20,8 @@
           <h1>Do predators make prey smarter, or just faster?</h1>
           <p>
             Every creature starts with a random brain. Those that eat the most become
-            parents of the next generation. Red hunters chase whatever they can see.
-            Fast-forward to watch the prey improve.
+            parents of the next generation. The red hunters learn the same way, by
+            what they catch. Fast-forward to watch both sides improve.
           </p>
         </header>
 
@@ -42,10 +42,13 @@
 
         <section class="brain" aria-labelledby="brain-title">
           <div class="brain-head">
-            <h2 id="brain-title">Its brain, live</h2>
-            <button id="next" type="button">Next creature</button>
+            <h2 id="brain-title">Live brain</h2>
+            <div class="row">
+              <button id="next-hunter" type="button">Hunter</button>
+              <button id="next" type="button">Prey</button>
+            </div>
           </div>
-          <canvas id="brain" role="img" aria-label="Diagram of the selected creature's neural network. The sentence below describes what it is doing."></canvas>
+          <canvas id="brain" role="img" aria-label="Diagram of the selected animal's neural network. The sentence below describes what it is doing."></canvas>
           <p id="thought"></p>
           <p class="key"><span class="plus"></span>pushes up <span class="minus"></span>pushes down. Thicker lines carry more signal.</p>
         </section>
@@ -99,8 +102,9 @@
           </label>
           <label>Predators
             <select id="predators">
-              <option value="0">None</option>
-              <option value="6" selected>6 hunters, following a script</option>
+              <option value="learning" selected>6 hunters that learn</option>
+              <option value="scripted">6 hunters following a script</option>
+              <option value="none">None</option>
             </select>
           </label>
           <div class="row">
@@ -123,7 +127,7 @@
           <div class="table">
             <table>
               <thead>
-                <tr><th>Generation</th><th>Skill, no predators</th><th>Skill, predators</th><th>Caught</th><th>Best</th><th>Median</th><th>Worst</th><th>Top speed</th></tr>
+                <tr><th>Generation</th><th>Prey skill, no predators</th><th>Prey skill, predators</th><th>Hunter skill</th><th>Caught</th><th>Best</th><th>Median</th><th>Worst</th><th>Top speed</th></tr>
               </thead>
               <tbody id="progress-rows"></tbody>
             </table>

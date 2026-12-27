@@ -11,8 +11,10 @@ interface Reference {
 
 interface ChartSpec {
   title: string;
-  /** Line drawn for each generation. */
-  value: (r: GenerationRecord) => number;
+  /** Height of the line, or null where nothing was measured. */
+  value: (r: GenerationRecord) => number | null;
+  /** True if it only means something when hunters evolve. */
+  hunters?: boolean;
   /** Shaded range around the line, if there is one. */
   range?: (r: GenerationRecord) => [number, number];
   references?: Reference[];
@@ -22,40 +24,49 @@ interface ChartSpec {
 }
 
 /** Scores measured once with `npm run evolve`. Tests check that they still hold. */
-export const HAND_WIRED = { alone: 30.6, hunted: 19.6 };
-export const RANDOM = { alone: 1.6, hunted: 1.0 };
+export const HAND_WIRED = { alone: 30.9, hunted: 19.1 };
+export const HUNTER = { scripted: 2.0 };
+export const RANDOM = { alone: 1.6, hunted: 0.9 };
 
 const CHARTS: ChartSpec[] = [
   {
-    title: 'Skill with no predators',
-    value: (r) => r.testScore,
+    title: 'Prey skill, alone',
+    value: (r) => r.skill?.alone ?? null,
     references: [
       { value: HAND_WIRED.alone, label: 'wired by hand' },
       { value: RANDOM.alone, label: 'random' },
     ],
     atLeast: 36,
-    read: (r) => r.testScore.toFixed(1),
+    read: (r) => `${r.skill?.alone.toFixed(1)} food`,
   },
   {
-    title: 'Skill with predators',
-    value: (r) => r.testScoreHunted,
+    title: 'Prey skill, hunted',
+    value: (r) => r.skill?.hunted ?? null,
     references: [
       { value: HAND_WIRED.hunted, label: 'wired by hand' },
       { value: RANDOM.hunted, label: 'random' },
     ],
     // The same scale as the chart beside it, so the two can be compared by eye.
     atLeast: 36,
-    read: (r) => r.testScoreHunted.toFixed(1),
+    read: (r) => `${r.skill?.hunted.toFixed(1)} food`,
   },
   {
-    title: 'Fitness: best, median, and worst',
+    title: 'Hunter skill',
+    hunters: true,
+    value: (r) => r.skill?.hunters ?? null,
+    references: [{ value: HUNTER.scripted, label: 'scripted' }],
+    atLeast: 2.4,
+    read: (r) => `${r.skill?.hunters?.toFixed(1)} catches`,
+  },
+  {
+    title: 'Prey fitness',
     value: (r) => r.median,
     range: (r) => [r.worst, r.best],
     atLeast: 10,
-    read: (r) => `${r.best}, ${r.median}, ${r.worst}`,
+    read: (r) => `${r.worst} to ${r.best}, median ${r.median}`,
   },
   {
-    title: 'Average top speed at birth',
+    title: 'Prey top speed',
     value: (r) => r.meanTopSpeed,
     atLeast: 140,
     read: (r) => r.meanTopSpeed.toFixed(1),
@@ -65,7 +76,12 @@ const CHARTS: ChartSpec[] = [
 /** Small charts that share one horizontal axis: the generation. */
 export class ProgressCharts {
   private records: GenerationRecord[] = [];
-  private readonly figures: { svg: SVGSVGElement; readout: HTMLElement; spec: ChartSpec }[] = [];
+  private readonly figures: {
+    figure: HTMLElement;
+    svg: SVGSVGElement;
+    readout: HTMLElement;
+    spec: ChartSpec;
+  }[] = [];
   /** Generation under the pointer, or null. */
   private focus: number | null = null;
 
@@ -86,7 +102,7 @@ export class ProgressCharts {
       svg.setAttribute('aria-label', `${spec.title}, per generation. The table below has the numbers.`);
       figure.append(caption, svg);
       container.append(figure);
-      this.figures.push({ svg, readout, spec });
+      this.figures.push({ figure, svg, readout, spec });
 
       svg.addEventListener('pointermove', (event) => this.point(svg, event));
       svg.addEventListener('pointerdown', (event) => this.point(svg, event));
@@ -98,7 +114,9 @@ export class ProgressCharts {
     new ResizeObserver(() => this.draw()).observe(container);
   }
 
-  clear(): void {
+  /** Empties the charts for a new run. */
+  clear(huntersEvolve: boolean): void {
+    for (const { figure, spec } of this.figures) figure.hidden = spec.hunters === true && !huntersEvolve;
     this.records = [];
     this.focus = null;
     this.tableBody.replaceChildren();
@@ -108,9 +126,10 @@ export class ProgressCharts {
   add(records: GenerationRecord[]): void {
     if (records.length === 0) return;
     this.records.push(...records);
+    const skill = (value: number | undefined): string => value?.toFixed(1) ?? '–';
     for (const r of records) {
       const row = document.createElement('tr');
-      const cells = [r.generation, r.testScore.toFixed(1), r.testScoreHunted.toFixed(1), r.caught, r.best, r.median, r.worst, r.meanTopSpeed.toFixed(1)];
+      const cells = [r.generation, skill(r.skill?.alone), skill(r.skill?.hunted), skill(r.skill?.hunters), r.caught, r.best, r.median, r.worst, r.meanTopSpeed.toFixed(1)];
       for (const value of cells) {
         const cell = document.createElement('td');
         cell.textContent = String(value);
@@ -148,11 +167,13 @@ export class ProgressCharts {
     if (width === 0) return;
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
 
+    const measured = records.filter((r) => spec.value(r) !== null);
+    const valueOf = (r: GenerationRecord): number => spec.value(r) ?? 0;
     const highest = Math.max(
       spec.atLeast,
-      ...records.map((r) => (spec.range ? spec.range(r)[1] : spec.value(r))),
+      ...measured.map((r) => (spec.range ? spec.range(r)[1] : valueOf(r))),
     );
-    const step = [5, 10, 20, 50, 100, 200].find((s) => highest / s <= 4) ?? 500;
+    const step = [1, 2, 5, 10, 20, 50, 100, 200].find((s) => highest / s <= 4) ?? 500;
     const top = Math.max(highest, step);
     const x = (generation: number): number =>
       PAD.left + ((generation - 1) / (this.span - 1)) * (width - PAD.left - PAD.right);
@@ -182,7 +203,7 @@ export class ProgressCharts {
 
     const path = (points: [number, number][]): string =>
       points.map(([px, py], i) => `${i ? 'L' : 'M'}${px.toFixed(1)} ${py.toFixed(1)}`).join('');
-    const latest = records[records.length - 1];
+    const latest = measured[measured.length - 1];
     if (latest) {
       if (spec.range) {
         const { range } = spec;
@@ -192,14 +213,21 @@ export class ProgressCharts {
         add('path', { d: path(upper), class: 'edge' });
       }
       add('path', {
-        d: path(records.map((r) => [x(r.generation), y(spec.value(r))])),
+        d: path(measured.map((r) => [x(r.generation), y(valueOf(r))])),
         class: 'line',
       });
-      const shown = this.focus === null ? latest : records[this.focus - 1]!;
+      // Under the pointer, show the nearest generation that was measured.
+      const { focus } = this;
+      const shown =
+        focus === null
+          ? latest
+          : measured.reduce((a, b) =>
+              Math.abs(b.generation - focus) < Math.abs(a.generation - focus) ? b : a,
+            );
       if (this.focus !== null) {
         add('line', { x1: x(shown.generation), x2: x(shown.generation), y1: PAD.top, y2: height - PAD.bottom, class: 'cursor' });
       }
-      add('circle', { cx: x(shown.generation), cy: y(spec.value(shown)), r: 4, class: 'dot' });
+      add('circle', { cx: x(shown.generation), cy: y(valueOf(shown)), r: 4, class: 'dot' });
       readout.textContent = `Generation ${shown.generation}: ${spec.read(shown)}`;
     } else {
       readout.textContent = 'Appears after the first generation.';

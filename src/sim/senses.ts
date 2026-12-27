@@ -40,6 +40,8 @@ const EDGES = Float64Array.from({ length: RAYS + 1 }, (_, i) => {
 const wall = new Float64Array(RAYS);
 const food = new Float64Array(RAYS);
 const danger = new Float64Array(RAYS);
+const RAY_COS = Float64Array.from({ length: RAYS }, (_, k) => cos((k - (RAYS - 1) / 2) * RAY_WIDTH));
+const RAY_SIN = Float64Array.from({ length: RAYS }, (_, k) => sin((k - (RAYS - 1) / 2) * RAY_WIDTH));
 const DANGER_COS = Float64Array.from({ length: RAYS }, (_, k) => cos((k - (RAYS - 1) / 2) * DANGER_WIDTH));
 const DANGER_SIN = Float64Array.from({ length: RAYS }, (_, k) => sin((k - (RAYS - 1) / 2) * DANGER_WIDTH));
 /** Circles of land close enough to see. Grows as needed. */
@@ -58,11 +60,11 @@ export function sense(world: World, i: number, out: Float64Array): void {
   const y = world.y[i]!;
   const heading = world.heading[i]!;
 
-  const visible = lookAtLand(world.land, x, y, heading);
-  food.fill(VIEW_RANGE);
-
   const c = cos(heading);
   const s = sin(heading);
+  const visible = lookAtLand(world.land, x, y, c, s);
+  food.fill(VIEW_RANGE);
+
   const nearby = world.nearbyFood;
   const n = world.foodGrid.query(x, y, VIEW_RANGE, nearby);
   for (let k = 0; k < n; k++) {
@@ -96,12 +98,12 @@ export function senseAsPredator(world: World, p: number, out: Float64Array): voi
   const x = predators.x[p]!;
   const y = predators.y[p]!;
   const heading = predators.heading[p]!;
-  lookAtLand(world.land, x, y, heading);
+  const c = cos(heading);
+  const s = sin(heading);
+  lookAtLand(world.land, x, y, c, s);
   const prey = food; // The same scratch space, holding distances to prey here.
   prey.fill(VIEW_RANGE);
 
-  const c = cos(heading);
-  const s = sin(heading);
   for (let i = 0; i < world.count; i++) {
     if (!world.alive[i]) continue;
     const dx = world.x[i]! - x;
@@ -172,7 +174,7 @@ function isHidden(land: Land, visible: number, x: number, y: number, dx: number,
 }
 
 /** Fills `wall` for each ray. Returns how many circles of land are near enough to see. */
-function lookAtLand(land: Land, x: number, y: number, heading: number): number {
+function lookAtLand(land: Land, x: number, y: number, c: number, s: number): number {
   // Most land is out of sight. Ruling it out once is cheaper than once per ray.
   let visible = 0;
   for (let id = 0; id < land.count; id++) {
@@ -182,8 +184,10 @@ function lookAtLand(land: Land, x: number, y: number, heading: number): number {
     if (dx * dx + dy * dy < reach * reach) visibleLand[visible++] = id;
   }
   for (let ray = 0; ray < RAYS; ray++) {
-    const angle = heading + (ray - (RAYS - 1) / 2) * RAY_WIDTH;
-    wall[ray] = distanceToWall(land, visible, x, y, cos(angle), sin(angle));
+    // Rotate each ray's fixed direction by the heading, using the angle-sum formulas.
+    const ux = c * RAY_COS[ray]! - s * RAY_SIN[ray]!;
+    const uy = s * RAY_COS[ray]! + c * RAY_SIN[ray]!;
+    wall[ray] = distanceToWall(land, visible, x, y, ux, uy);
   }
   return visible;
 }

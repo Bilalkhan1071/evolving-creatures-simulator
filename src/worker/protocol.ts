@@ -38,9 +38,10 @@ export interface Frame {
   inspection: Inspection | null;
 }
 
-/** One creature's senses and brain at one moment. */
+/** The senses and brain of one creature or one hunter at one moment. */
 export interface Inspection {
-  creature: number;
+  kind: 'prey' | 'hunter';
+  index: number;
   inputs: Float64Array;
   hidden: Float64Array;
   outputs: Float64Array;
@@ -58,9 +59,9 @@ export interface LandShape {
 
 export type ToWorker =
   /** `world` numbers each load, so replies about an earlier world can be ignored. */
-  | { type: 'load'; world: number; settings: Settings; brains: BrainKind }
-  /** Follow one creature, or the next living one after it. */
-  | { type: 'select'; creature: number }
+  | { type: 'load'; world: number; settings: Settings; brains: BrainKind; huntersLearn: boolean }
+  /** Follow one creature (or the next living one after it), or one hunter with a brain. */
+  | { type: 'select'; kind: 'prey' | 'hunter'; index: number }
   | { type: 'run'; ticks: number }
   | { type: 'fastForward'; on: boolean };
 
@@ -69,7 +70,7 @@ export type FromWorker =
    * A new map: the first one, the next generation's, or wherever fast-forward
    * stopped. `records` holds the generations finished since the last message.
    */
-  | { type: 'newMap'; world: number; land: LandShape; frame: Frame; records: GenerationRecord[] }
+  | { type: 'newMap'; world: number; huntersThink: boolean; land: LandShape; frame: Frame; records: GenerationRecord[] }
   | { type: 'frame'; world: number; frame: Frame }
   | { type: 'inspected'; world: number; inspection: Inspection | null }
   | { type: 'progress'; world: number; stats: Stats; records: GenerationRecord[] };

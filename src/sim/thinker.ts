@@ -1,7 +1,18 @@
 import { brainSize, forward } from './brain.ts';
 import type { Controller } from './controller.ts';
 import { Rng } from './rng.ts';
-import { ENERGY_AT, FOOD_AT, INPUTS, PREDATOR_AT, RAYS, sense, SPEED_AT, WALL_AT } from './senses.ts';
+import {
+  ENERGY_AT,
+  FOOD_AT,
+  HUNTER_INPUTS,
+  INPUTS,
+  PREDATOR_AT,
+  RAYS,
+  sense,
+  senseAsPredator,
+  SPEED_AT,
+  WALL_AT,
+} from './senses.ts';
 import type { World } from './world.ts';
 
 export const HIDDEN = 12;
@@ -9,19 +20,30 @@ export const HIDDEN = 12;
 export const OUTPUTS = 2;
 export const BRAIN_SIZE = brainSize(INPUTS, HIDDEN, OUTPUTS);
 
-/** Steers each creature with its own neural network. */
+export const HUNTER_BRAIN_SIZE = brainSize(HUNTER_INPUTS, HIDDEN, OUTPUTS);
+
+/** Steers each creature, or each hunter, with its own neural network. */
 export class Thinker implements Controller {
-  readonly inputs = new Float64Array(INPUTS);
+  readonly inputs: Float64Array;
+  /** Numbers in one brain. */
+  readonly size: number;
   readonly hidden = new Float64Array(HIDDEN);
   readonly outputs = new Float64Array(OUTPUTS);
 
   /** `brains` holds one brain per creature, back to back. */
-  constructor(readonly brains: Float32Array) {}
+  constructor(
+    readonly brains: Float32Array,
+    private readonly kind: 'prey' | 'hunter' = 'prey',
+  ) {
+    this.inputs = new Float64Array(kind === 'prey' ? INPUTS : HUNTER_INPUTS);
+    this.size = kind === 'prey' ? BRAIN_SIZE : HUNTER_BRAIN_SIZE;
+  }
 
   /** Leaves the activations in inputs, hidden, and outputs. Changes nothing in the world. */
   think(world: World, i: number): void {
-    sense(world, i, this.inputs);
-    forward(this.brains, i * BRAIN_SIZE, this.inputs, this.hidden, this.outputs);
+    if (this.kind === 'prey') sense(world, i, this.inputs);
+    else senseAsPredator(world, i, this.inputs);
+    forward(this.brains, i * this.size, this.inputs, this.hidden, this.outputs);
   }
 
   act(world: World, i: number, out: Float64Array): void {
@@ -36,10 +58,24 @@ export function randomBrains(seed: number, creatures: number): Float32Array {
   return Float32Array.from({ length: creatures * BRAIN_SIZE }, () => rng.range(-1, 1));
 }
 
+export function randomHunterBrains(seed: number, hunters: number): Float32Array {
+  const rng = new Rng(seed, 'hunter brains');
+  return Float32Array.from({ length: hunters * HUNTER_BRAIN_SIZE }, () => rng.range(-1, 1));
+}
+
+/** Copies out the chosen brains, in the order given. */
+export function pickBrains(brains: Float32Array, size: number, chosen: ArrayLike<number>): Float32Array {
+  const picked = new Float32Array(chosen.length * size);
+  for (let i = 0; i < chosen.length; i++) {
+    picked.set(brains.subarray(chosen[i]! * size, (chosen[i]! + 1) * size), i * size);
+  }
+  return picked;
+}
+
 /**
  * A brain with weights chosen by a person: steer toward food, away from walls
- * and predators, and cruise. It shows what this network is capable of, and gives evolution
- * something to beat.
+ * and predators, and cruise. It shows what this network is capable of, and gives
+ * evolution something to beat.
  */
 export function handWiredBrain(): Float32Array {
   const brain = new Float32Array(BRAIN_SIZE);

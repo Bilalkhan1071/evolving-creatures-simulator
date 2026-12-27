@@ -43,14 +43,23 @@ export function forward(
   layer(weights, next, hidden, outputs);
 }
 
+/** Scratch list of the inputs that are not 0. */
+const active = new Int32Array(256);
+
 /** Computes one layer from the one before it. Returns where the next layer's weights begin. */
 function layer(weights: Float32Array, start: number, from: Float64Array, to: Float64Array): number {
-  let w = start; // Weights are stored in the order they are used, so just walk forward.
+  // Most senses are silent at any moment, and a 0 adds nothing to any total.
+  // Listing the others once saves about half the work.
+  let count = 0;
+  for (let i = 0; i < from.length; i++) if (from[i] !== 0) active[count++] = i;
+
+  let w = start;
   for (let neuron = 0; neuron < to.length; neuron++) {
     let total = 0;
-    for (let i = 0; i < from.length; i++) total += from[i]! * weights[w++]!;
-    total += weights[w++]!; // The bias.
+    for (let k = 0; k < count; k++) total += from[active[k]!]! * weights[w + active[k]!]!;
+    total += weights[w + from.length]!; // The bias.
     to[neuron] = tanh(total);
+    w += from.length + 1;
   }
   return w;
 }

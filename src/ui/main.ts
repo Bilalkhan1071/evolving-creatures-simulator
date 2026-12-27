@@ -29,6 +29,7 @@ const status = element('status');
 
 const predatorsSelect = element<HTMLSelectElement>('predators');
 const brainsSelect = element<HTMLSelectElement>('brains');
+const nextHunterButton = element<HTMLButtonElement>('next-hunter');
 const chartCanvas = element<HTMLCanvasElement>('chart');
 const renderer = new ChartRenderer(chartCanvas);
 const brainCanvas = element<HTMLCanvasElement>('brain');
@@ -51,15 +52,15 @@ let needsDraw = true;
 let fresh = true;
 let inspection: Inspection | null = null;
 
-function load(settings: Settings, brains: BrainKind): void {
+function load(settings: Settings, brains: BrainKind, huntersLearn: boolean): void {
   ready = false;
   fresh = true;
-  progress.clear();
+  progress.clear(huntersLearn);
   element('progress').hidden = brains !== 'evolving';
   extinct = false;
   stepping = false;
   setFastForward(false, false);
-  send({ type: 'load', world: ++worldId, settings, brains });
+  send({ type: 'load', world: ++worldId, settings, brains, huntersLearn });
 }
 
 function draw(): void {
@@ -149,6 +150,7 @@ worker.onmessage = (event: MessageEvent<FromWorker>): void => {
       inspection = message.frame.inspection;
       showThought();
       renderer.setLand(message.land);
+      nextHunterButton.disabled = !message.huntersThink;
       progress.add(message.records);
       if (fresh) status.textContent = playing ? '' : 'Ready. Press Play to start.';
       fresh = false;
@@ -228,24 +230,35 @@ function resize(): void {
 }
 
 function loadFromForm(): void {
+  const brains = brainsSelect.value as BrainKind;
+  // Hunters can only learn alongside prey that are evolving too.
+  const huntersLearn = predatorsSelect.value === 'learning' && brains === 'evolving';
   load({
     ...DEFAULT_SETTINGS,
     seed: seedInput.valueAsNumber,
     creatures: Number(creaturesSelect.value),
-    predators: Number(predatorsSelect.value),
-  }, brainsSelect.value as BrainKind);
+    predators: predatorsSelect.value === 'none' ? 0 : 6,
+  }, brains, huntersLearn);
 }
 
 playButton.addEventListener('click', () => setPlaying(!playing));
 chartCanvas.addEventListener('click', (event) => {
   const view = playback.view();
   if (!view || fastForwarding) return;
-  const creature = renderer.pick(event.offsetX, event.offsetY, view.from);
-  if (creature >= 0) send({ type: 'select', creature });
+  const picked = renderer.pick(event.offsetX, event.offsetY, view.from);
+  if (!picked) return;
+  if (picked.kind === 'hunter' && nextHunterButton.disabled) {
+    status.textContent = 'This hunter follows a script, so it has no brain to show.';
+    return;
+  }
+  send({ type: 'select', ...picked });
 });
-element('next').addEventListener('click', () => {
-  if (inspection) send({ type: 'select', creature: inspection.creature + 1 });
-});
+/** Shows the next one of the kind already on screen, or the first of the other kind. */
+function selectNext(kind: 'prey' | 'hunter'): void {
+  send({ type: 'select', kind, index: inspection?.kind === kind ? inspection.index + 1 : 0 });
+}
+element('next').addEventListener('click', () => selectNext('prey'));
+nextHunterButton.addEventListener('click', () => selectNext('hunter'));
 stepButton.addEventListener('click', step);
 fastButton.addEventListener('click', () => setFastForward(!fastForwarding));
 for (const input of document.querySelectorAll<HTMLInputElement>('input[name="speed"]')) {

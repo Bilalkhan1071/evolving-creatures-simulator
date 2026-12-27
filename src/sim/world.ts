@@ -52,6 +52,8 @@ export class World {
   private readonly patchY: number[] = [];
   /** Fraction of the next piece of food that has grown so far. */
   private growth = 0;
+  /** True if the food index is out of date. */
+  private foodChanged = false;
 
   // Scratch space, reused every tick.
   private readonly claimedBy: Int32Array;
@@ -155,7 +157,10 @@ export class World {
       if (this.alive[i] && this.energy[i]! <= 0) this.die(i);
     }
     this.regrow();
-    this.foodGrid.rebuild(this.foodX, this.foodY, this.foodCount);
+    if (this.foodChanged) {
+      this.foodGrid.rebuild(this.foodX, this.foodY, this.foodCount);
+      this.foodChanged = false;
+    }
     this.tick++;
   }
 
@@ -271,6 +276,7 @@ export class World {
       if (i < 0) continue;
       this.energy[i] = Math.min(ENERGY.max, this.energy[i]! + FOOD.energy);
       this.eaten[i]!++;
+      this.foodChanged = true;
       const last = --this.foodCount;
       this.foodX[f] = this.foodX[last]!;
       this.foodY[f] = this.foodY[last]!;
@@ -316,6 +322,7 @@ export class World {
       if (!this.isWater(x, y, BODY.radius)) continue;
       this.foodX[this.foodCount] = x;
       this.foodY[this.foodCount] = y;
+      this.foodChanged = true;
       this.foodCount++;
       return true;
     }

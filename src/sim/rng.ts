@@ -60,6 +60,16 @@ export class Rng {
     return total;
   }
 
+  /** Whole numbers from 0 up to n, in random order. */
+  shuffled(n: number): number[] {
+    const order = Array.from({ length: n }, (_, i) => i);
+    for (let i = n - 1; i > 0; i--) {
+      const j = this.int(i + 1);
+      [order[i], order[j]] = [order[j]!, order[i]!];
+    }
+    return order;
+  }
+
   /** The complete internal state, for fingerprints and saved runs. */
   state(): [number, number, number, number] {
     return [this.a, this.b, this.c, this.counter];
