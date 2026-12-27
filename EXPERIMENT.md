@@ -80,4 +80,6 @@ npm run analyze
 
 ## Changes
 
-None yet.
+None to the plan or the analysis. The laptop's battery ran out a few minutes into the first runs. The computer hibernated and the runs resumed from memory when it woke. No run was lost or repeated.
+
+Results: [results/experiment.md](results/experiment.md).

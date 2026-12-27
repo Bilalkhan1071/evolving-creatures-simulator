@@ -1,5 +1,7 @@
 # 9. Scripted predators
 
+> Some numbers here changed later. See [decision 11](0011-a-fair-world.md) for the current world.
+
 **Decision.** Predators chase the nearest creature they can see and patrol when they see none. After a catch they rest for 2 seconds. They have a fixed body, never starve, and never die.
 
 **Two ways to escape.** A predator's top speed is 110, a little above the average creature's, and it turns at 2.4 radians per second against a creature's 3.5. Prey can evolve to outrun it, at a high energy cost, or to out-turn it, which takes timing. If only one were possible, the experiment would have a single possible answer.

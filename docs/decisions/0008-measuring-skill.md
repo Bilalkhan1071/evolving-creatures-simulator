@@ -1,5 +1,7 @@
 # 8. Measuring skill apart from fitness
 
+> Some numbers here changed later. See [decision 11](0011-a-fair-world.md) for the current world.
+
 **Decision.** In the first generation and every fifth after that, brains are tested in 15 fixed worlds that are never used for training. Everyone gets the same body (top speed 80), and there are 10 creatures per world. The skill score is the average food eaten per creature.
 
 **Why not fitness.** In the first trials, average fitness stuck near 4 within ten generations, and the best score fell. Evolution had not stalled. With 150 creatures sharing about 620 pieces of food, the average cannot go much above 4 however clever they get.

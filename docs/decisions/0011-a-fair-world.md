@@ -22,6 +22,8 @@
 
 Evolved results were looked at along the way, to find out why dodging failed to appear. This is why the experiment uses new seeds and new test worlds.
 
+**Outcome.** Prey now learn to dodge, and only when dodging is useful. The experiment's results are in [results/experiment.md](../../results/experiment.md).
+
 **Tried and dropped.** None of these clearly helped prey learn to dodge:
 
 | Change | Effect of the blindfold, in extra captures per 100 |

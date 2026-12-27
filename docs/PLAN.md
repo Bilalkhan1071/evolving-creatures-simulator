@@ -10,7 +10,7 @@
 | Better | Worse | Specialized |
 | No better | Any | Not smarter |
 
-Exact metrics, margins, and tests will be fixed in `EXPERIMENT.md` before the final runs.
+Exact metrics, margins, and tests are in [EXPERIMENT.md](../EXPERIMENT.md).
 
 ## Conditions
 
@@ -21,14 +21,11 @@ Exact metrics, margins, and tests will be fixed in `EXPERIMENT.md` before the fi
 
 Evolving predator speed as well is an open option. If we add it, it is a separate, exploratory condition.
 
-## Open question before the experiment
-
-Prey do not seem to get better at dodging, only at finding food. Before freezing the plan, find out whether dodging pays too little to evolve, or whether something in the setup prevents it. An experiment where prey cannot get smarter about predators could not answer the question.
-
 ## Phases
 
 - **Phase 1, done** (tag `phase-1`): a world, brains, evolution, and scripted predators.
 - **Phase 2, done** (tag `phase-2`): predators that learn, evolving alongside the prey.
+- **Phase 3, done:** a world that can answer the question, and the experiment that does.
 
 The milestones below are the finer steps.
 
@@ -40,8 +37,8 @@ The milestones below are the finer steps.
 | 2 | Senses and brains, plus the live brain view from milestone 4 | Done |
 | 3 | Evolution, progress chart, experiment runner, baselines, replay format, first public demo | Done, not yet published |
 | 4 | Comparison, lineage of one creature, world tools | |
-| 5 | Scripted predators, random-death control, co-evolving predators | Scripted predators done, learning predators done, random-death control still to do. Started before milestone 4 |
-| 6 | Pilot, frozen plan, final runs, brain/body swap, crossover and brain-size tests | |
+| 5 | Scripted predators, random-death control, co-evolving predators | Scripted predators done, learning predators done, random-death control done. Started before milestone 4 |
+| 6 | Pilot, frozen plan, final runs, brain/body swap, crossover and brain-size tests | Done |
 | 7 | Performance, visual polish, guided intro, results page, README | |
 
 ## Starting choices, to be tuned in the pilot

@@ -1,5 +1,7 @@
 # 10. Predators that learn
 
+> Some numbers here changed later. See [decision 11](0011-a-fair-world.md) for the current world.
+
 **Decision.** 48 hunters evolve alongside the prey. They use the same kind of network (15 inputs, 12 hidden neurons, 2 outputs) and the same selection, crossover, and mutation. Their fitness is the number of prey they catch. Their bodies never change.
 
 **Why 48, when only 6 hunt at once.** Six is too few to evolve. One lucky hunter's children would replace all variety within a few generations.

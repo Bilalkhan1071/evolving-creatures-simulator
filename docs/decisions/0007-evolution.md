@@ -1,5 +1,7 @@
 # 7. How creatures evolve
 
+> Some numbers here changed later. See [decision 11](0011-a-fair-world.md) for the current world.
+
 **Decision.** Generations of 150 live for 40 simulated seconds, each in a new world. Then:
 
 1. **Fitness** is the number of pieces of food eaten.
