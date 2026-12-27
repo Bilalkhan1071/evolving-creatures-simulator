@@ -1,0 +1,7 @@
+{
+  // The simulation core is checked without DOM or Node types, so it cannot
+  // compile if it reaches for the browser, the filesystem, or a timer.
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "lib": ["ES2022"], "types": [] },
+  "include": ["src/sim"]
+}

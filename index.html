@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="An evolution simulator that asks whether predators make prey smarter, or just faster." />
+    <meta name="theme-color" content="#eccf8f" />
+    <title>Smarter or faster? An evolving creatures simulator</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23a6d4e6'/%3E%3Cpath d='M16 3Q25 14 21 28H11Q7 14 16 3Z' fill='%2313232e'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <main>
+      <div class="sea" id="sea">
+        <canvas id="chart" role="img" aria-label="Map of the world, seen from above: islands, food, and creatures moving through the water. The readings beside it give the same information as numbers."></canvas>
+        <p class="overlay" id="overlay" hidden></p>
+      </div>
+
+      <div class="shore">
+        <header>
+          <h1>Do predators make prey smarter, or just faster?</h1>
+          <p>
+            A small neural network steers each creature. Tap one to watch it think.
+          </p>
+        </header>
+
+        <section class="controls" aria-label="Playback">
+          <div class="row">
+            <button id="play" class="primary" type="button">Play</button>
+            <button id="step" type="button">Step</button>
+            <button id="fast" type="button" aria-pressed="false">Fast-forward</button>
+          </div>
+          <fieldset class="speeds">
+            <legend>Speed</legend>
+            <label><input type="radio" name="speed" value="1" checked /><span>1×</span></label>
+            <label><input type="radio" name="speed" value="2" /><span>2×</span></label>
+            <label><input type="radio" name="speed" value="4" /><span>4×</span></label>
+            <label><input type="radio" name="speed" value="8" /><span>8×</span></label>
+          </fieldset>
+        </section>
+
+        <section class="brain" aria-labelledby="brain-title">
+          <div class="brain-head">
+            <h2 id="brain-title">Its brain, live</h2>
+            <button id="next" type="button">Next creature</button>
+          </div>
+          <canvas id="brain" role="img" aria-label="Diagram of the selected creature's neural network. The sentence below describes what it is doing."></canvas>
+          <p id="thought"></p>
+          <p class="key"><span class="plus"></span>pushes up <span class="minus"></span>pushes down. Thicker lines carry more signal.</p>
+        </section>
+
+        <section aria-label="Readings">
+          <dl>
+            <div><dt>Time</dt><dd id="time">0 s</dd></div>
+            <div><dt>Alive</dt><dd id="alive">–</dd></div>
+            <div><dt>Food</dt><dd id="food">–</dd></div>
+            <div><dt>Average energy</dt><dd id="energy">–</dd></div>
+            <div class="wide"><dt>Average top speed of the living</dt><dd id="top-speed">–</dd></div>
+          </dl>
+          <p class="status" id="status" role="status"></p>
+        </section>
+
+        <details class="legend">
+          <summary>Map symbols</summary>
+          <ul>
+            <li><canvas data-symbol="full"></canvas>Well fed</li>
+            <li><canvas data-symbol="mid"></canvas>Below half energy</li>
+            <li><canvas data-symbol="low"></canvas>Nearly starved</li>
+            <li><canvas data-symbol="fast"></canvas>Longer hull, faster body</li>
+            <li><canvas data-symbol="wreck"></canvas>Starved</li>
+            <li><canvas data-symbol="food"></canvas>Food</li>
+          </ul>
+        </details>
+
+        <form id="world-form">
+          <h2>World</h2>
+          <div class="row">
+            <label>Seed <input id="seed" type="number" min="0" max="4294967295" step="1" value="1" required /></label>
+            <label>Creatures
+              <select id="creatures">
+                <option>50</option>
+                <option selected>150</option>
+                <option>500</option>
+              </select>
+            </label>
+          </div>
+          <label>Brains
+            <select id="brains">
+              <option value="handWired" selected>Wired by hand to seek food</option>
+              <option value="random">Random</option>
+            </select>
+          </label>
+          <div class="row">
+            <button type="submit">Start over</button>
+            <button type="button" id="random">Random seed</button>
+          </div>
+        </form>
+
+        <p class="small">
+          Fingerprint <code id="fingerprint">–</code><br />
+          The same seed at the same tick gives the same fingerprint on any device.
+          Tick <span id="tick">0</span>, <span id="fps">–</span> frames per second.
+        </p>
+      </div>
+    </main>
+    <script type="module" src="/src/ui/main.ts"></script>
+  </body>
+</html>
