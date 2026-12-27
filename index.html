@@ -19,7 +19,8 @@
         <header>
           <h1>Do predators make prey smarter, or just faster?</h1>
           <p>
-            A small neural network steers each creature. Tap one to watch it think.
+            Every creature starts with a random brain. Those that eat the most become
+            parents of the next generation. Fast-forward to watch them get smarter.
           </p>
         </header>
 
@@ -50,6 +51,7 @@
 
         <section aria-label="Readings">
           <dl>
+            <div class="wide"><dt>Generation</dt><dd id="generation">–</dd></div>
             <div><dt>Time</dt><dd id="time">0 s</dd></div>
             <div><dt>Alive</dt><dd id="alive">–</dd></div>
             <div><dt>Food</dt><dd id="food">–</dd></div>
@@ -85,8 +87,9 @@
           </div>
           <label>Brains
             <select id="brains">
-              <option value="handWired" selected>Wired by hand to seek food</option>
-              <option value="random">Random</option>
+              <option value="evolving" selected>Evolving from random</option>
+              <option value="handWired">Wired by hand, not evolving</option>
+              <option value="random">Random, not evolving</option>
             </select>
           </label>
           <div class="row">
@@ -101,6 +104,21 @@
           Tick <span id="tick">0</span>, <span id="fps">–</span> frames per second.
         </p>
       </div>
+
+      <section class="progress" id="progress" aria-label="Progress of evolution">
+        <div id="charts"></div>
+        <details>
+          <summary>Numbers for every generation</summary>
+          <div class="table">
+            <table>
+              <thead>
+                <tr><th>Generation</th><th>Skill</th><th>Best</th><th>Median</th><th>Worst</th><th>Top speed</th></tr>
+              </thead>
+              <tbody id="progress-rows"></tbody>
+            </table>
+          </div>
+        </details>
+      </section>
     </main>
     <script type="module" src="/src/ui/main.ts"></script>
   </body>

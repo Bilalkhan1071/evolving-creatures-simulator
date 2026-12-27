@@ -16,7 +16,7 @@ export class Thinker implements Controller {
   readonly outputs = new Float64Array(OUTPUTS);
 
   /** `brains` holds one brain per creature, back to back. */
-  constructor(readonly brains: Float64Array) {}
+  constructor(readonly brains: Float32Array) {}
 
   /** Leaves the activations in inputs, hidden, and outputs. Changes nothing in the world. */
   think(world: World, i: number): void {
@@ -31,9 +31,9 @@ export class Thinker implements Controller {
   }
 }
 
-export function randomBrains(seed: number, creatures: number): Float64Array {
+export function randomBrains(seed: number, creatures: number): Float32Array {
   const rng = new Rng(seed, 'brains');
-  return Float64Array.from({ length: creatures * BRAIN_SIZE }, () => rng.range(-1, 1));
+  return Float32Array.from({ length: creatures * BRAIN_SIZE }, () => rng.range(-1, 1));
 }
 
 /**
@@ -41,8 +41,8 @@ export function randomBrains(seed: number, creatures: number): Float64Array {
  * and cruise. It shows what this network is capable of, and gives evolution
  * something to beat.
  */
-export function handWiredBrain(): Float64Array {
-  const brain = new Float64Array(BRAIN_SIZE);
+export function handWiredBrain(): Float32Array {
+  const brain = new Float32Array(BRAIN_SIZE);
   const intoHidden = (neuron: number, input: number, weight: number): void => {
     brain[neuron * (INPUTS + 1) + input] = weight;
   };
@@ -72,8 +72,8 @@ export function handWiredBrain(): Float64Array {
 }
 
 /** The same brain for every creature. */
-export function clones(brain: Float64Array, creatures: number): Float64Array {
-  const all = new Float64Array(creatures * brain.length);
+export function clones(brain: Float32Array, creatures: number): Float32Array {
+  const all = new Float32Array(creatures * brain.length);
   for (let i = 0; i < creatures; i++) all.set(brain, i * brain.length);
   return all;
 }

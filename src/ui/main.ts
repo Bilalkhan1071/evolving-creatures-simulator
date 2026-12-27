@@ -5,8 +5,10 @@ import './style.css';
 
 import { ChartRenderer } from '../render/chart.ts';
 import { BrainView, describe } from '../render/brain-view.ts';
+import { ProgressCharts } from '../render/progress.ts';
 import { drawSymbols } from '../render/symbols.ts';
 import { DEFAULT_SETTINGS, DT, type Settings } from '../sim/config.ts';
+import { DEFAULT_EVOLUTION } from '../sim/evolution.ts';
 import type { BrainKind, Frame, FromWorker, Inspection, Stats, ToWorker } from '../worker/protocol.ts';
 import { Playback } from './playback.ts';
 
@@ -30,6 +32,7 @@ const chartCanvas = element<HTMLCanvasElement>('chart');
 const renderer = new ChartRenderer(chartCanvas);
 const brainCanvas = element<HTMLCanvasElement>('brain');
 const brainView = new BrainView(brainCanvas);
+const progress = new ProgressCharts(element('charts'), element('progress-rows'));
 const playback = new Playback<Frame>();
 const worker = new Worker(new URL('../worker/sim.worker.ts', import.meta.url), { type: 'module' });
 const send = (message: ToWorker): void => worker.postMessage(message);
@@ -43,10 +46,15 @@ let stepping = false;
 let extinct = false;
 let speed = 1;
 let needsDraw = true;
+/** True until the first map of a newly loaded world arrives. */
+let fresh = true;
 let inspection: Inspection | null = null;
 
 function load(settings: Settings, brains: BrainKind): void {
   ready = false;
+  fresh = true;
+  progress.clear();
+  element('progress').hidden = brains !== 'evolving';
   extinct = false;
   stepping = false;
   setFastForward(false, false);
@@ -66,18 +74,25 @@ function showThought(): void {
 
 function showStats(stats: Stats): void {
   const living = stats.alive > 0;
-  element('time').textContent = `${Math.floor(stats.tick * DT)} s`;
+  const evolving = stats.generation > 0;
+  const seconds = Math.floor(stats.tick * DT);
+  element('generation').textContent = evolving ? String(stats.generation) : 'Not evolving';
+  element('time').textContent = evolving ? `${seconds} of ${DEFAULT_EVOLUTION.seconds} s` : `${seconds} s`;
   element('tick').textContent = String(stats.tick);
   element('alive').textContent = String(stats.alive);
   element('food').textContent = String(stats.food);
   element('energy').textContent = living ? stats.meanEnergy.toFixed(0) : '–';
   element('top-speed').textContent = living ? stats.meanTopSpeed.toFixed(1) : '–';
   element('fingerprint').textContent = stats.fingerprint;
-  if (!living && !extinct) {
+  if (evolving && fastForwarding) {
+    overlay.textContent = `Generation ${stats.generation}\nThe map is off while evolution runs ahead.`;
+  }
+  // While evolving, an empty map just means the next generation is about to start.
+  if (!living && !evolving && !extinct) {
     extinct = true;
     playing = false;
     setFastForward(false);
-    status.textContent = `Every creature had starved by ${Math.floor(stats.tick * DT)} seconds.`;
+    status.textContent = `Every creature had starved by ${seconds} seconds.`;
     updateButtons();
   }
 }
@@ -126,13 +141,16 @@ worker.onmessage = (event: MessageEvent<FromWorker>): void => {
   const message = event.data;
   if (message.world !== worldId) return;
   switch (message.type) {
-    case 'loaded':
+    case 'newMap':
       ready = true;
       playback.reset(message.frame);
       inspection = message.frame.inspection;
       showThought();
       renderer.setLand(message.land);
-      status.textContent = playing ? '' : 'Ready. Press Play to start.';
+      progress.add(message.records);
+      if (fresh) status.textContent = playing ? '' : 'Ready. Press Play to start.';
+      fresh = false;
+      stepping = false;
       showStats(message.frame.stats);
       updateButtons();
       break;
@@ -152,9 +170,7 @@ worker.onmessage = (event: MessageEvent<FromWorker>): void => {
       break;
     case 'progress':
       if (!fastForwarding) return;
-      overlay.textContent =
-        `Drawing is off while the world runs ahead.\n` +
-        `${Math.round(message.ticksPerSecond * DT).toLocaleString()} times normal speed`;
+      progress.add(message.records);
       showStats(message.stats);
       break;
   }
@@ -203,7 +219,7 @@ function onFrame(now: number): void {
 }
 
 function resize(): void {
-  renderer.resize(sea.clientWidth, sea.clientHeight, devicePixelRatio);
+  renderer.resize(chartCanvas.clientWidth, chartCanvas.clientHeight, devicePixelRatio);
   brainView.resize(brainCanvas.clientWidth, brainCanvas.clientHeight, devicePixelRatio);
   // Draw at once: resizing a canvas clears it.
   draw();

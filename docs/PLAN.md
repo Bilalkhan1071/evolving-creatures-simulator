@@ -25,9 +25,9 @@ Evolving predator speed as well is an open option. If we add it, it is a separat
 
 | # | Contents | Status |
 |---|---|---|
-| 1 | World, movement, energy, food | In review |
-| 2 | Senses and brains, plus the live brain view from milestone 4 | In review |
-| 3 | Evolution, progress chart, experiment runner, baselines, replay format, first public demo. *The author writes mutation and selection.* | |
+| 1 | World, movement, energy, food | Done |
+| 2 | Senses and brains, plus the live brain view from milestone 4 | Done |
+| 3 | Evolution, progress chart, experiment runner, baselines, replay format, first public demo | In review, not yet published |
 | 4 | Comparison, lineage of one creature, world tools | |
 | 5 | Scripted predators, random-death control, co-evolving predators | |
 | 6 | Pilot, frozen plan, final runs, brain/body swap, crossover and brain-size tests | |
@@ -36,6 +36,6 @@ Evolving predator speed as well is an open option. If we add it, it is a separat
 ## Starting choices, to be tuned in the pilot
 
 - **Brain:** 7 rays, each sensing food, predators, and walls, plus energy and speed: 23 inputs, 12 hidden neurons, 2 outputs, 314 weights and biases.
-- **Fitness:** total food energy eaten, the same in every condition. Being caught already costs a creature its remaining meals.
+- **Fitness:** pieces of food eaten, the same in every condition. Being caught already costs a creature its remaining meals.
 - **Edited worlds:** drawing walls, triggering a famine, or adding predators marks a run as modified and keeps it out of the experiment.
 - **Left out:** sound, 3D, multiple species, evolving network shapes. WebGL only if profiling shows Canvas misses the target.

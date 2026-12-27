@@ -1,5 +1,6 @@
 import { ENERGY, WORLD_HEIGHT, WORLD_WIDTH } from './config.ts';
 import { cos, PI, sin } from './math.ts';
+import type { Land } from './land.ts';
 import type { World } from './world.ts';
 
 export const RAYS = 7;
@@ -23,6 +24,8 @@ const EDGES = Float64Array.from({ length: RAYS + 1 }, (_, i) => {
 
 const wall = new Float64Array(RAYS);
 const food = new Float64Array(RAYS);
+/** Circles of land close enough to see. Grows as needed. */
+const visibleLand: number[] = [];
 
 /**
  * Fills `out` with what a creature senses. All values run from 0 to 1, and
@@ -37,9 +40,19 @@ export function sense(world: World, i: number, out: Float64Array): void {
   const y = world.y[i]!;
   const heading = world.heading[i]!;
 
+  // Most land is out of sight. Ruling it out once is cheaper than once per ray.
+  const { land } = world;
+  let visible = 0;
+  for (let id = 0; id < land.count; id++) {
+    const dx = land.x[id]! - x;
+    const dy = land.y[id]! - y;
+    const reach = VIEW_RANGE + land.r[id]!;
+    if (dx * dx + dy * dy < reach * reach) visibleLand[visible++] = id;
+  }
+
   for (let ray = 0; ray < RAYS; ray++) {
     const angle = heading + (ray - (RAYS - 1) / 2) * RAY_WIDTH;
-    wall[ray] = distanceToWall(world, x, y, cos(angle), sin(angle));
+    wall[ray] = distanceToWall(land, visible, x, y, cos(angle), sin(angle));
     food[ray] = VIEW_RANGE;
   }
 
@@ -73,15 +86,22 @@ export function sense(world: World, i: number, out: Float64Array): void {
 }
 
 /** Distance along a direction to land or the world's edge, at most VIEW_RANGE. */
-function distanceToWall(world: World, x: number, y: number, ux: number, uy: number): number {
+function distanceToWall(
+  land: Land,
+  visible: number,
+  x: number,
+  y: number,
+  ux: number,
+  uy: number,
+): number {
   let best = VIEW_RANGE;
   if (ux > 0) best = Math.min(best, (WORLD_WIDTH - x) / ux);
   else if (ux < 0) best = Math.min(best, -x / ux);
   if (uy > 0) best = Math.min(best, (WORLD_HEIGHT - y) / uy);
   else if (uy < 0) best = Math.min(best, -y / uy);
 
-  const { land } = world;
-  for (let id = 0; id < land.count; id++) {
+  for (let k = 0; k < visible; k++) {
+    const id = visibleLand[k]!;
     const dx = land.x[id]! - x;
     const dy = land.y[id]! - y;
     const r = land.r[id]!;

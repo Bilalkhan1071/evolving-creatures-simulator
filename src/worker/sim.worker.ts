@@ -1,3 +1,4 @@
+import { Evolution, type GenerationRecord } from '../sim/evolution.ts';
 import { BRAIN_SIZE, clones, handWiredBrain, randomBrains, Thinker } from '../sim/thinker.ts';
 import { World } from '../sim/world.ts';
 import {
@@ -14,12 +15,45 @@ const FAST_FORWARD_CHUNK = 40;
 
 let world: World | null = null;
 let thinker: Thinker | null = null;
+/** Set only while evolving. It then owns the world and the brains. */
+let evolution: Evolution | null = null;
+let unsent: GenerationRecord[] = [];
 let selected = 0;
 let worldId = 0;
 let fastForwarding = false;
 
 function post(message: FromWorker, transfer: Transferable[] = []): void {
   self.postMessage(message, { transfer });
+}
+
+/** Advances one tick. Returns true if a new generation, and so a new map, began. */
+function step(): boolean {
+  if (!evolution) {
+    world!.step(thinker!);
+    return false;
+  }
+  if (!evolution.step()) return false;
+  unsent.push(evolution.history[evolution.history.length - 1]!);
+  world = evolution.world;
+  thinker = evolution.thinker;
+  // Children are ordered with the elites first, so this follows the best brain so far.
+  selected = 0;
+  return true;
+}
+
+function takeRecords(): GenerationRecord[] {
+  const records = unsent;
+  unsent = [];
+  return records;
+}
+
+function sendMap(w: World, t: Thinker): void {
+  const { x, y, r } = w.land;
+  const frame = capture(w, t);
+  post({ type: 'newMap', world: worldId, land: { x, y, r }, frame, records: takeRecords() }, [
+    frame.creatures.buffer,
+    frame.food.buffer,
+  ]);
 }
 
 function measure(w: World): Stats {
@@ -32,6 +66,7 @@ function measure(w: World): Stats {
   }
   const n = Math.max(1, w.aliveCount);
   return {
+    generation: evolution?.generation ?? 0,
     tick: w.tick,
     alive: w.aliveCount,
     food: w.foodCount,
@@ -80,16 +115,12 @@ function sendFrame(w: World, t: Thinker): void {
 
 function fastForward(): void {
   if (!fastForwarding || !world || !thinker) return;
-  const startTick = world.tick;
   const start = performance.now();
-  let elapsed = 0;
   // The clock decides how much work fits in a chunk. It never affects a tick's result.
-  while (elapsed < FAST_FORWARD_CHUNK && world.aliveCount > 0) {
-    for (let t = 0; t < 20 && world.aliveCount > 0; t++) world.step(thinker);
-    elapsed = performance.now() - start;
+  while (performance.now() - start < FAST_FORWARD_CHUNK && world.aliveCount > 0) {
+    for (let t = 0; t < 20 && world.aliveCount > 0; t++) step();
   }
-  const ticksPerSecond = elapsed > 0 ? ((world.tick - startTick) / elapsed) * 1000 : 0;
-  post({ type: 'progress', world: worldId, stats: measure(world), ticksPerSecond });
+  post({ type: 'progress', world: worldId, stats: measure(world), records: takeRecords() });
   if (world.aliveCount > 0) setTimeout(fastForward, 0);
   else fastForwarding = false;
 }
@@ -100,15 +131,22 @@ self.onmessage = (event: MessageEvent<ToWorker>): void => {
     case 'load': {
       fastForwarding = false;
       worldId = message.world;
-      world = new World(message.settings);
-      thinker = new Thinker(
-        message.brains === 'random'
-          ? randomBrains(message.settings.seed, world.count)
-          : clones(handWiredBrain(), world.count),
-      );
+      unsent = [];
       selected = 0;
-      const { x, y, r } = world.land;
-      post({ type: 'loaded', world: worldId, land: { x, y, r }, frame: capture(world, thinker) });
+      if (message.brains === 'evolving') {
+        evolution = Evolution.start(message.settings);
+        world = evolution.world;
+        thinker = evolution.thinker;
+      } else {
+        evolution = null;
+        world = new World(message.settings);
+        thinker = new Thinker(
+          message.brains === 'random'
+            ? randomBrains(message.settings.seed, world.count)
+            : clones(handWiredBrain(), world.count),
+        );
+      }
+      sendMap(world, thinker);
       break;
     }
     case 'select':
@@ -118,7 +156,12 @@ self.onmessage = (event: MessageEvent<ToWorker>): void => {
       break;
     case 'run':
       if (!world || !thinker) return;
-      for (let t = 0; t < message.ticks; t++) world.step(thinker);
+      for (let t = 0; t < message.ticks; t++) {
+        if (!step()) continue;
+        // Stop at the start of the new generation, so none of it goes unseen.
+        sendMap(world, thinker);
+        return;
+      }
       sendFrame(world, thinker);
       break;
     case 'fastForward': {
@@ -126,7 +169,7 @@ self.onmessage = (event: MessageEvent<ToWorker>): void => {
       fastForwarding = message.on;
       if (message.on && !wasRunning) fastForward();
       // Leaving fast-forward: show where the world ended up.
-      if (!message.on && world && thinker) sendFrame(world, thinker);
+      if (!message.on && world && thinker) sendMap(world, thinker);
       break;
     }
   }

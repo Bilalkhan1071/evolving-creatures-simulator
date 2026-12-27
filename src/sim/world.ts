@@ -53,7 +53,8 @@ export class World {
   private readonly action = new Float64Array(2);
   private readonly actions: Float64Array;
 
-  constructor(settings: Settings) {
+  /** Without `topSpeeds`, bodies are random. */
+  constructor(settings: Settings, topSpeeds?: ArrayLike<number>) {
     this.settings = { ...settings };
     const n = settings.creatures;
     const capacity = settings.foodCapacity;
@@ -87,7 +88,9 @@ export class World {
       this.x[i] = at.x;
       this.y[i] = at.y;
       this.heading[i] = spawn.range(-PI, PI);
-      this.topSpeed[i] = spawn.range(BODY.minTopSpeed, BODY.maxTopSpeed);
+      // Always draw, so that supplying bodies does not change where anyone starts.
+      const random = spawn.range(BODY.minTopSpeed, BODY.maxTopSpeed);
+      this.topSpeed[i] = topSpeeds ? topSpeeds[i]! : random;
     }
 
     this.foodRng = new Rng(settings.seed, 'food');

@@ -33,7 +33,7 @@ export function brainSize(inputs: number, hidden: number, outputs: number): numb
  * `weights` may hold many brains back to back. This one starts at `start`.
  */
 export function forward(
-  weights: Float64Array,
+  weights: Float32Array,
   start: number,
   inputs: Float64Array,
   hidden: Float64Array,
@@ -44,7 +44,7 @@ export function forward(
 }
 
 /** Computes one layer from the one before it. Returns where the next layer's weights begin. */
-function layer(weights: Float64Array, start: number, from: Float64Array, to: Float64Array): number {
+function layer(weights: Float32Array, start: number, from: Float64Array, to: Float64Array): number {
   let w = start; // Weights are stored in the order they are used, so just walk forward.
   for (let neuron = 0; neuron < to.length; neuron++) {
     let total = 0;

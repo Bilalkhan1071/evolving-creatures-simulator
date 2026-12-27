@@ -1,4 +1,5 @@
 import type { Settings } from '../sim/config.ts';
+import type { GenerationRecord } from '../sim/evolution.ts';
 
 /** Numbers stored per creature in Frame.creatures, in this order. */
 export const FIELDS = 6;
@@ -10,6 +11,8 @@ export const F_TOP_SPEED = 4;
 export const F_ALIVE = 5;
 
 export interface Stats {
+  /** 0 when nothing is evolving. */
+  generation: number;
   tick: number;
   alive: number;
   food: number;
@@ -35,10 +38,11 @@ export interface Inspection {
   inputs: Float64Array;
   hidden: Float64Array;
   outputs: Float64Array;
-  weights: Float64Array;
+  weights: Float32Array;
 }
 
-export type BrainKind = 'handWired' | 'random';
+/** 'evolving' begins random and improves. The others stay as they are. */
+export type BrainKind = 'evolving' | 'handWired' | 'random';
 
 export interface LandShape {
   x: number[];
@@ -55,7 +59,11 @@ export type ToWorker =
   | { type: 'fastForward'; on: boolean };
 
 export type FromWorker =
-  | { type: 'loaded'; world: number; land: LandShape; frame: Frame }
+  /**
+   * A new map: the first one, the next generation's, or wherever fast-forward
+   * stopped. `records` holds the generations finished since the last message.
+   */
+  | { type: 'newMap'; world: number; land: LandShape; frame: Frame; records: GenerationRecord[] }
   | { type: 'frame'; world: number; frame: Frame }
   | { type: 'inspected'; world: number; inspection: Inspection | null }
-  | { type: 'progress'; world: number; stats: Stats; ticksPerSecond: number };
+  | { type: 'progress'; world: number; stats: Stats; records: GenerationRecord[] };

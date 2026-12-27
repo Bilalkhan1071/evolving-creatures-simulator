@@ -9,7 +9,7 @@ import { World } from '../src/sim/world.ts';
 function run(weights: number[], inputs: number[], hiddenCount: number, outputCount: number, start = 0) {
   const hidden = new Float64Array(hiddenCount);
   const outputs = new Float64Array(outputCount);
-  forward(Float64Array.from(weights), start, Float64Array.from(inputs), hidden, outputs);
+  forward(Float32Array.from(weights), start, Float64Array.from(inputs), hidden, outputs);
   return { hidden, outputs };
 }
 
@@ -17,13 +17,13 @@ describe('forward', () => {
   it('matches one neuron per layer worked out by hand', () => {
     // hidden = tanh(0.5 * 2 + 0.1), output = tanh(hidden * 3 - 0.2)
     const { hidden, outputs } = run([2, 0.1, 3, -0.2], [0.5], 1, 1);
-    expect(hidden[0]).toBeCloseTo(tanh(1.1), 12);
-    expect(outputs[0]).toBeCloseTo(tanh(tanh(1.1) * 3 - 0.2), 12);
+    expect(hidden[0]).toBeCloseTo(tanh(1.1), 6);
+    expect(outputs[0]).toBeCloseTo(tanh(tanh(1.1) * 3 - 0.2), 6);
   });
 
   it('adds up every input', () => {
     const { hidden } = run([1, 2, 3, 0.5, 0, 0], [0.1, 0.2, -0.3], 1, 1);
-    expect(hidden[0]).toBeCloseTo(tanh(0.1 + 0.4 - 0.9 + 0.5), 12);
+    expect(hidden[0]).toBeCloseTo(tanh(0.1 + 0.4 - 0.9 + 0.5), 6);
   });
 
   it('gives each neuron its own weights and bias', () => {
@@ -35,10 +35,10 @@ describe('forward', () => {
     ];
     const { hidden, outputs } = run(weights, [0.3, -0.6], 2, 2);
     const [h0, h1] = [tanh(0.3), tanh(-0.6 + 0.5)];
-    expect(hidden[0]).toBeCloseTo(h0, 12);
-    expect(hidden[1]).toBeCloseTo(h1, 12);
-    expect(outputs[0]).toBeCloseTo(tanh(h0 + h1), 12);
-    expect(outputs[1]).toBeCloseTo(tanh(h0 - h1 + 0.25), 12);
+    expect(hidden[0]).toBeCloseTo(h0, 6);
+    expect(hidden[1]).toBeCloseTo(h1, 6);
+    expect(outputs[0]).toBeCloseTo(tanh(h0 + h1), 6);
+    expect(outputs[1]).toBeCloseTo(tanh(h0 - h1 + 0.25), 6);
   });
 
   it('reads the brain that begins at `start`', () => {
@@ -48,7 +48,7 @@ describe('forward', () => {
   });
 
   it('leaves nothing behind from the previous run', () => {
-    const weights = Float64Array.of(2, 0.1, 3, -0.2);
+    const weights = Float32Array.of(2, 0.1, 3, -0.2);
     const hidden = new Float64Array(1);
     const outputs = new Float64Array(1);
     forward(weights, 0, Float64Array.of(0.5), hidden, outputs);
@@ -67,7 +67,7 @@ describe('brainSize', () => {
 
 describe('Thinker', () => {
   const settings = { ...DEFAULT_SETTINGS, creatures: 60, foodCapacity: 120, foodPerSecond: 4 };
-  const live = (brains: Float64Array, ticks: number): World => {
+  const live = (brains: Float32Array, ticks: number): World => {
     const world = new World(settings);
     const thinker = new Thinker(brains);
     for (let t = 0; t < ticks; t++) world.step(thinker);
@@ -90,7 +90,7 @@ describe('Thinker', () => {
   });
 
   it('feeds creatures far better when hand-wired than when random', () => {
-    const meals = (brains: Float64Array): number =>
+    const meals = (brains: Float32Array): number =>
       live(brains, 1800).eaten.reduce((a, b) => a + b, 0);
     expect(handWiredBrain()).toHaveLength(BRAIN_SIZE);
     expect(meals(clones(handWiredBrain(), 60))).toBeGreaterThan(meals(randomBrains(4, 60)) * 1.5);

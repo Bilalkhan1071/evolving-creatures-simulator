@@ -26,4 +26,19 @@ Same laptop, `npm run bench`. Every creature now casts 7 rays and runs its netwo
 
 At 500 creatures this is about 29 times slower than milestone 1, though the world only needs 30 ticks per second. Drawing 500 creatures plus the brain view, in headless Chrome as above: median frame 16.7 ms, 99th percentile 16.8 ms.
 
-The experiment runner will feel this cost more than the app does, so profile vision before the final runs. No phone has been measured yet.
+## Milestone 3: evolution
+
+Ruling out land beyond sight once per creature, instead of once per ray, with identical results:
+
+| Creatures | Before | After |
+|---|---|---|
+| 150 | 0.800 ms | 0.665 ms |
+| 500 | 2.629 ms | 2.244 ms |
+| 1,000 | 4.918 ms | 4.179 ms |
+
+Evolution on the same laptop, including the skill test after each generation:
+
+- Command line: 8 runs of 60 generations took 49 seconds on 8 processes.
+- Fast-forward in headless Chromium: 16 generations in 8.2 seconds, with two other browsers running at the same time.
+
+No phone has been measured yet.

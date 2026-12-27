@@ -49,8 +49,24 @@ export class Rng {
     return Math.floor(this.next() * n);
   }
 
+  /**
+   * Roughly normal, with mean 0 and standard deviation 1. Adding twelve uniform
+   * draws gives a bell curve without needing a logarithm, which engines may
+   * round differently.
+   */
+  normal(): number {
+    let total = -6;
+    for (let i = 0; i < 12; i++) total += this.next();
+    return total;
+  }
+
   /** The complete internal state, for fingerprints and saved runs. */
   state(): [number, number, number, number] {
     return [this.a, this.b, this.c, this.counter];
   }
+}
+
+/** A new seed for the nth thing of its kind, unrelated to its neighbours. */
+export function deriveSeed(seed: number, label: string, n: number): number {
+  return new Rng(seed, `${label}:${n}`).nextUint32();
 }
