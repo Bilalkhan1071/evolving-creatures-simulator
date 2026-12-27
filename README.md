@@ -1,6 +1,10 @@
 # Smarter or faster?
 
-**Do predators make prey smarter, or just faster?** In this simulation, mostly smarter. Creatures with tiny neural networks evolved for 200 generations. Those that grew up with predators gathered about 10% more food among predators, even after their brains were moved into identical bodies.
+A small world that runs in your browser, where creatures evolve their own brains. I made it for fun, to answer one question: **do predators make prey smarter, or just faster?**
+
+**What it is.** Each creature has a tiny neural network for a brain, and it starts out random, so at first most of them are hopeless. The ones that eat the most have children with slightly changed brains. Over many generations they learn to find food and dodge hunters, and nobody programs them to. The hunters can evolve too. You can click any creature and watch its brain work.
+
+**What it shows.** Predators made prey smarter, and barely any faster. Prey that grew up with hunters found about 10% more food when hunted, even with every brain tested in an identical body. When just as many creatures died at random instead, they got no smarter. Danger only taught them something when they could avoid it.
 
 ![Creatures with random brains wander among islands while red hunters circle. Evolution then runs for 100 generations and the skill charts climb. The evolved prey steer toward food, with one creature's vision and neural network shown live.](docs/images/demo.gif)
 
