@@ -1,13 +1,16 @@
 import { BODY, ENERGY, WORLD_HEIGHT, WORLD_WIDTH } from '../sim/config.ts';
-import { FOOD_AT, RAY_WIDTH, RAYS, VIEW_RANGE, WALL_AT } from '../sim/senses.ts';
+import { PREDATOR } from '../sim/predators.ts';
+import { DANGER_WIDTH, FOOD_AT, PREDATOR_AT, RAY_WIDTH, RAYS, VIEW_RANGE, WALL_AT } from '../sim/senses.ts';
 import {
   F_ALIVE,
+  F_CAUGHT,
   F_ENERGY,
   F_HEADING,
   F_TOP_SPEED,
   F_X,
   F_Y,
   FIELDS,
+  PREDATOR_FIELDS,
   type Frame,
   type Inspection,
   type LandShape,
@@ -15,6 +18,7 @@ import {
 
 export const INK = '#13232e';
 export const MAGENTA = '#a3195b';
+export const DANGER_RED = '#c9341c';
 const FOOD_GREEN = '#0f7a55';
 const DEEP = '#fbfdfb';
 const LAND = '#eccf8f';
@@ -108,6 +112,32 @@ export class ChartRenderer {
     if (inspection) this.drawVision(from, to, mix, inspection);
     this.drawFood(from);
     this.drawCreatures(from, to, mix);
+    this.drawPredators(from, to, mix);
+  }
+
+  private drawPredators(from: Frame, to: Frame, mix: number): void {
+    const { ctx } = this;
+    const a = from.predators;
+    const b = to.predators;
+    const size = Math.max(6.5, PREDATOR.radius * this.scale * 1.25);
+    const hunting = new Path2D();
+    const resting = new Path2D();
+    for (let k = 0; k < a.length; k += PREDATOR_FIELDS) {
+      const x = a[k]! + (b[k]! - a[k]!) * mix;
+      const y = a[k + 1]! + (b[k + 1]! - a[k + 1]!) * mix;
+      const heading = between(a[k + 2]!, b[k + 2]!, mix) + (this.turned ? Math.PI / 2 : 0);
+      predatorShape(a[k + 3] ? resting : hunting, this.sx(x, y), this.sy(x, y), heading, size);
+    }
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = INK;
+    ctx.fillStyle = DANGER_RED;
+    ctx.fill(hunting);
+    ctx.stroke(hunting);
+    ctx.fillStyle = '#ffffff';
+    ctx.fill(resting);
+    ctx.strokeStyle = DANGER_RED;
+    ctx.stroke(resting);
   }
 
   /** Vision, drawn like the light sectors around a lighthouse. */
@@ -158,6 +188,17 @@ export class ChartRenderer {
         ctx.fill();
       }
     }
+    // Predators are sensed all around, so mark the slice each one is in.
+    ctx.strokeStyle = DANGER_RED;
+    ctx.lineWidth = 3;
+    for (let slice = 0; slice < RAYS; slice++) {
+      const near = seen.inputs[PREDATOR_AT + slice]!;
+      if (near <= 0) continue;
+      const start = heading + (slice - RAYS / 2) * DANGER_WIDTH;
+      ctx.beginPath();
+      ctx.arc(px, py, (1 - near) * VIEW_RANGE * this.scale, start, start + DANGER_WIDTH);
+      ctx.stroke();
+    }
     ctx.restore();
 
     ctx.strokeStyle = MAGENTA;
@@ -190,6 +231,7 @@ export class ChartRenderer {
 
     // One path per look is far cheaper than one path per creature.
     const wrecks = new Path2D();
+    const catches = new Path2D();
     const looks = [new Path2D(), new Path2D(), new Path2D()];
 
     for (let k = 0; k < a.length; k += FIELDS) {
@@ -199,6 +241,14 @@ export class ChartRenderer {
       const py = this.sy(x, y);
 
       if (!a[k + F_ALIVE]) {
+        if (a[k + F_CAUGHT]) {
+          const s = size * 0.55;
+          catches.moveTo(px - s, py - s);
+          catches.lineTo(px + s, py + s);
+          catches.moveTo(px + s, py - s);
+          catches.lineTo(px - s, py + s);
+          continue;
+        }
         // The chart symbol for a wreck: a line with three crossbars.
         const s = size * 0.8;
         wrecks.moveTo(px - s, py);
@@ -221,6 +271,10 @@ export class ChartRenderer {
     ctx.lineWidth = 1;
     ctx.strokeStyle = 'rgba(19, 35, 46, 0.4)';
     ctx.stroke(wrecks);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = 'rgba(201, 52, 28, 0.7)';
+    ctx.stroke(catches);
+    ctx.lineWidth = 1;
 
     const fills = ['#ffffff', '#7e98a6', INK];
     ctx.strokeStyle = INK;
@@ -399,6 +453,20 @@ function between(a: number, b: number, mix: number): number {
   if (turn > Math.PI) turn -= Math.PI * 2;
   else if (turn < -Math.PI) turn += Math.PI * 2;
   return a + turn * mix;
+}
+
+/** Adds a predator to a path: a broad arrowhead with a notched tail, unlike any hull. */
+export function predatorShape(path: Path2D, x: number, y: number, heading: number, size: number): void {
+  const c = Math.cos(heading);
+  const s = Math.sin(heading);
+  const points = [[1.5, 0], [-1, 0.95], [-0.45, 0], [-1, -0.95]] as const;
+  points.forEach(([along, across], i) => {
+    const px = x + (along * c - across * s) * size;
+    const py = y + (along * s + across * c) * size;
+    if (i === 0) path.moveTo(px, py);
+    else path.lineTo(px, py);
+  });
+  path.closePath();
 }
 
 /** Adds a boat-shaped outline to a path. Quicker bodies get longer hulls. */

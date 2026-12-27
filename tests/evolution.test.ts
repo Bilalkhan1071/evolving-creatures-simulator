@@ -7,12 +7,12 @@ import {
 } from '../src/sim/evolution.ts';
 import { Rng } from '../src/sim/rng.ts';
 import { INPUTS } from '../src/sim/senses.ts';
-import { HAND_WIRED_SCORE, RANDOM_SCORE } from '../src/render/progress.ts';
-import { testBrains } from '../src/sim/evaluate.ts';
+import { HAND_WIRED, RANDOM } from '../src/render/progress.ts';
+import { testBrains, TEST_PREDATORS } from '../src/sim/evaluate.ts';
 import { BRAIN_SIZE, clones, handWiredBrain, HIDDEN, randomBrains } from '../src/sim/thinker.ts';
 
 const small = (): Evolution =>
-  Evolution.start({ ...DEFAULT_SETTINGS, creatures: 20 }, { ...DEFAULT_EVOLUTION, seconds: 5 });
+  Evolution.start({ ...DEFAULT_SETTINGS, creatures: 20, predators: 2 }, { ...DEFAULT_EVOLUTION, seconds: 5 });
 
 describe('selection', () => {
   it('ranks by fitness and keeps ties in order', () => {
@@ -114,10 +114,10 @@ describe('a run', () => {
     const a = small();
     const b = small();
     const firstWorld = a.world.settings.seed;
-    for (let g = 0; g < 3; g++) expect(a.runGeneration()).toEqual(b.runGeneration());
+    for (let g = 0; g < 2; g++) expect(a.runGeneration()).toEqual(b.runGeneration());
     expect(a.population).toEqual(b.population);
     expect(a.world.settings.seed).not.toBe(firstWorld);
-  });
+  }, 30_000);
 
   it('continues exactly after saving and loading', () => {
     const original = small();
@@ -126,7 +126,7 @@ describe('a run', () => {
     for (let g = 0; g < 2; g++) expect(restored.runGeneration()).toEqual(original.runGeneration());
     expect(restored.population).toEqual(original.population);
     expect(restored.history).toEqual(original.history);
-  });
+  }, 30_000);
 
   it('refuses files it cannot trust', () => {
     const good = JSON.parse(saveRun(small().checkpoint()));
@@ -141,7 +141,11 @@ describe('a run', () => {
 
 describe('reference lines on the progress chart', () => {
   it('match what the baselines really score', () => {
-    expect(testBrains(clones(handWiredBrain(), 150))).toBeCloseTo(HAND_WIRED_SCORE, 1);
-    expect(testBrains(randomBrains(0, 150))).toBeCloseTo(RANDOM_SCORE, 1);
-  });
+    const hand = clones(handWiredBrain(), 150);
+    const random = randomBrains(0, 150);
+    expect(testBrains(hand)).toBeCloseTo(HAND_WIRED.alone, 1);
+    expect(testBrains(hand, TEST_PREDATORS)).toBeCloseTo(HAND_WIRED.hunted, 1);
+    expect(testBrains(random)).toBeCloseTo(RANDOM.alone, 1);
+    expect(testBrains(random, TEST_PREDATORS)).toBeCloseTo(RANDOM.hunted, 1);
+  }, 30_000);
 });

@@ -20,7 +20,8 @@
           <h1>Do predators make prey smarter, or just faster?</h1>
           <p>
             Every creature starts with a random brain. Those that eat the most become
-            parents of the next generation. Fast-forward to watch them get smarter.
+            parents of the next generation. Red hunters chase whatever they can see.
+            Fast-forward to watch the prey improve.
           </p>
         </header>
 
@@ -51,7 +52,8 @@
 
         <section aria-label="Readings">
           <dl>
-            <div class="wide"><dt>Generation</dt><dd id="generation">–</dd></div>
+            <div><dt>Generation</dt><dd id="generation">–</dd></div>
+            <div><dt>Caught</dt><dd id="caught">–</dd></div>
             <div><dt>Time</dt><dd id="time">0 s</dd></div>
             <div><dt>Alive</dt><dd id="alive">–</dd></div>
             <div><dt>Food</dt><dd id="food">–</dd></div>
@@ -69,6 +71,9 @@
             <li><canvas data-symbol="low"></canvas>Nearly starved</li>
             <li><canvas data-symbol="fast"></canvas>Longer hull, faster body</li>
             <li><canvas data-symbol="wreck"></canvas>Starved</li>
+            <li><canvas data-symbol="caught"></canvas>Caught</li>
+            <li><canvas data-symbol="hunting"></canvas>Predator hunting</li>
+            <li><canvas data-symbol="resting"></canvas>Predator resting</li>
             <li><canvas data-symbol="food"></canvas>Food</li>
           </ul>
         </details>
@@ -92,6 +97,12 @@
               <option value="random">Random, not evolving</option>
             </select>
           </label>
+          <label>Predators
+            <select id="predators">
+              <option value="0">None</option>
+              <option value="6" selected>6 hunters, following a script</option>
+            </select>
+          </label>
           <div class="row">
             <button type="submit">Start over</button>
             <button type="button" id="random">Random seed</button>
@@ -112,7 +123,7 @@
           <div class="table">
             <table>
               <thead>
-                <tr><th>Generation</th><th>Skill</th><th>Best</th><th>Median</th><th>Worst</th><th>Top speed</th></tr>
+                <tr><th>Generation</th><th>Skill, no predators</th><th>Skill, predators</th><th>Caught</th><th>Best</th><th>Median</th><th>Worst</th><th>Top speed</th></tr>
               </thead>
               <tbody id="progress-rows"></tbody>
             </table>

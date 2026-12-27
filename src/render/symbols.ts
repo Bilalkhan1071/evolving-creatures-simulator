@@ -1,4 +1,4 @@
-import { hull, INK } from './chart.ts';
+import { DANGER_RED, hull, INK, predatorShape } from './chart.ts';
 
 /** Fills in the legend using the same shapes as the map. */
 export function drawSymbols(): void {
@@ -20,6 +20,23 @@ export function drawSymbols(): void {
         ctx.arc(x, y, 2.5, 0, Math.PI * 2);
         ctx.fill();
       }
+    } else if (kind === 'hunting' || kind === 'resting') {
+      const path = new Path2D();
+      predatorShape(path, 16, 12, 0, 9);
+      ctx.fillStyle = kind === 'hunting' ? DANGER_RED : '#ffffff';
+      ctx.strokeStyle = kind === 'hunting' ? INK : DANGER_RED;
+      ctx.lineWidth = 1.5;
+      ctx.fill(path);
+      ctx.stroke(path);
+    } else if (kind === 'caught') {
+      ctx.strokeStyle = DANGER_RED;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(13, 8);
+      ctx.lineTo(21, 16);
+      ctx.moveTo(21, 8);
+      ctx.lineTo(13, 16);
+      ctx.stroke();
     } else if (kind === 'wreck') {
       ctx.beginPath();
       ctx.moveTo(10, 12);

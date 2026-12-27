@@ -2,18 +2,21 @@
 
 Do predators make prey smarter, or just faster?
 
-This project will answer that with a simulation: creatures with small neural networks evolve in the browser, with and without predators. It is under construction. So far, creatures see food and land through seven rays, a small neural network steers each one, and the networks evolve from random. Predators come later, so the question is still open.
+This project will answer that with a simulation: creatures with small neural networks evolve in the browser, with and without predators. It is under construction. So far, creatures see food and land through seven rays, sense predators all around, and are steered by small neural networks that evolve from random. Scripted predators hunt them. Predators with evolving brains come next.
 
-An early check that evolution works, without predators. This is food eaten per creature, in identical bodies and worlds not used for training:
+Early runs, 8 per row, 60 generations each. The score is food eaten per creature, in identical bodies and worlds not used for training:
 
-| Brains | Score |
-|---|---|
-| Random | 1.6 |
-| Wandering, no senses | 6.2 |
-| Wired by hand | 30.6 |
-| Evolved for 60 generations, 8 runs | 32.3 on average (30.2 to 34.0) |
+| Brains | No predators in the test | Predators in the test |
+|---|---|---|
+| Random | 1.6 | 1.0 |
+| Wandering, no senses | 6.2 | 3.3 |
+| Wired by hand | 30.6 | 19.6 |
+| Evolved without predators | 32.3 (30.2 to 34.0) | 18.2 (16.2 to 19.9) |
+| Evolved with predators | 33.3 (32.4 to 34.8) | 19.8 (17.3 to 20.8) |
 
-Six of the eight runs beat the hand-wired brain. `npm run evolve -- --seeds 8` repeats this.
+Brackets show the lowest and highest run. These runs are for tuning, not an answer: the real experiment will use a plan written in advance, at least 20 runs per condition, and fresh test worlds.
+
+`npm run evolve -- --seeds 8 --predators 6` repeats the last row.
 
 ## Run it
 

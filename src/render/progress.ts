@@ -22,36 +22,47 @@ interface ChartSpec {
 }
 
 /** Scores measured once with `npm run evolve`. Tests check that they still hold. */
-export const HAND_WIRED_SCORE = 30.6;
-export const RANDOM_SCORE = 1.6;
+export const HAND_WIRED = { alone: 30.6, hunted: 19.6 };
+export const RANDOM = { alone: 1.6, hunted: 1.0 };
 
 const CHARTS: ChartSpec[] = [
   {
-    title: 'Skill: food found in unseen worlds',
+    title: 'Skill with no predators',
     value: (r) => r.testScore,
     references: [
-      { value: HAND_WIRED_SCORE, label: 'wired by hand' },
-      { value: RANDOM_SCORE, label: 'random' },
+      { value: HAND_WIRED.alone, label: 'wired by hand' },
+      { value: RANDOM.alone, label: 'random' },
     ],
     atLeast: 36,
     read: (r) => r.testScore.toFixed(1),
+  },
+  {
+    title: 'Skill with predators',
+    value: (r) => r.testScoreHunted,
+    references: [
+      { value: HAND_WIRED.hunted, label: 'wired by hand' },
+      { value: RANDOM.hunted, label: 'random' },
+    ],
+    // The same scale as the chart beside it, so the two can be compared by eye.
+    atLeast: 36,
+    read: (r) => r.testScoreHunted.toFixed(1),
   },
   {
     title: 'Fitness: best, median, and worst',
     value: (r) => r.median,
     range: (r) => [r.worst, r.best],
     atLeast: 10,
-    read: (r) => `best ${r.best}, median ${r.median}, worst ${r.worst}`,
+    read: (r) => `${r.best}, ${r.median}, ${r.worst}`,
   },
   {
-    title: 'Average top speed of everyone born',
+    title: 'Average top speed at birth',
     value: (r) => r.meanTopSpeed,
     atLeast: 140,
     read: (r) => r.meanTopSpeed.toFixed(1),
   },
 ];
 
-/** Three small charts that share one horizontal axis: the generation. */
+/** Small charts that share one horizontal axis: the generation. */
 export class ProgressCharts {
   private records: GenerationRecord[] = [];
   private readonly figures: { svg: SVGSVGElement; readout: HTMLElement; spec: ChartSpec }[] = [];
@@ -99,7 +110,7 @@ export class ProgressCharts {
     this.records.push(...records);
     for (const r of records) {
       const row = document.createElement('tr');
-      const cells = [r.generation, r.testScore.toFixed(1), r.best, r.median, r.worst, r.meanTopSpeed.toFixed(1)];
+      const cells = [r.generation, r.testScore.toFixed(1), r.testScoreHunted.toFixed(1), r.caught, r.best, r.median, r.worst, r.meanTopSpeed.toFixed(1)];
       for (const value of cells) {
         const cell = document.createElement('td');
         cell.textContent = String(value);

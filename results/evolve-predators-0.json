@@ -4,7 +4,8 @@
   "creatures": 150,
   "foodCapacity": 260,
   "foodPerSecond": 9,
-  "islands": 7
+  "islands": 7,
+  "predators": 0
  },
  "evolution": {
   "seconds": 40,
@@ -17,9 +18,18 @@
  },
  "generations": 60,
  "baselines": {
-  "random": 1.5533333333333332,
-  "wandering": 6.22,
-  "handWired": 30.606666666666666
+  "random": {
+   "alone": 1.5533333333333332,
+   "hunted": 0.98
+  },
+  "wandering": {
+   "alone": 6.22,
+   "hunted": 3.2733333333333334
+  },
+  "handWired": {
+   "alone": 30.606666666666666,
+   "hunted": 19.613333333333333
+  }
  },
  "runs": [
   {
@@ -33,7 +43,9 @@
      "mean": 2.066666666666667,
      "meanTopSpeed": 83.452833887736,
      "survivors": 85,
-     "testScore": 2.1
+     "caught": 0,
+     "testScore": 2.1,
+     "testScoreHunted": 1.3266666666666667
     },
     {
      "generation": 2,
@@ -43,7 +55,9 @@
      "mean": 3.0866666666666664,
      "meanTopSpeed": 85.79942598978678,
      "survivors": 75,
-     "testScore": 5.466666666666667
+     "caught": 0,
+     "testScore": 5.466666666666667,
+     "testScoreHunted": 3.1533333333333333
     },
     {
      "generation": 3,
@@ -53,7 +67,9 @@
      "mean": 3.5533333333333332,
      "meanTopSpeed": 84.6258331298828,
      "survivors": 83,
-     "testScore": 5.54
+     "caught": 0,
+     "testScore": 5.54,
+     "testScoreHunted": 3.1866666666666665
     },
     {
      "generation": 4,
@@ -63,7 +79,9 @@
      "mean": 3.74,
      "meanTopSpeed": 87.61394373575847,
      "survivors": 74,
-     "testScore": 10.406666666666666
+     "caught": 0,
+     "testScore": 10.406666666666666,
+     "testScoreHunted": 5.72
     },
     {
      "generation": 5,
@@ -73,7 +91,9 @@
      "mean": 3.7,
      "meanTopSpeed": 85.68771616617839,
      "survivors": 69,
-     "testScore": 11.84
+     "caught": 0,
+     "testScore": 11.84,
+     "testScoreHunted": 5.6466666666666665
     },
     {
      "generation": 6,
@@ -83,7 +103,9 @@
      "mean": 3.7933333333333334,
      "meanTopSpeed": 84.0826948038737,
      "survivors": 78,
-     "testScore": 11.8
+     "caught": 0,
+     "testScore": 11.8,
+     "testScoreHunted": 6.6
     },
     {
      "generation": 7,
@@ -93,7 +115,9 @@
      "mean": 3.66,
      "meanTopSpeed": 95.29655855814616,
      "survivors": 65,
-     "testScore": 12.286666666666667
+     "caught": 0,
+     "testScore": 12.286666666666667,
+     "testScoreHunted": 7.26
     },
     {
      "generation": 8,
@@ -103,7 +127,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 92.0049462890625,
      "survivors": 66,
-     "testScore": 14.213333333333333
+     "caught": 0,
+     "testScore": 14.213333333333333,
+     "testScoreHunted": 7.58
     },
     {
      "generation": 9,
@@ -113,7 +139,9 @@
      "mean": 3.9,
      "meanTopSpeed": 89.83244303385416,
      "survivors": 69,
-     "testScore": 13.24
+     "caught": 0,
+     "testScore": 13.24,
+     "testScoreHunted": 7.566666666666666
     },
     {
      "generation": 10,
@@ -123,7 +151,9 @@
      "mean": 3.8533333333333335,
      "meanTopSpeed": 89.99378913879394,
      "survivors": 73,
-     "testScore": 15.953333333333333
+     "caught": 0,
+     "testScore": 15.953333333333333,
+     "testScoreHunted": 9.74
     },
     {
      "generation": 11,
@@ -133,7 +163,9 @@
      "mean": 3.84,
      "meanTopSpeed": 88.21267522176107,
      "survivors": 63,
-     "testScore": 17.373333333333335
+     "caught": 0,
+     "testScore": 17.373333333333335,
+     "testScoreHunted": 8.346666666666666
     },
     {
      "generation": 12,
@@ -143,7 +175,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 88.49121737162272,
      "survivors": 73,
-     "testScore": 15.953333333333333
+     "caught": 0,
+     "testScore": 15.953333333333333,
+     "testScoreHunted": 8.74
     },
     {
      "generation": 13,
@@ -153,7 +187,9 @@
      "mean": 3.88,
      "meanTopSpeed": 87.22954289754232,
      "survivors": 71,
-     "testScore": 17.166666666666668
+     "caught": 0,
+     "testScore": 17.166666666666668,
+     "testScoreHunted": 9.7
     },
     {
      "generation": 14,
@@ -163,7 +199,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 89.16961517333985,
      "survivors": 67,
-     "testScore": 18.82
+     "caught": 0,
+     "testScore": 18.82,
+     "testScoreHunted": 10.42
     },
     {
      "generation": 15,
@@ -173,7 +211,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 84.86866770426433,
      "survivors": 79,
-     "testScore": 20.566666666666666
+     "caught": 0,
+     "testScore": 20.566666666666666,
+     "testScoreHunted": 10.94
     },
     {
      "generation": 16,
@@ -183,7 +223,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 86.83999837239584,
      "survivors": 57,
-     "testScore": 22.76
+     "caught": 0,
+     "testScore": 22.76,
+     "testScoreHunted": 11.426666666666666
     },
     {
      "generation": 17,
@@ -193,7 +235,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 85.14615524291992,
      "survivors": 71,
-     "testScore": 23.266666666666666
+     "caught": 0,
+     "testScore": 23.266666666666666,
+     "testScoreHunted": 13.233333333333333
     },
     {
      "generation": 18,
@@ -203,7 +247,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 86.47865442911784,
      "survivors": 57,
-     "testScore": 26.746666666666666
+     "caught": 0,
+     "testScore": 26.746666666666666,
+     "testScoreHunted": 13.986666666666666
     },
     {
      "generation": 19,
@@ -213,7 +259,9 @@
      "mean": 3.98,
      "meanTopSpeed": 88.14914428710938,
      "survivors": 45,
-     "testScore": 30.08
+     "caught": 0,
+     "testScore": 30.08,
+     "testScoreHunted": 17.373333333333335
     },
     {
      "generation": 20,
@@ -223,7 +271,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 87.43367754618326,
      "survivors": 54,
-     "testScore": 30.333333333333332
+     "caught": 0,
+     "testScore": 30.333333333333332,
+     "testScoreHunted": 17.093333333333334
     },
     {
      "generation": 21,
@@ -233,7 +283,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 87.49706988016764,
      "survivors": 48,
-     "testScore": 32.513333333333335
+     "caught": 0,
+     "testScore": 32.513333333333335,
+     "testScoreHunted": 18.08
     },
     {
      "generation": 22,
@@ -243,7 +295,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 88.26802357991536,
      "survivors": 44,
-     "testScore": 32.38666666666666
+     "caught": 0,
+     "testScore": 32.38666666666666,
+     "testScoreHunted": 19.346666666666668
     },
     {
      "generation": 23,
@@ -253,7 +307,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 89.86643641153971,
      "survivors": 47,
-     "testScore": 31.74
+     "caught": 0,
+     "testScore": 31.74,
+     "testScoreHunted": 16.86
     },
     {
      "generation": 24,
@@ -263,7 +319,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 89.3669937133789,
      "survivors": 46,
-     "testScore": 31.113333333333333
+     "caught": 0,
+     "testScore": 31.113333333333333,
+     "testScoreHunted": 17.34
     },
     {
      "generation": 25,
@@ -273,7 +331,9 @@
      "mean": 3.98,
      "meanTopSpeed": 88.11131594340007,
      "survivors": 51,
-     "testScore": 33.913333333333334
+     "caught": 0,
+     "testScore": 33.913333333333334,
+     "testScoreHunted": 16.513333333333332
     },
     {
      "generation": 26,
@@ -283,7 +343,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 84.06170921325683,
      "survivors": 60,
-     "testScore": 32.42666666666667
+     "caught": 0,
+     "testScore": 32.42666666666667,
+     "testScoreHunted": 19.473333333333333
     },
     {
      "generation": 27,
@@ -293,7 +355,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 84.01811950683594,
      "survivors": 69,
-     "testScore": 31.2
+     "caught": 0,
+     "testScore": 31.2,
+     "testScoreHunted": 15.726666666666667
     },
     {
      "generation": 28,
@@ -303,7 +367,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 82.92591952006022,
      "survivors": 59,
-     "testScore": 31.073333333333334
+     "caught": 0,
+     "testScore": 31.073333333333334,
+     "testScoreHunted": 17.5
     },
     {
      "generation": 29,
@@ -313,7 +379,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 85.52739814758301,
      "survivors": 54,
-     "testScore": 31.373333333333335
+     "caught": 0,
+     "testScore": 31.373333333333335,
+     "testScoreHunted": 16.76
     },
     {
      "generation": 30,
@@ -323,7 +391,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 85.70250363667806,
      "survivors": 60,
-     "testScore": 32.61333333333334
+     "caught": 0,
+     "testScore": 32.61333333333334,
+     "testScoreHunted": 17.533333333333335
     },
     {
      "generation": 31,
@@ -333,7 +403,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 87.73272066752116,
      "survivors": 57,
-     "testScore": 32.413333333333334
+     "caught": 0,
+     "testScore": 32.413333333333334,
+     "testScoreHunted": 16.96
     },
     {
      "generation": 32,
@@ -343,7 +415,9 @@
      "mean": 4,
      "meanTopSpeed": 87.58508669535318,
      "survivors": 64,
-     "testScore": 30.866666666666667
+     "caught": 0,
+     "testScore": 30.866666666666667,
+     "testScoreHunted": 17.78
     },
     {
      "generation": 33,
@@ -353,7 +427,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 87.17800615946452,
      "survivors": 60,
-     "testScore": 33.906666666666666
+     "caught": 0,
+     "testScore": 33.906666666666666,
+     "testScoreHunted": 19.126666666666665
     },
     {
      "generation": 34,
@@ -363,7 +439,9 @@
      "mean": 3.98,
      "meanTopSpeed": 86.07296246846516,
      "survivors": 56,
-     "testScore": 35.36666666666667
+     "caught": 0,
+     "testScore": 35.36666666666667,
+     "testScoreHunted": 19.513333333333332
     },
     {
      "generation": 35,
@@ -373,7 +451,9 @@
      "mean": 3.98,
      "meanTopSpeed": 87.61711438496907,
      "survivors": 54,
-     "testScore": 32.833333333333336
+     "caught": 0,
+     "testScore": 32.833333333333336,
+     "testScoreHunted": 19.66
     },
     {
      "generation": 36,
@@ -383,7 +463,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 88.35017239888509,
      "survivors": 65,
-     "testScore": 31.253333333333334
+     "caught": 0,
+     "testScore": 31.253333333333334,
+     "testScoreHunted": 19.086666666666666
     },
     {
      "generation": 37,
@@ -393,7 +475,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 89.67262311299642,
      "survivors": 55,
-     "testScore": 29.18
+     "caught": 0,
+     "testScore": 29.18,
+     "testScoreHunted": 17.94
     },
     {
      "generation": 38,
@@ -403,7 +487,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 90.77752581278483,
      "survivors": 50,
-     "testScore": 30.793333333333333
+     "caught": 0,
+     "testScore": 30.793333333333333,
+     "testScoreHunted": 16.64666666666667
     },
     {
      "generation": 39,
@@ -413,7 +499,9 @@
      "mean": 3.98,
      "meanTopSpeed": 92.00252230326335,
      "survivors": 51,
-     "testScore": 33.92
+     "caught": 0,
+     "testScore": 33.92,
+     "testScoreHunted": 19.006666666666668
     },
     {
      "generation": 40,
@@ -423,7 +511,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 94.0114106241862,
      "survivors": 50,
-     "testScore": 33.03333333333333
+     "caught": 0,
+     "testScore": 33.03333333333333,
+     "testScoreHunted": 18.66
     },
     {
      "generation": 41,
@@ -433,7 +523,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 92.356585744222,
      "survivors": 54,
-     "testScore": 34.346666666666664
+     "caught": 0,
+     "testScore": 34.346666666666664,
+     "testScoreHunted": 20.48
     },
     {
      "generation": 42,
@@ -443,7 +535,9 @@
      "mean": 3.94,
      "meanTopSpeed": 92.03501708984375,
      "survivors": 44,
-     "testScore": 32.373333333333335
+     "caught": 0,
+     "testScore": 32.373333333333335,
+     "testScoreHunted": 16.84
     },
     {
      "generation": 43,
@@ -453,7 +547,9 @@
      "mean": 3.9,
      "meanTopSpeed": 93.40962003072103,
      "survivors": 42,
-     "testScore": 30.053333333333335
+     "caught": 0,
+     "testScore": 30.053333333333335,
+     "testScoreHunted": 19.02
     },
     {
      "generation": 44,
@@ -463,7 +559,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 90.74507036844889,
      "survivors": 52,
-     "testScore": 31.84
+     "caught": 0,
+     "testScore": 31.84,
+     "testScoreHunted": 17.553333333333335
     },
     {
      "generation": 45,
@@ -473,7 +571,9 @@
      "mean": 3.98,
      "meanTopSpeed": 89.60268707275391,
      "survivors": 55,
-     "testScore": 28.42
+     "caught": 0,
+     "testScore": 28.42,
+     "testScoreHunted": 16.653333333333332
     },
     {
      "generation": 46,
@@ -483,7 +583,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 89.63351877848308,
      "survivors": 50,
-     "testScore": 31.286666666666665
+     "caught": 0,
+     "testScore": 31.286666666666665,
+     "testScoreHunted": 18.933333333333334
     },
     {
      "generation": 47,
@@ -493,7 +595,9 @@
      "mean": 3.96,
      "meanTopSpeed": 90.74469520568847,
      "survivors": 57,
-     "testScore": 31.413333333333334
+     "caught": 0,
+     "testScore": 31.413333333333334,
+     "testScoreHunted": 16.506666666666668
     },
     {
      "generation": 48,
@@ -503,7 +607,9 @@
      "mean": 4.046666666666667,
      "meanTopSpeed": 91.93357882181803,
      "survivors": 58,
-     "testScore": 30.713333333333335
+     "caught": 0,
+     "testScore": 30.713333333333335,
+     "testScoreHunted": 18.38
     },
     {
      "generation": 49,
@@ -513,7 +619,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 89.53404996236165,
      "survivors": 58,
-     "testScore": 32.10666666666667
+     "caught": 0,
+     "testScore": 32.10666666666667,
+     "testScoreHunted": 18.526666666666667
     },
     {
      "generation": 50,
@@ -523,7 +631,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 90.76101425170899,
      "survivors": 53,
-     "testScore": 33.013333333333335
+     "caught": 0,
+     "testScore": 33.013333333333335,
+     "testScoreHunted": 17.086666666666666
     },
     {
      "generation": 51,
@@ -533,7 +643,9 @@
      "mean": 3.96,
      "meanTopSpeed": 94.1618746693929,
      "survivors": 47,
-     "testScore": 32.946666666666665
+     "caught": 0,
+     "testScore": 32.946666666666665,
+     "testScoreHunted": 18.366666666666667
     },
     {
      "generation": 52,
@@ -543,7 +655,9 @@
      "mean": 3.96,
      "meanTopSpeed": 95.79547210693359,
      "survivors": 47,
-     "testScore": 34.666666666666664
+     "caught": 0,
+     "testScore": 34.666666666666664,
+     "testScoreHunted": 18.626666666666665
     },
     {
      "generation": 53,
@@ -553,7 +667,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 96.34448079427084,
      "survivors": 47,
-     "testScore": 33.26
+     "caught": 0,
+     "testScore": 33.26,
+     "testScoreHunted": 18.573333333333334
     },
     {
      "generation": 54,
@@ -563,7 +679,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 95.17719062805176,
      "survivors": 41,
-     "testScore": 33.873333333333335
+     "caught": 0,
+     "testScore": 33.873333333333335,
+     "testScoreHunted": 18.8
     },
     {
      "generation": 55,
@@ -573,7 +691,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 97.61915852864583,
      "survivors": 33,
-     "testScore": 31.953333333333333
+     "caught": 0,
+     "testScore": 31.953333333333333,
+     "testScoreHunted": 17.226666666666667
     },
     {
      "generation": 56,
@@ -583,7 +703,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 97.18447036743164,
      "survivors": 39,
-     "testScore": 33.72
+     "caught": 0,
+     "testScore": 33.72,
+     "testScoreHunted": 18.173333333333332
     },
     {
      "generation": 57,
@@ -593,7 +715,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 98.17831316630046,
      "survivors": 35,
-     "testScore": 31.753333333333334
+     "caught": 0,
+     "testScore": 31.753333333333334,
+     "testScoreHunted": 17.14666666666667
     },
     {
      "generation": 58,
@@ -603,7 +727,9 @@
      "mean": 3.96,
      "meanTopSpeed": 97.33838943481446,
      "survivors": 31,
-     "testScore": 33.5
+     "caught": 0,
+     "testScore": 33.5,
+     "testScoreHunted": 19.94
     },
     {
      "generation": 59,
@@ -613,7 +739,9 @@
      "mean": 4,
      "meanTopSpeed": 96.38638066609701,
      "survivors": 40,
-     "testScore": 36.27333333333333
+     "caught": 0,
+     "testScore": 36.27333333333333,
+     "testScoreHunted": 20.573333333333334
     },
     {
      "generation": 60,
@@ -623,7 +751,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 97.32652982076009,
      "survivors": 32,
-     "testScore": 33.35333333333333
+     "caught": 0,
+     "testScore": 33.35333333333333,
+     "testScoreHunted": 18.14
     }
    ]
   },
@@ -638,7 +768,9 @@
      "mean": 2.5733333333333333,
      "meanTopSpeed": 87.29789305369059,
      "survivors": 85,
-     "testScore": 2.6
+     "caught": 0,
+     "testScore": 2.6,
+     "testScoreHunted": 1.32
     },
     {
      "generation": 2,
@@ -648,7 +780,9 @@
      "mean": 3.5933333333333333,
      "meanTopSpeed": 90.92927616119385,
      "survivors": 78,
-     "testScore": 4.946666666666666
+     "caught": 0,
+     "testScore": 4.946666666666666,
+     "testScoreHunted": 3.1866666666666665
     },
     {
      "generation": 3,
@@ -658,7 +792,9 @@
      "mean": 3.2333333333333334,
      "meanTopSpeed": 91.65969703674317,
      "survivors": 55,
-     "testScore": 5.26
+     "caught": 0,
+     "testScore": 5.26,
+     "testScoreHunted": 3.2933333333333334
     },
     {
      "generation": 4,
@@ -668,7 +804,9 @@
      "mean": 3.506666666666667,
      "meanTopSpeed": 95.74827941894532,
      "survivors": 63,
-     "testScore": 6.333333333333333
+     "caught": 0,
+     "testScore": 6.333333333333333,
+     "testScoreHunted": 3.6466666666666665
     },
     {
      "generation": 5,
@@ -678,7 +816,9 @@
      "mean": 3.546666666666667,
      "meanTopSpeed": 95.19124181111654,
      "survivors": 54,
-     "testScore": 7.04
+     "caught": 0,
+     "testScore": 7.04,
+     "testScoreHunted": 3.8933333333333335
     },
     {
      "generation": 6,
@@ -688,7 +828,9 @@
      "mean": 3.486666666666667,
      "meanTopSpeed": 96.76846193949382,
      "survivors": 49,
-     "testScore": 9.306666666666667
+     "caught": 0,
+     "testScore": 9.306666666666667,
+     "testScoreHunted": 5.1
     },
     {
      "generation": 7,
@@ -698,7 +840,9 @@
      "mean": 3.7133333333333334,
      "meanTopSpeed": 95.35499537150065,
      "survivors": 51,
-     "testScore": 11.366666666666667
+     "caught": 0,
+     "testScore": 11.366666666666667,
+     "testScoreHunted": 6.32
     },
     {
      "generation": 8,
@@ -708,7 +852,9 @@
      "mean": 3.8333333333333335,
      "meanTopSpeed": 94.99139526367188,
      "survivors": 48,
-     "testScore": 12.493333333333334
+     "caught": 0,
+     "testScore": 12.493333333333334,
+     "testScoreHunted": 6.773333333333333
     },
     {
      "generation": 9,
@@ -718,7 +864,9 @@
      "mean": 3.8,
      "meanTopSpeed": 92.83523722330729,
      "survivors": 49,
-     "testScore": 13.733333333333333
+     "caught": 0,
+     "testScore": 13.733333333333333,
+     "testScoreHunted": 7.62
     },
     {
      "generation": 10,
@@ -728,7 +876,9 @@
      "mean": 3.78,
      "meanTopSpeed": 93.34125254313152,
      "survivors": 55,
-     "testScore": 13.166666666666666
+     "caught": 0,
+     "testScore": 13.166666666666666,
+     "testScoreHunted": 7.326666666666667
     },
     {
      "generation": 11,
@@ -738,7 +888,9 @@
      "mean": 3.9,
      "meanTopSpeed": 92.53414276123047,
      "survivors": 56,
-     "testScore": 14.873333333333333
+     "caught": 0,
+     "testScore": 14.873333333333333,
+     "testScoreHunted": 8.906666666666666
     },
     {
      "generation": 12,
@@ -748,7 +900,9 @@
      "mean": 3.82,
      "meanTopSpeed": 95.57019510904948,
      "survivors": 43,
-     "testScore": 14.56
+     "caught": 0,
+     "testScore": 14.56,
+     "testScoreHunted": 7.986666666666666
     },
     {
      "generation": 13,
@@ -758,7 +912,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 94.78787872314453,
      "survivors": 49,
-     "testScore": 18.44
+     "caught": 0,
+     "testScore": 18.44,
+     "testScoreHunted": 10
     },
     {
      "generation": 14,
@@ -768,7 +924,9 @@
      "mean": 3.7933333333333334,
      "meanTopSpeed": 95.87149642944335,
      "survivors": 48,
-     "testScore": 16.62
+     "caught": 0,
+     "testScore": 16.62,
+     "testScoreHunted": 8.553333333333333
     },
     {
      "generation": 15,
@@ -778,7 +936,9 @@
      "mean": 3.88,
      "meanTopSpeed": 98.12408681233724,
      "survivors": 46,
-     "testScore": 16.06
+     "caught": 0,
+     "testScore": 16.06,
+     "testScoreHunted": 9.046666666666667
     },
     {
      "generation": 16,
@@ -788,7 +948,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 97.97524457295735,
      "survivors": 46,
-     "testScore": 14.853333333333333
+     "caught": 0,
+     "testScore": 14.853333333333333,
+     "testScoreHunted": 7.92
     },
     {
      "generation": 17,
@@ -798,7 +960,9 @@
      "mean": 3.82,
      "meanTopSpeed": 98.39658459981283,
      "survivors": 52,
-     "testScore": 18.126666666666665
+     "caught": 0,
+     "testScore": 18.126666666666665,
+     "testScoreHunted": 10.566666666666666
     },
     {
      "generation": 18,
@@ -808,7 +972,9 @@
      "mean": 3.94,
      "meanTopSpeed": 98.07429514567058,
      "survivors": 49,
-     "testScore": 21.76
+     "caught": 0,
+     "testScore": 21.76,
+     "testScoreHunted": 10.88
     },
     {
      "generation": 19,
@@ -818,7 +984,9 @@
      "mean": 3.8933333333333335,
      "meanTopSpeed": 96.88720896402995,
      "survivors": 47,
-     "testScore": 23.48
+     "caught": 0,
+     "testScore": 23.48,
+     "testScoreHunted": 12.22
     },
     {
      "generation": 20,
@@ -828,7 +996,9 @@
      "mean": 3.94,
      "meanTopSpeed": 95.71970977783204,
      "survivors": 53,
-     "testScore": 23.373333333333335
+     "caught": 0,
+     "testScore": 23.373333333333335,
+     "testScoreHunted": 12.253333333333334
     },
     {
      "generation": 21,
@@ -838,7 +1008,9 @@
      "mean": 3.9,
      "meanTopSpeed": 93.254302444458,
      "survivors": 50,
-     "testScore": 24.14
+     "caught": 0,
+     "testScore": 24.14,
+     "testScoreHunted": 13.74
     },
     {
      "generation": 22,
@@ -848,7 +1020,9 @@
      "mean": 3.94,
      "meanTopSpeed": 88.56656710306804,
      "survivors": 59,
-     "testScore": 23.02
+     "caught": 0,
+     "testScore": 23.02,
+     "testScoreHunted": 12.3
     },
     {
      "generation": 23,
@@ -858,7 +1032,9 @@
      "mean": 3.96,
      "meanTopSpeed": 88.9419054667155,
      "survivors": 59,
-     "testScore": 25.153333333333332
+     "caught": 0,
+     "testScore": 25.153333333333332,
+     "testScoreHunted": 13.493333333333334
     },
     {
      "generation": 24,
@@ -868,7 +1044,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 90.08241879781087,
      "survivors": 47,
-     "testScore": 26.546666666666667
+     "caught": 0,
+     "testScore": 26.546666666666667,
+     "testScoreHunted": 13.74
     },
     {
      "generation": 25,
@@ -878,7 +1056,9 @@
      "mean": 3.92,
      "meanTopSpeed": 92.26601971944173,
      "survivors": 47,
-     "testScore": 27.28
+     "caught": 0,
+     "testScore": 27.28,
+     "testScoreHunted": 14.286666666666667
     },
     {
      "generation": 26,
@@ -888,7 +1068,9 @@
      "mean": 3.94,
      "meanTopSpeed": 91.78304662068685,
      "survivors": 52,
-     "testScore": 27.14666666666667
+     "caught": 0,
+     "testScore": 27.14666666666667,
+     "testScoreHunted": 13.26
     },
     {
      "generation": 27,
@@ -898,7 +1080,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 89.22206247965495,
      "survivors": 57,
-     "testScore": 27.34
+     "caught": 0,
+     "testScore": 27.34,
+     "testScoreHunted": 13.286666666666667
     },
     {
      "generation": 28,
@@ -908,7 +1092,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 90.39185386657715,
      "survivors": 55,
-     "testScore": 26.253333333333334
+     "caught": 0,
+     "testScore": 26.253333333333334,
+     "testScoreHunted": 13.926666666666666
     },
     {
      "generation": 29,
@@ -918,7 +1104,9 @@
      "mean": 3.98,
      "meanTopSpeed": 90.24484418233236,
      "survivors": 52,
-     "testScore": 27.066666666666666
+     "caught": 0,
+     "testScore": 27.066666666666666,
+     "testScoreHunted": 13.72
     },
     {
      "generation": 30,
@@ -928,7 +1116,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 89.32716072082519,
      "survivors": 58,
-     "testScore": 21.48
+     "caught": 0,
+     "testScore": 21.48,
+     "testScoreHunted": 12.56
     },
     {
      "generation": 31,
@@ -938,7 +1128,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 86.62762379964192,
      "survivors": 59,
-     "testScore": 24.44
+     "caught": 0,
+     "testScore": 24.44,
+     "testScoreHunted": 11.98
     },
     {
      "generation": 32,
@@ -948,7 +1140,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 85.24223114013672,
      "survivors": 67,
-     "testScore": 25.36
+     "caught": 0,
+     "testScore": 25.36,
+     "testScoreHunted": 13.226666666666667
     },
     {
      "generation": 33,
@@ -958,7 +1152,9 @@
      "mean": 3.96,
      "meanTopSpeed": 88.53525601704915,
      "survivors": 51,
-     "testScore": 28.08
+     "caught": 0,
+     "testScore": 28.08,
+     "testScoreHunted": 14.72
     },
     {
      "generation": 34,
@@ -968,7 +1164,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 93.34628743489583,
      "survivors": 43,
-     "testScore": 28.22
+     "caught": 0,
+     "testScore": 28.22,
+     "testScoreHunted": 15.626666666666667
     },
     {
      "generation": 35,
@@ -978,7 +1176,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 94.12485567728679,
      "survivors": 42,
-     "testScore": 29.04
+     "caught": 0,
+     "testScore": 29.04,
+     "testScoreHunted": 15.946666666666667
     },
     {
      "generation": 36,
@@ -988,7 +1188,9 @@
      "mean": 3.92,
      "meanTopSpeed": 94.18296651204427,
      "survivors": 37,
-     "testScore": 28.153333333333332
+     "caught": 0,
+     "testScore": 28.153333333333332,
+     "testScoreHunted": 16.56
     },
     {
      "generation": 37,
@@ -998,7 +1200,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 97.06284311930338,
      "survivors": 39,
-     "testScore": 26.08
+     "caught": 0,
+     "testScore": 26.08,
+     "testScoreHunted": 14.46
     },
     {
      "generation": 38,
@@ -1008,7 +1212,9 @@
      "mean": 3.98,
      "meanTopSpeed": 94.84399083455403,
      "survivors": 47,
-     "testScore": 27.533333333333335
+     "caught": 0,
+     "testScore": 27.533333333333335,
+     "testScoreHunted": 15.24
     },
     {
      "generation": 39,
@@ -1018,7 +1224,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 94.2700801340739,
      "survivors": 50,
-     "testScore": 27.926666666666666
+     "caught": 0,
+     "testScore": 27.926666666666666,
+     "testScoreHunted": 14.8
     },
     {
      "generation": 40,
@@ -1028,7 +1236,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 93.85750663757324,
      "survivors": 42,
-     "testScore": 30.446666666666665
+     "caught": 0,
+     "testScore": 30.446666666666665,
+     "testScoreHunted": 16.166666666666668
     },
     {
      "generation": 41,
@@ -1038,7 +1248,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 96.8383932240804,
      "survivors": 39,
-     "testScore": 30.626666666666665
+     "caught": 0,
+     "testScore": 30.626666666666665,
+     "testScoreHunted": 15.88
     },
     {
      "generation": 42,
@@ -1048,7 +1260,9 @@
      "mean": 3.92,
      "meanTopSpeed": 100.31480679829916,
      "survivors": 38,
-     "testScore": 28.346666666666668
+     "caught": 0,
+     "testScore": 28.346666666666668,
+     "testScoreHunted": 14.54
     },
     {
      "generation": 43,
@@ -1058,7 +1272,9 @@
      "mean": 3.94,
      "meanTopSpeed": 96.4989040629069,
      "survivors": 41,
-     "testScore": 27.54
+     "caught": 0,
+     "testScore": 27.54,
+     "testScoreHunted": 14.013333333333334
     },
     {
      "generation": 44,
@@ -1068,7 +1284,9 @@
      "mean": 3.98,
      "meanTopSpeed": 95.65753723144532,
      "survivors": 43,
-     "testScore": 28.253333333333334
+     "caught": 0,
+     "testScore": 28.253333333333334,
+     "testScoreHunted": 14.686666666666667
     },
     {
      "generation": 45,
@@ -1078,7 +1296,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 92.37248649597169,
      "survivors": 49,
-     "testScore": 29.453333333333333
+     "caught": 0,
+     "testScore": 29.453333333333333,
+     "testScoreHunted": 17.133333333333333
     },
     {
      "generation": 46,
@@ -1088,7 +1308,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 89.12762265523274,
      "survivors": 50,
-     "testScore": 30.813333333333333
+     "caught": 0,
+     "testScore": 30.813333333333333,
+     "testScoreHunted": 15.413333333333334
     },
     {
      "generation": 47,
@@ -1098,7 +1320,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 89.6384130859375,
      "survivors": 48,
-     "testScore": 30.7
+     "caught": 0,
+     "testScore": 30.7,
+     "testScoreHunted": 18.046666666666667
     },
     {
      "generation": 48,
@@ -1108,7 +1332,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 91.082396291097,
      "survivors": 45,
-     "testScore": 32.3
+     "caught": 0,
+     "testScore": 32.3,
+     "testScoreHunted": 16.973333333333333
     },
     {
      "generation": 49,
@@ -1118,7 +1344,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 88.93405614217123,
      "survivors": 48,
-     "testScore": 30.86
+     "caught": 0,
+     "testScore": 30.86,
+     "testScoreHunted": 16.7
     },
     {
      "generation": 50,
@@ -1128,7 +1356,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 89.7930977376302,
      "survivors": 49,
-     "testScore": 29.80666666666667
+     "caught": 0,
+     "testScore": 29.80666666666667,
+     "testScoreHunted": 17.133333333333333
     },
     {
      "generation": 51,
@@ -1138,7 +1368,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 89.32115669250489,
      "survivors": 46,
-     "testScore": 29.18
+     "caught": 0,
+     "testScore": 29.18,
+     "testScoreHunted": 16.206666666666667
     },
     {
      "generation": 52,
@@ -1148,7 +1380,9 @@
      "mean": 3.96,
      "meanTopSpeed": 89.42838630676269,
      "survivors": 51,
-     "testScore": 30.393333333333334
+     "caught": 0,
+     "testScore": 30.393333333333334,
+     "testScoreHunted": 17.653333333333332
     },
     {
      "generation": 53,
@@ -1158,7 +1392,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 96.09980275472005,
      "survivors": 38,
-     "testScore": 29.06
+     "caught": 0,
+     "testScore": 29.06,
+     "testScoreHunted": 17.833333333333332
     },
     {
      "generation": 54,
@@ -1168,7 +1404,9 @@
      "mean": 3.96,
      "meanTopSpeed": 92.98305211385092,
      "survivors": 39,
-     "testScore": 30.953333333333333
+     "caught": 0,
+     "testScore": 30.953333333333333,
+     "testScoreHunted": 16.086666666666666
     },
     {
      "generation": 55,
@@ -1178,7 +1416,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 93.5716788482666,
      "survivors": 41,
-     "testScore": 32.72
+     "caught": 0,
+     "testScore": 32.72,
+     "testScoreHunted": 19.04
     },
     {
      "generation": 56,
@@ -1188,7 +1428,9 @@
      "mean": 4,
      "meanTopSpeed": 95.17357912699381,
      "survivors": 43,
-     "testScore": 32.82666666666667
+     "caught": 0,
+     "testScore": 32.82666666666667,
+     "testScoreHunted": 17.6
     },
     {
      "generation": 57,
@@ -1198,7 +1440,9 @@
      "mean": 3.98,
      "meanTopSpeed": 97.61465225219726,
      "survivors": 45,
-     "testScore": 35.79333333333334
+     "caught": 0,
+     "testScore": 35.79333333333334,
+     "testScoreHunted": 17.1
     },
     {
      "generation": 58,
@@ -1208,7 +1452,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 91.60378667195639,
      "survivors": 45,
-     "testScore": 34.21333333333333
+     "caught": 0,
+     "testScore": 34.21333333333333,
+     "testScoreHunted": 20.22
     },
     {
      "generation": 59,
@@ -1218,7 +1464,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 93.34393091837565,
      "survivors": 52,
-     "testScore": 34.75333333333333
+     "caught": 0,
+     "testScore": 34.75333333333333,
+     "testScoreHunted": 18.94
     },
     {
      "generation": 60,
@@ -1228,7 +1476,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 93.03652737935384,
      "survivors": 49,
-     "testScore": 32.2
+     "caught": 0,
+     "testScore": 32.2,
+     "testScoreHunted": 16.913333333333334
     }
    ]
   },
@@ -1243,7 +1493,9 @@
      "mean": 2.54,
      "meanTopSpeed": 91.62621854146322,
      "survivors": 79,
-     "testScore": 2.033333333333333
+     "caught": 0,
+     "testScore": 2.033333333333333,
+     "testScoreHunted": 1.2666666666666666
     },
     {
      "generation": 2,
@@ -1253,7 +1505,9 @@
      "mean": 2.973333333333333,
      "meanTopSpeed": 95.53562455495198,
      "survivors": 69,
-     "testScore": 5.273333333333333
+     "caught": 0,
+     "testScore": 5.273333333333333,
+     "testScoreHunted": 3.033333333333333
     },
     {
      "generation": 3,
@@ -1263,7 +1517,9 @@
      "mean": 3.72,
      "meanTopSpeed": 95.63091471354167,
      "survivors": 58,
-     "testScore": 6.7
+     "caught": 0,
+     "testScore": 6.7,
+     "testScoreHunted": 3.6266666666666665
     },
     {
      "generation": 4,
@@ -1273,7 +1529,9 @@
      "mean": 3.84,
      "meanTopSpeed": 99.11078180948893,
      "survivors": 54,
-     "testScore": 9.466666666666667
+     "caught": 0,
+     "testScore": 9.466666666666667,
+     "testScoreHunted": 6.453333333333333
     },
     {
      "generation": 5,
@@ -1283,7 +1541,9 @@
      "mean": 3.7333333333333334,
      "meanTopSpeed": 98.62174875895182,
      "survivors": 45,
-     "testScore": 8.68
+     "caught": 0,
+     "testScore": 8.68,
+     "testScoreHunted": 4.746666666666667
     },
     {
      "generation": 6,
@@ -1293,7 +1553,9 @@
      "mean": 3.72,
      "meanTopSpeed": 97.54242256164551,
      "survivors": 47,
-     "testScore": 12.693333333333333
+     "caught": 0,
+     "testScore": 12.693333333333333,
+     "testScoreHunted": 6.4
     },
     {
      "generation": 7,
@@ -1303,7 +1565,9 @@
      "mean": 3.84,
      "meanTopSpeed": 96.83671938578287,
      "survivors": 51,
-     "testScore": 12.326666666666666
+     "caught": 0,
+     "testScore": 12.326666666666666,
+     "testScoreHunted": 6.846666666666667
     },
     {
      "generation": 8,
@@ -1313,7 +1577,9 @@
      "mean": 3.84,
      "meanTopSpeed": 95.62285822550456,
      "survivors": 47,
-     "testScore": 14.486666666666666
+     "caught": 0,
+     "testScore": 14.486666666666666,
+     "testScoreHunted": 7.793333333333333
     },
     {
      "generation": 9,
@@ -1323,7 +1589,9 @@
      "mean": 3.8133333333333335,
      "meanTopSpeed": 93.13497566223144,
      "survivors": 59,
-     "testScore": 14.086666666666666
+     "caught": 0,
+     "testScore": 14.086666666666666,
+     "testScoreHunted": 7.86
     },
     {
      "generation": 10,
@@ -1333,7 +1601,9 @@
      "mean": 3.88,
      "meanTopSpeed": 88.0716320292155,
      "survivors": 66,
-     "testScore": 17.706666666666667
+     "caught": 0,
+     "testScore": 17.706666666666667,
+     "testScoreHunted": 8.84
     },
     {
      "generation": 11,
@@ -1343,7 +1613,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 84.9415818786621,
      "survivors": 64,
-     "testScore": 18.42
+     "caught": 0,
+     "testScore": 18.42,
+     "testScoreHunted": 10.746666666666666
     },
     {
      "generation": 12,
@@ -1353,7 +1625,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 86.17859957377117,
      "survivors": 58,
-     "testScore": 18.48
+     "caught": 0,
+     "testScore": 18.48,
+     "testScoreHunted": 8.82
     },
     {
      "generation": 13,
@@ -1363,7 +1637,9 @@
      "mean": 3.8733333333333335,
      "meanTopSpeed": 87.30965212504069,
      "survivors": 63,
-     "testScore": 19.166666666666668
+     "caught": 0,
+     "testScore": 19.166666666666668,
+     "testScoreHunted": 10.666666666666666
     },
     {
      "generation": 14,
@@ -1373,7 +1649,9 @@
      "mean": 3.94,
      "meanTopSpeed": 87.88295621236165,
      "survivors": 58,
-     "testScore": 19.8
+     "caught": 0,
+     "testScore": 19.8,
+     "testScoreHunted": 9.3
     },
     {
      "generation": 15,
@@ -1383,7 +1661,9 @@
      "mean": 3.96,
      "meanTopSpeed": 84.12769208272299,
      "survivors": 55,
-     "testScore": 21.85333333333333
+     "caught": 0,
+     "testScore": 21.85333333333333,
+     "testScoreHunted": 12.6
     },
     {
      "generation": 16,
@@ -1393,7 +1673,9 @@
      "mean": 3.8933333333333335,
      "meanTopSpeed": 87.78136706034343,
      "survivors": 53,
-     "testScore": 20.653333333333332
+     "caught": 0,
+     "testScore": 20.653333333333332,
+     "testScoreHunted": 11.826666666666666
     },
     {
      "generation": 17,
@@ -1403,7 +1685,9 @@
      "mean": 3.94,
      "meanTopSpeed": 89.07467638651529,
      "survivors": 52,
-     "testScore": 22.72
+     "caught": 0,
+     "testScore": 22.72,
+     "testScoreHunted": 11.82
     },
     {
      "generation": 18,
@@ -1413,7 +1697,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 87.81032135009765,
      "survivors": 56,
-     "testScore": 21.26
+     "caught": 0,
+     "testScore": 21.26,
+     "testScoreHunted": 12.133333333333333
     },
     {
      "generation": 19,
@@ -1423,7 +1709,9 @@
      "mean": 3.94,
      "meanTopSpeed": 87.10355425516764,
      "survivors": 61,
-     "testScore": 20.573333333333334
+     "caught": 0,
+     "testScore": 20.573333333333334,
+     "testScoreHunted": 11.046666666666667
     },
     {
      "generation": 20,
@@ -1433,7 +1721,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 89.79235933939616,
      "survivors": 45,
-     "testScore": 20.813333333333333
+     "caught": 0,
+     "testScore": 20.813333333333333,
+     "testScoreHunted": 11.84
     },
     {
      "generation": 21,
@@ -1443,7 +1733,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 91.49550303141277,
      "survivors": 47,
-     "testScore": 26.293333333333333
+     "caught": 0,
+     "testScore": 26.293333333333333,
+     "testScoreHunted": 13.126666666666667
     },
     {
      "generation": 22,
@@ -1453,7 +1745,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 93.09558870951335,
      "survivors": 52,
-     "testScore": 23.3
+     "caught": 0,
+     "testScore": 23.3,
+     "testScoreHunted": 13.546666666666667
     },
     {
      "generation": 23,
@@ -1463,7 +1757,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 95.41633946736654,
      "survivors": 40,
-     "testScore": 26.373333333333335
+     "caught": 0,
+     "testScore": 26.373333333333335,
+     "testScoreHunted": 13.52
     },
     {
      "generation": 24,
@@ -1473,7 +1769,9 @@
      "mean": 3.8666666666666667,
      "meanTopSpeed": 95.5456699625651,
      "survivors": 43,
-     "testScore": 25.493333333333332
+     "caught": 0,
+     "testScore": 25.493333333333332,
+     "testScoreHunted": 13.12
     },
     {
      "generation": 25,
@@ -1483,7 +1781,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 98.23572230021159,
      "survivors": 38,
-     "testScore": 25.526666666666667
+     "caught": 0,
+     "testScore": 25.526666666666667,
+     "testScoreHunted": 14.88
     },
     {
      "generation": 26,
@@ -1493,7 +1793,9 @@
      "mean": 3.8733333333333335,
      "meanTopSpeed": 100.49154772440592,
      "survivors": 35,
-     "testScore": 27.633333333333333
+     "caught": 0,
+     "testScore": 27.633333333333333,
+     "testScoreHunted": 16.66
     },
     {
      "generation": 27,
@@ -1503,7 +1805,9 @@
      "mean": 3.8266666666666667,
      "meanTopSpeed": 99.34882746378581,
      "survivors": 33,
-     "testScore": 26.893333333333334
+     "caught": 0,
+     "testScore": 26.893333333333334,
+     "testScoreHunted": 15.76
     },
     {
      "generation": 28,
@@ -1513,7 +1817,9 @@
      "mean": 3.98,
      "meanTopSpeed": 95.43182299296062,
      "survivors": 38,
-     "testScore": 27.573333333333334
+     "caught": 0,
+     "testScore": 27.573333333333334,
+     "testScoreHunted": 15.426666666666666
     },
     {
      "generation": 29,
@@ -1523,7 +1829,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 93.86082595825195,
      "survivors": 42,
-     "testScore": 28.76
+     "caught": 0,
+     "testScore": 28.76,
+     "testScoreHunted": 16.766666666666666
     },
     {
      "generation": 30,
@@ -1533,7 +1841,9 @@
      "mean": 3.8933333333333335,
      "meanTopSpeed": 94.95769930521647,
      "survivors": 39,
-     "testScore": 29.566666666666666
+     "caught": 0,
+     "testScore": 29.566666666666666,
+     "testScoreHunted": 17.46
     },
     {
      "generation": 31,
@@ -1543,7 +1853,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 91.96894996643067,
      "survivors": 34,
-     "testScore": 28.266666666666666
+     "caught": 0,
+     "testScore": 28.266666666666666,
+     "testScoreHunted": 15.04
     },
     {
      "generation": 32,
@@ -1553,7 +1865,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 92.61828880310058,
      "survivors": 48,
-     "testScore": 28.546666666666667
+     "caught": 0,
+     "testScore": 28.546666666666667,
+     "testScoreHunted": 16.686666666666667
     },
     {
      "generation": 33,
@@ -1563,7 +1877,9 @@
      "mean": 3.98,
      "meanTopSpeed": 92.82481755574544,
      "survivors": 44,
-     "testScore": 29.046666666666667
+     "caught": 0,
+     "testScore": 29.046666666666667,
+     "testScoreHunted": 16.726666666666667
     },
     {
      "generation": 34,
@@ -1573,7 +1889,9 @@
      "mean": 3.94,
      "meanTopSpeed": 93.32340026855469,
      "survivors": 48,
-     "testScore": 27.52
+     "caught": 0,
+     "testScore": 27.52,
+     "testScoreHunted": 15.846666666666666
     },
     {
      "generation": 35,
@@ -1583,7 +1901,9 @@
      "mean": 3.9,
      "meanTopSpeed": 95.31577824910482,
      "survivors": 42,
-     "testScore": 31.26
+     "caught": 0,
+     "testScore": 31.26,
+     "testScoreHunted": 16.36
     },
     {
      "generation": 36,
@@ -1593,7 +1913,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 91.46433553059896,
      "survivors": 52,
-     "testScore": 33.06666666666667
+     "caught": 0,
+     "testScore": 33.06666666666667,
+     "testScoreHunted": 17.506666666666668
     },
     {
      "generation": 37,
@@ -1603,7 +1925,9 @@
      "mean": 4,
      "meanTopSpeed": 92.15104718526204,
      "survivors": 57,
-     "testScore": 30.453333333333333
+     "caught": 0,
+     "testScore": 30.453333333333333,
+     "testScoreHunted": 16.706666666666667
     },
     {
      "generation": 38,
@@ -1613,7 +1937,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 92.71225875854492,
      "survivors": 49,
-     "testScore": 31.033333333333335
+     "caught": 0,
+     "testScore": 31.033333333333335,
+     "testScoreHunted": 16.553333333333335
     },
     {
      "generation": 39,
@@ -1623,7 +1949,9 @@
      "mean": 3.98,
      "meanTopSpeed": 89.68601598103841,
      "survivors": 44,
-     "testScore": 31.093333333333334
+     "caught": 0,
+     "testScore": 31.093333333333334,
+     "testScoreHunted": 17.493333333333332
     },
     {
      "generation": 40,
@@ -1633,7 +1961,9 @@
      "mean": 4,
      "meanTopSpeed": 89.3471521250407,
      "survivors": 51,
-     "testScore": 33.913333333333334
+     "caught": 0,
+     "testScore": 33.913333333333334,
+     "testScoreHunted": 20.96
     },
     {
      "generation": 41,
@@ -1643,7 +1973,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 86.93926956176757,
      "survivors": 51,
-     "testScore": 34.7
+     "caught": 0,
+     "testScore": 34.7,
+     "testScoreHunted": 20.44
     },
     {
      "generation": 42,
@@ -1653,7 +1985,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 87.49959739685059,
      "survivors": 56,
-     "testScore": 33.60666666666667
+     "caught": 0,
+     "testScore": 33.60666666666667,
+     "testScoreHunted": 18.426666666666666
     },
     {
      "generation": 43,
@@ -1663,7 +1997,9 @@
      "mean": 3.96,
      "meanTopSpeed": 90.78577847798665,
      "survivors": 51,
-     "testScore": 33.2
+     "caught": 0,
+     "testScore": 33.2,
+     "testScoreHunted": 19.706666666666667
     },
     {
      "generation": 44,
@@ -1673,7 +2009,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 90.06350397745769,
      "survivors": 54,
-     "testScore": 33.986666666666665
+     "caught": 0,
+     "testScore": 33.986666666666665,
+     "testScoreHunted": 18.7
     },
     {
      "generation": 45,
@@ -1683,7 +2021,9 @@
      "mean": 4.02,
      "meanTopSpeed": 90.52921338399251,
      "survivors": 45,
-     "testScore": 32.78666666666667
+     "caught": 0,
+     "testScore": 32.78666666666667,
+     "testScoreHunted": 19.56
     },
     {
      "generation": 46,
@@ -1693,7 +2033,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 91.55927881876627,
      "survivors": 39,
-     "testScore": 35
+     "caught": 0,
+     "testScore": 35,
+     "testScoreHunted": 20.813333333333333
     },
     {
      "generation": 47,
@@ -1703,7 +2045,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 90.23948010762533,
      "survivors": 40,
-     "testScore": 34.53333333333333
+     "caught": 0,
+     "testScore": 34.53333333333333,
+     "testScoreHunted": 20.12
     },
     {
      "generation": 48,
@@ -1713,7 +2057,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 87.44582651774088,
      "survivors": 52,
-     "testScore": 32.373333333333335
+     "caught": 0,
+     "testScore": 32.373333333333335,
+     "testScoreHunted": 18.413333333333334
     },
     {
      "generation": 49,
@@ -1723,7 +2069,9 @@
      "mean": 3.94,
      "meanTopSpeed": 90.7862427520752,
      "survivors": 50,
-     "testScore": 32.81333333333333
+     "caught": 0,
+     "testScore": 32.81333333333333,
+     "testScoreHunted": 18.533333333333335
     },
     {
      "generation": 50,
@@ -1733,7 +2081,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 92.74477457682292,
      "survivors": 45,
-     "testScore": 34.07333333333333
+     "caught": 0,
+     "testScore": 34.07333333333333,
+     "testScoreHunted": 20.06
     },
     {
      "generation": 51,
@@ -1743,7 +2093,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 94.0525249226888,
      "survivors": 42,
-     "testScore": 33.086666666666666
+     "caught": 0,
+     "testScore": 33.086666666666666,
+     "testScoreHunted": 18.72
     },
     {
      "generation": 52,
@@ -1753,7 +2105,9 @@
      "mean": 3.8933333333333335,
      "meanTopSpeed": 96.56564626057943,
      "survivors": 40,
-     "testScore": 33.81333333333333
+     "caught": 0,
+     "testScore": 33.81333333333333,
+     "testScoreHunted": 20.4
     },
     {
      "generation": 53,
@@ -1763,7 +2117,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 96.47494311014812,
      "survivors": 40,
-     "testScore": 32.193333333333335
+     "caught": 0,
+     "testScore": 32.193333333333335,
+     "testScoreHunted": 18.633333333333333
     },
     {
      "generation": 54,
@@ -1773,7 +2129,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 98.29922047932942,
      "survivors": 31,
-     "testScore": 32.24666666666667
+     "caught": 0,
+     "testScore": 32.24666666666667,
+     "testScoreHunted": 17.613333333333333
     },
     {
      "generation": 55,
@@ -1783,7 +2141,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 100.11915435791016,
      "survivors": 43,
-     "testScore": 31.586666666666666
+     "caught": 0,
+     "testScore": 31.586666666666666,
+     "testScoreHunted": 17.773333333333333
     },
     {
      "generation": 56,
@@ -1793,7 +2153,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 96.03490214029948,
      "survivors": 42,
-     "testScore": 34.25333333333333
+     "caught": 0,
+     "testScore": 34.25333333333333,
+     "testScoreHunted": 19.753333333333334
     },
     {
      "generation": 57,
@@ -1803,7 +2165,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 97.52057991027831,
      "survivors": 41,
-     "testScore": 33.82666666666667
+     "caught": 0,
+     "testScore": 33.82666666666667,
+     "testScoreHunted": 20.8
     },
     {
      "generation": 58,
@@ -1813,7 +2177,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 101.77017631530762,
      "survivors": 35,
-     "testScore": 32.28
+     "caught": 0,
+     "testScore": 32.28,
+     "testScoreHunted": 19.85333333333333
     },
     {
      "generation": 59,
@@ -1823,7 +2189,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 100.04436800638835,
      "survivors": 40,
-     "testScore": 30.093333333333334
+     "caught": 0,
+     "testScore": 30.093333333333334,
+     "testScoreHunted": 19.793333333333333
     },
     {
      "generation": 60,
@@ -1833,7 +2201,9 @@
      "mean": 3.8933333333333335,
      "meanTopSpeed": 99.22667139689128,
      "survivors": 42,
-     "testScore": 33.586666666666666
+     "caught": 0,
+     "testScore": 33.586666666666666,
+     "testScoreHunted": 19.9
     }
    ]
   },
@@ -1848,7 +2218,9 @@
      "mean": 2.2866666666666666,
      "meanTopSpeed": 86.80891714731852,
      "survivors": 83,
-     "testScore": 1.96
+     "caught": 0,
+     "testScore": 1.96,
+     "testScoreHunted": 1
     },
     {
      "generation": 2,
@@ -1858,7 +2230,9 @@
      "mean": 3.44,
      "meanTopSpeed": 89.02385716756184,
      "survivors": 76,
-     "testScore": 4.366666666666666
+     "caught": 0,
+     "testScore": 4.366666666666666,
+     "testScoreHunted": 2.8066666666666666
     },
     {
      "generation": 3,
@@ -1868,7 +2242,9 @@
      "mean": 3.3666666666666667,
      "meanTopSpeed": 86.5524348449707,
      "survivors": 75,
-     "testScore": 4.966666666666667
+     "caught": 0,
+     "testScore": 4.966666666666667,
+     "testScoreHunted": 3.6266666666666665
     },
     {
      "generation": 4,
@@ -1878,7 +2254,9 @@
      "mean": 3.6133333333333333,
      "meanTopSpeed": 83.92542400360108,
      "survivors": 87,
-     "testScore": 6.8
+     "caught": 0,
+     "testScore": 6.8,
+     "testScoreHunted": 3.506666666666667
     },
     {
      "generation": 5,
@@ -1888,7 +2266,9 @@
      "mean": 3.7866666666666666,
      "meanTopSpeed": 82.12232639312744,
      "survivors": 82,
-     "testScore": 7.3533333333333335
+     "caught": 0,
+     "testScore": 7.3533333333333335,
+     "testScoreHunted": 4.1466666666666665
     },
     {
      "generation": 6,
@@ -1898,7 +2278,9 @@
      "mean": 3.78,
      "meanTopSpeed": 82.01921300252279,
      "survivors": 82,
-     "testScore": 8.546666666666667
+     "caught": 0,
+     "testScore": 8.546666666666667,
+     "testScoreHunted": 4.98
     },
     {
      "generation": 7,
@@ -1908,7 +2290,9 @@
      "mean": 3.6866666666666665,
      "meanTopSpeed": 83.4414173634847,
      "survivors": 81,
-     "testScore": 9.7
+     "caught": 0,
+     "testScore": 9.7,
+     "testScoreHunted": 5.426666666666667
     },
     {
      "generation": 8,
@@ -1918,7 +2302,9 @@
      "mean": 3.8466666666666667,
      "meanTopSpeed": 84.01871785481771,
      "survivors": 77,
-     "testScore": 9.073333333333334
+     "caught": 0,
+     "testScore": 9.073333333333334,
+     "testScoreHunted": 4.546666666666667
     },
     {
      "generation": 9,
@@ -1928,7 +2314,9 @@
      "mean": 3.6,
      "meanTopSpeed": 88.55364624023437,
      "survivors": 71,
-     "testScore": 10.986666666666666
+     "caught": 0,
+     "testScore": 10.986666666666666,
+     "testScoreHunted": 6.266666666666667
     },
     {
      "generation": 10,
@@ -1938,7 +2326,9 @@
      "mean": 3.8066666666666666,
      "meanTopSpeed": 88.7954391225179,
      "survivors": 66,
-     "testScore": 11.9
+     "caught": 0,
+     "testScore": 11.9,
+     "testScoreHunted": 6.666666666666667
     },
     {
      "generation": 11,
@@ -1948,7 +2338,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 87.25528040568034,
      "survivors": 73,
-     "testScore": 12.04
+     "caught": 0,
+     "testScore": 12.04,
+     "testScoreHunted": 7.933333333333334
     },
     {
      "generation": 12,
@@ -1958,7 +2350,9 @@
      "mean": 3.84,
      "meanTopSpeed": 90.93122512817382,
      "survivors": 64,
-     "testScore": 11.98
+     "caught": 0,
+     "testScore": 11.98,
+     "testScoreHunted": 7.293333333333333
     },
     {
      "generation": 13,
@@ -1968,7 +2362,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 91.98008488972982,
      "survivors": 57,
-     "testScore": 13.266666666666667
+     "caught": 0,
+     "testScore": 13.266666666666667,
+     "testScoreHunted": 7.626666666666667
     },
     {
      "generation": 14,
@@ -1978,7 +2374,9 @@
      "mean": 3.92,
      "meanTopSpeed": 95.02519109090169,
      "survivors": 51,
-     "testScore": 13.173333333333334
+     "caught": 0,
+     "testScore": 13.173333333333334,
+     "testScoreHunted": 6.773333333333333
     },
     {
      "generation": 15,
@@ -1988,7 +2386,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 98.1904756418864,
      "survivors": 43,
-     "testScore": 15
+     "caught": 0,
+     "testScore": 15,
+     "testScoreHunted": 9.32
     },
     {
      "generation": 16,
@@ -1998,7 +2398,9 @@
      "mean": 3.92,
      "meanTopSpeed": 100.17446535746257,
      "survivors": 35,
-     "testScore": 16.26
+     "caught": 0,
+     "testScore": 16.26,
+     "testScoreHunted": 9.906666666666666
     },
     {
      "generation": 17,
@@ -2008,7 +2410,9 @@
      "mean": 3.8733333333333335,
      "meanTopSpeed": 100.2981303914388,
      "survivors": 38,
-     "testScore": 20.18
+     "caught": 0,
+     "testScore": 20.18,
+     "testScoreHunted": 11.48
     },
     {
      "generation": 18,
@@ -2018,7 +2422,9 @@
      "mean": 3.8266666666666667,
      "meanTopSpeed": 97.85753011067709,
      "survivors": 36,
-     "testScore": 21.62
+     "caught": 0,
+     "testScore": 21.62,
+     "testScoreHunted": 11.486666666666666
     },
     {
      "generation": 19,
@@ -2028,7 +2434,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 96.3074030303955,
      "survivors": 43,
-     "testScore": 19.833333333333332
+     "caught": 0,
+     "testScore": 19.833333333333332,
+     "testScoreHunted": 9.68
     },
     {
      "generation": 20,
@@ -2038,7 +2446,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 94.96251904805501,
      "survivors": 34,
-     "testScore": 23.746666666666666
+     "caught": 0,
+     "testScore": 23.746666666666666,
+     "testScoreHunted": 13.533333333333333
     },
     {
      "generation": 21,
@@ -2048,7 +2458,9 @@
      "mean": 3.8333333333333335,
      "meanTopSpeed": 95.89803639729817,
      "survivors": 31,
-     "testScore": 24.413333333333334
+     "caught": 0,
+     "testScore": 24.413333333333334,
+     "testScoreHunted": 13.44
     },
     {
      "generation": 22,
@@ -2058,7 +2470,9 @@
      "mean": 3.8466666666666667,
      "meanTopSpeed": 95.921087697347,
      "survivors": 37,
-     "testScore": 25.30666666666667
+     "caught": 0,
+     "testScore": 25.30666666666667,
+     "testScoreHunted": 15.66
     },
     {
      "generation": 23,
@@ -2068,7 +2482,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 94.66219413757324,
      "survivors": 37,
-     "testScore": 26.326666666666668
+     "caught": 0,
+     "testScore": 26.326666666666668,
+     "testScoreHunted": 15.726666666666667
     },
     {
      "generation": 24,
@@ -2078,7 +2494,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 94.91505938212077,
      "survivors": 38,
-     "testScore": 25.32
+     "caught": 0,
+     "testScore": 25.32,
+     "testScoreHunted": 15.306666666666667
     },
     {
      "generation": 25,
@@ -2088,7 +2506,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 94.66194409688313,
      "survivors": 32,
-     "testScore": 27.36
+     "caught": 0,
+     "testScore": 27.36,
+     "testScoreHunted": 15.92
     },
     {
      "generation": 26,
@@ -2098,7 +2518,9 @@
      "mean": 3.96,
      "meanTopSpeed": 94.45138165791829,
      "survivors": 39,
-     "testScore": 29.286666666666665
+     "caught": 0,
+     "testScore": 29.286666666666665,
+     "testScoreHunted": 16.266666666666666
     },
     {
      "generation": 27,
@@ -2108,7 +2530,9 @@
      "mean": 3.92,
      "meanTopSpeed": 94.57938313802083,
      "survivors": 33,
-     "testScore": 25.946666666666665
+     "caught": 0,
+     "testScore": 25.946666666666665,
+     "testScoreHunted": 14.533333333333333
     },
     {
      "generation": 28,
@@ -2118,7 +2542,9 @@
      "mean": 3.94,
      "meanTopSpeed": 93.1067145284017,
      "survivors": 44,
-     "testScore": 29.493333333333332
+     "caught": 0,
+     "testScore": 29.493333333333332,
+     "testScoreHunted": 14.073333333333334
     },
     {
      "generation": 29,
@@ -2128,7 +2554,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 90.75880409240723,
      "survivors": 42,
-     "testScore": 28.326666666666668
+     "caught": 0,
+     "testScore": 28.326666666666668,
+     "testScoreHunted": 15.986666666666666
     },
     {
      "generation": 30,
@@ -2138,7 +2566,9 @@
      "mean": 4,
      "meanTopSpeed": 89.58018226623535,
      "survivors": 42,
-     "testScore": 26.033333333333335
+     "caught": 0,
+     "testScore": 26.033333333333335,
+     "testScoreHunted": 15.573333333333334
     },
     {
      "generation": 31,
@@ -2148,7 +2578,9 @@
      "mean": 4,
      "meanTopSpeed": 85.64734570821126,
      "survivors": 54,
-     "testScore": 27.346666666666668
+     "caught": 0,
+     "testScore": 27.346666666666668,
+     "testScoreHunted": 14.4
     },
     {
      "generation": 32,
@@ -2158,7 +2590,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 86.96472358703613,
      "survivors": 54,
-     "testScore": 25.106666666666666
+     "caught": 0,
+     "testScore": 25.106666666666666,
+     "testScoreHunted": 13.366666666666667
     },
     {
      "generation": 33,
@@ -2168,7 +2602,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 88.8764608001709,
      "survivors": 47,
-     "testScore": 27.766666666666666
+     "caught": 0,
+     "testScore": 27.766666666666666,
+     "testScoreHunted": 16.8
     },
     {
      "generation": 34,
@@ -2178,7 +2614,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 90.6811163075765,
      "survivors": 40,
-     "testScore": 27.993333333333332
+     "caught": 0,
+     "testScore": 27.993333333333332,
+     "testScoreHunted": 15.986666666666666
     },
     {
      "generation": 35,
@@ -2188,7 +2626,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 91.5473848215739,
      "survivors": 41,
-     "testScore": 25.68
+     "caught": 0,
+     "testScore": 25.68,
+     "testScoreHunted": 15.46
     },
     {
      "generation": 36,
@@ -2198,7 +2638,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 94.61055819193523,
      "survivors": 37,
-     "testScore": 27.626666666666665
+     "caught": 0,
+     "testScore": 27.626666666666665,
+     "testScoreHunted": 15.906666666666666
     },
     {
      "generation": 37,
@@ -2208,7 +2650,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 95.58063448588054,
      "survivors": 35,
-     "testScore": 27.64666666666667
+     "caught": 0,
+     "testScore": 27.64666666666667,
+     "testScoreHunted": 16.666666666666668
     },
     {
      "generation": 38,
@@ -2218,7 +2662,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 95.95755091349284,
      "survivors": 42,
-     "testScore": 27.673333333333332
+     "caught": 0,
+     "testScore": 27.673333333333332,
+     "testScoreHunted": 15.006666666666666
     },
     {
      "generation": 39,
@@ -2228,7 +2674,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 96.89462341308594,
      "survivors": 38,
-     "testScore": 25.473333333333333
+     "caught": 0,
+     "testScore": 25.473333333333333,
+     "testScoreHunted": 14.806666666666667
     },
     {
      "generation": 40,
@@ -2238,7 +2686,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 93.58293078104656,
      "survivors": 50,
-     "testScore": 25
+     "caught": 0,
+     "testScore": 25,
+     "testScoreHunted": 14.253333333333334
     },
     {
      "generation": 41,
@@ -2248,7 +2698,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 93.1946316019694,
      "survivors": 45,
-     "testScore": 26.92
+     "caught": 0,
+     "testScore": 26.92,
+     "testScoreHunted": 13.68
     },
     {
      "generation": 42,
@@ -2258,7 +2710,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 95.6361506652832,
      "survivors": 39,
-     "testScore": 26.553333333333335
+     "caught": 0,
+     "testScore": 26.553333333333335,
+     "testScoreHunted": 14.393333333333333
     },
     {
      "generation": 43,
@@ -2268,7 +2722,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 99.34120915730794,
      "survivors": 42,
-     "testScore": 28.613333333333333
+     "caught": 0,
+     "testScore": 28.613333333333333,
+     "testScoreHunted": 16.85333333333333
     },
     {
      "generation": 44,
@@ -2278,7 +2734,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 98.69847724914551,
      "survivors": 38,
-     "testScore": 29.526666666666667
+     "caught": 0,
+     "testScore": 29.526666666666667,
+     "testScoreHunted": 16.886666666666667
     },
     {
      "generation": 45,
@@ -2288,7 +2746,9 @@
      "mean": 3.94,
      "meanTopSpeed": 100.21501894632975,
      "survivors": 40,
-     "testScore": 27.48
+     "caught": 0,
+     "testScore": 27.48,
+     "testScoreHunted": 15.94
     },
     {
      "generation": 46,
@@ -2298,7 +2758,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 100.01808972676595,
      "survivors": 35,
-     "testScore": 32.14666666666667
+     "caught": 0,
+     "testScore": 32.14666666666667,
+     "testScoreHunted": 16.206666666666667
     },
     {
      "generation": 47,
@@ -2308,7 +2770,9 @@
      "mean": 3.94,
      "meanTopSpeed": 100.42459856669107,
      "survivors": 30,
-     "testScore": 28.386666666666667
+     "caught": 0,
+     "testScore": 28.386666666666667,
+     "testScoreHunted": 16.093333333333334
     },
     {
      "generation": 48,
@@ -2318,7 +2782,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 101.8560604095459,
      "survivors": 29,
-     "testScore": 30.273333333333333
+     "caught": 0,
+     "testScore": 30.273333333333333,
+     "testScoreHunted": 17.166666666666668
     },
     {
      "generation": 49,
@@ -2328,7 +2794,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 102.92446434020997,
      "survivors": 37,
-     "testScore": 32.04666666666667
+     "caught": 0,
+     "testScore": 32.04666666666667,
+     "testScoreHunted": 17.113333333333333
     },
     {
      "generation": 50,
@@ -2338,7 +2806,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 101.63932777404786,
      "survivors": 29,
-     "testScore": 31.06
+     "caught": 0,
+     "testScore": 31.06,
+     "testScoreHunted": 16.553333333333335
     },
     {
      "generation": 51,
@@ -2348,7 +2818,9 @@
      "mean": 3.96,
      "meanTopSpeed": 103.84473676045735,
      "survivors": 30,
-     "testScore": 32.86
+     "caught": 0,
+     "testScore": 32.86,
+     "testScoreHunted": 17.626666666666665
     },
     {
      "generation": 52,
@@ -2358,7 +2830,9 @@
      "mean": 3.94,
      "meanTopSpeed": 102.13942682902018,
      "survivors": 41,
-     "testScore": 31.086666666666666
+     "caught": 0,
+     "testScore": 31.086666666666666,
+     "testScoreHunted": 16.633333333333333
     },
     {
      "generation": 53,
@@ -2368,7 +2842,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 100.64624730428059,
      "survivors": 36,
-     "testScore": 33.81333333333333
+     "caught": 0,
+     "testScore": 33.81333333333333,
+     "testScoreHunted": 16.786666666666665
     },
     {
      "generation": 54,
@@ -2378,7 +2854,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 102.92572992960612,
      "survivors": 37,
-     "testScore": 31.46
+     "caught": 0,
+     "testScore": 31.46,
+     "testScoreHunted": 17.946666666666665
     },
     {
      "generation": 55,
@@ -2388,7 +2866,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 102.01805926005045,
      "survivors": 36,
-     "testScore": 31.066666666666666
+     "caught": 0,
+     "testScore": 31.066666666666666,
+     "testScoreHunted": 17.533333333333335
     },
     {
      "generation": 56,
@@ -2398,7 +2878,9 @@
      "mean": 3.8933333333333335,
      "meanTopSpeed": 105.70274742126465,
      "survivors": 33,
-     "testScore": 33.46
+     "caught": 0,
+     "testScore": 33.46,
+     "testScoreHunted": 17.973333333333333
     },
     {
      "generation": 57,
@@ -2408,7 +2890,9 @@
      "mean": 3.86,
      "meanTopSpeed": 105.58638852437338,
      "survivors": 29,
-     "testScore": 31.546666666666667
+     "caught": 0,
+     "testScore": 31.546666666666667,
+     "testScoreHunted": 17.34
     },
     {
      "generation": 58,
@@ -2418,7 +2902,9 @@
      "mean": 3.88,
      "meanTopSpeed": 105.3462675221761,
      "survivors": 33,
-     "testScore": 31.62
+     "caught": 0,
+     "testScore": 31.62,
+     "testScoreHunted": 17.733333333333334
     },
     {
      "generation": 59,
@@ -2428,7 +2914,9 @@
      "mean": 3.96,
      "meanTopSpeed": 103.30681411743164,
      "survivors": 39,
-     "testScore": 29.94
+     "caught": 0,
+     "testScore": 29.94,
+     "testScoreHunted": 17.406666666666666
     },
     {
      "generation": 60,
@@ -2438,7 +2926,9 @@
      "mean": 3.96,
      "meanTopSpeed": 102.70931640625,
      "survivors": 38,
-     "testScore": 30.593333333333334
+     "caught": 0,
+     "testScore": 30.593333333333334,
+     "testScoreHunted": 16.173333333333332
     }
    ]
   },
@@ -2453,7 +2943,9 @@
      "mean": 2.066666666666667,
      "meanTopSpeed": 86.5237319946289,
      "survivors": 84,
-     "testScore": 2.5
+     "caught": 0,
+     "testScore": 2.5,
+     "testScoreHunted": 1.7066666666666668
     },
     {
      "generation": 2,
@@ -2463,7 +2955,9 @@
      "mean": 3.1333333333333333,
      "meanTopSpeed": 88.48323298136393,
      "survivors": 82,
-     "testScore": 3.493333333333333
+     "caught": 0,
+     "testScore": 3.493333333333333,
+     "testScoreHunted": 2.5733333333333333
     },
     {
      "generation": 3,
@@ -2473,7 +2967,9 @@
      "mean": 3.1466666666666665,
      "meanTopSpeed": 87.39018430074056,
      "survivors": 77,
-     "testScore": 3.3533333333333335
+     "caught": 0,
+     "testScore": 3.3533333333333335,
+     "testScoreHunted": 2.1066666666666665
     },
     {
      "generation": 4,
@@ -2483,7 +2979,9 @@
      "mean": 3.546666666666667,
      "meanTopSpeed": 89.55694869995118,
      "survivors": 78,
-     "testScore": 7.366666666666666
+     "caught": 0,
+     "testScore": 7.366666666666666,
+     "testScoreHunted": 4.733333333333333
     },
     {
      "generation": 5,
@@ -2493,7 +2991,9 @@
      "mean": 3.8666666666666667,
      "meanTopSpeed": 90.26269050598144,
      "survivors": 77,
-     "testScore": 8.566666666666666
+     "caught": 0,
+     "testScore": 8.566666666666666,
+     "testScoreHunted": 5.133333333333334
     },
     {
      "generation": 6,
@@ -2503,7 +3003,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 93.38235707600911,
      "survivors": 71,
-     "testScore": 10.946666666666667
+     "caught": 0,
+     "testScore": 10.946666666666667,
+     "testScoreHunted": 6.2
     },
     {
      "generation": 7,
@@ -2513,7 +3015,9 @@
      "mean": 3.8733333333333335,
      "meanTopSpeed": 96.05249071756998,
      "survivors": 55,
-     "testScore": 12.006666666666666
+     "caught": 0,
+     "testScore": 12.006666666666666,
+     "testScoreHunted": 6.72
     },
     {
      "generation": 8,
@@ -2523,7 +3027,9 @@
      "mean": 3.8666666666666667,
      "meanTopSpeed": 95.61335227966309,
      "survivors": 55,
-     "testScore": 12.7
+     "caught": 0,
+     "testScore": 12.7,
+     "testScoreHunted": 6.766666666666667
     },
     {
      "generation": 9,
@@ -2533,7 +3039,9 @@
      "mean": 3.7866666666666666,
      "meanTopSpeed": 99.11978797912597,
      "survivors": 44,
-     "testScore": 13.92
+     "caught": 0,
+     "testScore": 13.92,
+     "testScoreHunted": 7.2
     },
     {
      "generation": 10,
@@ -2543,7 +3051,9 @@
      "mean": 3.82,
      "meanTopSpeed": 99.01786832173666,
      "survivors": 49,
-     "testScore": 16.74
+     "caught": 0,
+     "testScore": 16.74,
+     "testScoreHunted": 9.173333333333334
     },
     {
      "generation": 11,
@@ -2553,7 +3063,9 @@
      "mean": 3.8733333333333335,
      "meanTopSpeed": 98.05262852986654,
      "survivors": 41,
-     "testScore": 14.433333333333334
+     "caught": 0,
+     "testScore": 14.433333333333334,
+     "testScoreHunted": 8.84
     },
     {
      "generation": 12,
@@ -2563,7 +3075,9 @@
      "mean": 3.8266666666666667,
      "meanTopSpeed": 96.17379964192709,
      "survivors": 38,
-     "testScore": 15.933333333333334
+     "caught": 0,
+     "testScore": 15.933333333333334,
+     "testScoreHunted": 9.066666666666666
     },
     {
      "generation": 13,
@@ -2573,7 +3087,9 @@
      "mean": 3.92,
      "meanTopSpeed": 95.20112299601237,
      "survivors": 48,
-     "testScore": 15.88
+     "caught": 0,
+     "testScore": 15.88,
+     "testScoreHunted": 9.613333333333333
     },
     {
      "generation": 14,
@@ -2583,7 +3099,9 @@
      "mean": 3.74,
      "meanTopSpeed": 96.47410298665365,
      "survivors": 39,
-     "testScore": 17.85333333333333
+     "caught": 0,
+     "testScore": 17.85333333333333,
+     "testScoreHunted": 10.213333333333333
     },
     {
      "generation": 15,
@@ -2593,7 +3111,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 94.30656135559082,
      "survivors": 48,
-     "testScore": 17.293333333333333
+     "caught": 0,
+     "testScore": 17.293333333333333,
+     "testScoreHunted": 9.96
     },
     {
      "generation": 16,
@@ -2603,7 +3123,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 95.79967397054037,
      "survivors": 46,
-     "testScore": 19.30666666666667
+     "caught": 0,
+     "testScore": 19.30666666666667,
+     "testScoreHunted": 9.946666666666667
     },
     {
      "generation": 17,
@@ -2613,7 +3135,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 98.18101013183593,
      "survivors": 40,
-     "testScore": 19.84
+     "caught": 0,
+     "testScore": 19.84,
+     "testScoreHunted": 11.446666666666667
     },
     {
      "generation": 18,
@@ -2623,7 +3147,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 98.21304311116536,
      "survivors": 44,
-     "testScore": 20.32
+     "caught": 0,
+     "testScore": 20.32,
+     "testScoreHunted": 9.606666666666667
     },
     {
      "generation": 19,
@@ -2633,7 +3159,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 100.43445302327474,
      "survivors": 42,
-     "testScore": 18.386666666666667
+     "caught": 0,
+     "testScore": 18.386666666666667,
+     "testScoreHunted": 10.673333333333334
     },
     {
      "generation": 20,
@@ -2643,7 +3171,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 101.41817222595215,
      "survivors": 43,
-     "testScore": 21.226666666666667
+     "caught": 0,
+     "testScore": 21.226666666666667,
+     "testScoreHunted": 12.453333333333333
     },
     {
      "generation": 21,
@@ -2653,7 +3183,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 99.1036476135254,
      "survivors": 41,
-     "testScore": 22.106666666666666
+     "caught": 0,
+     "testScore": 22.106666666666666,
+     "testScoreHunted": 12.96
     },
     {
      "generation": 22,
@@ -2663,7 +3195,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 98.5279672241211,
      "survivors": 47,
-     "testScore": 24.133333333333333
+     "caught": 0,
+     "testScore": 24.133333333333333,
+     "testScoreHunted": 13.106666666666667
     },
     {
      "generation": 23,
@@ -2673,7 +3207,9 @@
      "mean": 3.7666666666666666,
      "meanTopSpeed": 97.87786338806153,
      "survivors": 39,
-     "testScore": 23.473333333333333
+     "caught": 0,
+     "testScore": 23.473333333333333,
+     "testScoreHunted": 11.94
     },
     {
      "generation": 24,
@@ -2683,7 +3219,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 99.96305806477865,
      "survivors": 38,
-     "testScore": 23.48
+     "caught": 0,
+     "testScore": 23.48,
+     "testScoreHunted": 13.406666666666666
     },
     {
      "generation": 25,
@@ -2693,7 +3231,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 98.69782081604004,
      "survivors": 36,
-     "testScore": 23.68
+     "caught": 0,
+     "testScore": 23.68,
+     "testScoreHunted": 13.166666666666666
     },
     {
      "generation": 26,
@@ -2703,7 +3243,9 @@
      "mean": 3.94,
      "meanTopSpeed": 97.17470642089843,
      "survivors": 40,
-     "testScore": 26.086666666666666
+     "caught": 0,
+     "testScore": 26.086666666666666,
+     "testScoreHunted": 13.22
     },
     {
      "generation": 27,
@@ -2713,7 +3255,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 95.89331720987956,
      "survivors": 33,
-     "testScore": 25.293333333333333
+     "caught": 0,
+     "testScore": 25.293333333333333,
+     "testScoreHunted": 13.626666666666667
     },
     {
      "generation": 28,
@@ -2723,7 +3267,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 97.97947868347168,
      "survivors": 40,
-     "testScore": 26.826666666666668
+     "caught": 0,
+     "testScore": 26.826666666666668,
+     "testScoreHunted": 14.113333333333333
     },
     {
      "generation": 29,
@@ -2733,7 +3279,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 98.89213625590007,
      "survivors": 37,
-     "testScore": 29.026666666666667
+     "caught": 0,
+     "testScore": 29.026666666666667,
+     "testScoreHunted": 15.213333333333333
     },
     {
      "generation": 30,
@@ -2743,7 +3291,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 100.1326301574707,
      "survivors": 35,
-     "testScore": 26
+     "caught": 0,
+     "testScore": 26,
+     "testScoreHunted": 13.506666666666666
     },
     {
      "generation": 31,
@@ -2753,7 +3303,9 @@
      "mean": 3.9,
      "meanTopSpeed": 95.65485600789388,
      "survivors": 38,
-     "testScore": 23.686666666666667
+     "caught": 0,
+     "testScore": 23.686666666666667,
+     "testScoreHunted": 12.54
     },
     {
      "generation": 32,
@@ -2763,7 +3315,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 98.76083221435547,
      "survivors": 38,
-     "testScore": 25.46
+     "caught": 0,
+     "testScore": 25.46,
+     "testScoreHunted": 14.18
     },
     {
      "generation": 33,
@@ -2773,7 +3327,9 @@
      "mean": 3.96,
      "meanTopSpeed": 102.22792711893717,
      "survivors": 37,
-     "testScore": 26.233333333333334
+     "caught": 0,
+     "testScore": 26.233333333333334,
+     "testScoreHunted": 12.26
     },
     {
      "generation": 34,
@@ -2783,7 +3339,9 @@
      "mean": 3.96,
      "meanTopSpeed": 100.19139236450195,
      "survivors": 46,
-     "testScore": 24.5
+     "caught": 0,
+     "testScore": 24.5,
+     "testScoreHunted": 13.98
     },
     {
      "generation": 35,
@@ -2793,7 +3351,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 98.20912190755209,
      "survivors": 41,
-     "testScore": 26.653333333333332
+     "caught": 0,
+     "testScore": 26.653333333333332,
+     "testScoreHunted": 15.4
     },
     {
      "generation": 36,
@@ -2803,7 +3363,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 99.38624704996745,
      "survivors": 42,
-     "testScore": 27.733333333333334
+     "caught": 0,
+     "testScore": 27.733333333333334,
+     "testScoreHunted": 14.333333333333334
     },
     {
      "generation": 37,
@@ -2813,7 +3375,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 100.0810333251953,
      "survivors": 41,
-     "testScore": 25.92
+     "caught": 0,
+     "testScore": 25.92,
+     "testScoreHunted": 13.513333333333334
     },
     {
      "generation": 38,
@@ -2823,7 +3387,9 @@
      "mean": 3.92,
      "meanTopSpeed": 100.51068751017253,
      "survivors": 35,
-     "testScore": 26.013333333333332
+     "caught": 0,
+     "testScore": 26.013333333333332,
+     "testScoreHunted": 16.026666666666667
     },
     {
      "generation": 39,
@@ -2833,7 +3399,9 @@
      "mean": 3.8666666666666667,
      "meanTopSpeed": 101.04409795125325,
      "survivors": 42,
-     "testScore": 24.273333333333333
+     "caught": 0,
+     "testScore": 24.273333333333333,
+     "testScoreHunted": 15.253333333333334
     },
     {
      "generation": 40,
@@ -2843,7 +3411,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 101.39946088155111,
      "survivors": 40,
-     "testScore": 27.76
+     "caught": 0,
+     "testScore": 27.76,
+     "testScoreHunted": 16.42
     },
     {
      "generation": 41,
@@ -2853,7 +3423,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 101.61618220011393,
      "survivors": 39,
-     "testScore": 31.313333333333333
+     "caught": 0,
+     "testScore": 31.313333333333333,
+     "testScoreHunted": 15.806666666666667
     },
     {
      "generation": 42,
@@ -2863,7 +3435,9 @@
      "mean": 3.88,
      "meanTopSpeed": 98.45757197062174,
      "survivors": 36,
-     "testScore": 31.08
+     "caught": 0,
+     "testScore": 31.08,
+     "testScoreHunted": 17.48
     },
     {
      "generation": 43,
@@ -2873,7 +3447,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 99.35848490397136,
      "survivors": 36,
-     "testScore": 31.686666666666667
+     "caught": 0,
+     "testScore": 31.686666666666667,
+     "testScoreHunted": 17.993333333333332
     },
     {
      "generation": 44,
@@ -2883,7 +3459,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 95.26807355244955,
      "survivors": 45,
-     "testScore": 31.393333333333334
+     "caught": 0,
+     "testScore": 31.393333333333334,
+     "testScoreHunted": 16.42
     },
     {
      "generation": 45,
@@ -2893,7 +3471,9 @@
      "mean": 3.96,
      "meanTopSpeed": 94.30932528177897,
      "survivors": 53,
-     "testScore": 31.933333333333334
+     "caught": 0,
+     "testScore": 31.933333333333334,
+     "testScoreHunted": 16.78
     },
     {
      "generation": 46,
@@ -2903,7 +3483,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 94.31965421040853,
      "survivors": 40,
-     "testScore": 30.186666666666667
+     "caught": 0,
+     "testScore": 30.186666666666667,
+     "testScoreHunted": 17.066666666666666
     },
     {
      "generation": 47,
@@ -2913,7 +3495,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 93.78995005289714,
      "survivors": 40,
-     "testScore": 31.1
+     "caught": 0,
+     "testScore": 31.1,
+     "testScoreHunted": 18.066666666666666
     },
     {
      "generation": 48,
@@ -2923,7 +3507,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 98.72486122131347,
      "survivors": 38,
-     "testScore": 30.866666666666667
+     "caught": 0,
+     "testScore": 30.866666666666667,
+     "testScoreHunted": 20.026666666666667
     },
     {
      "generation": 49,
@@ -2933,7 +3519,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 92.07318794250489,
      "survivors": 46,
-     "testScore": 31.333333333333332
+     "caught": 0,
+     "testScore": 31.333333333333332,
+     "testScoreHunted": 16.44
     },
     {
      "generation": 50,
@@ -2943,7 +3531,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 99.52148226420084,
      "survivors": 33,
-     "testScore": 30.933333333333334
+     "caught": 0,
+     "testScore": 30.933333333333334,
+     "testScoreHunted": 18.14666666666667
     },
     {
      "generation": 51,
@@ -2953,7 +3543,9 @@
      "mean": 3.94,
      "meanTopSpeed": 100.14467157999674,
      "survivors": 36,
-     "testScore": 28.293333333333333
+     "caught": 0,
+     "testScore": 28.293333333333333,
+     "testScoreHunted": 15.986666666666666
     },
     {
      "generation": 52,
@@ -2963,7 +3555,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 99.87213600158691,
      "survivors": 41,
-     "testScore": 29.753333333333334
+     "caught": 0,
+     "testScore": 29.753333333333334,
+     "testScoreHunted": 16.013333333333332
     },
     {
      "generation": 53,
@@ -2973,7 +3567,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 101.0270309193929,
      "survivors": 41,
-     "testScore": 31.06
+     "caught": 0,
+     "testScore": 31.06,
+     "testScoreHunted": 17.78
     },
     {
      "generation": 54,
@@ -2983,7 +3579,9 @@
      "mean": 3.8066666666666666,
      "meanTopSpeed": 102.79807731628418,
      "survivors": 32,
-     "testScore": 27.846666666666668
+     "caught": 0,
+     "testScore": 27.846666666666668,
+     "testScoreHunted": 15.1
     },
     {
      "generation": 55,
@@ -2993,7 +3591,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 101.58544586181641,
      "survivors": 29,
-     "testScore": 30
+     "caught": 0,
+     "testScore": 30,
+     "testScoreHunted": 16.56
     },
     {
      "generation": 56,
@@ -3003,7 +3603,9 @@
      "mean": 3.8333333333333335,
      "meanTopSpeed": 105.03269256591797,
      "survivors": 29,
-     "testScore": 30.78
+     "caught": 0,
+     "testScore": 30.78,
+     "testScoreHunted": 18.18
     },
     {
      "generation": 57,
@@ -3013,7 +3615,9 @@
      "mean": 3.8666666666666667,
      "meanTopSpeed": 102.66414138793945,
      "survivors": 31,
-     "testScore": 31.386666666666667
+     "caught": 0,
+     "testScore": 31.386666666666667,
+     "testScoreHunted": 19.746666666666666
     },
     {
      "generation": 58,
@@ -3023,7 +3627,9 @@
      "mean": 3.8333333333333335,
      "meanTopSpeed": 103.65637278238933,
      "survivors": 25,
-     "testScore": 31.30666666666667
+     "caught": 0,
+     "testScore": 31.30666666666667,
+     "testScoreHunted": 18.18
     },
     {
      "generation": 59,
@@ -3033,7 +3639,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 106.22320790608724,
      "survivors": 32,
-     "testScore": 34.62
+     "caught": 0,
+     "testScore": 34.62,
+     "testScoreHunted": 19.08
     },
     {
      "generation": 60,
@@ -3043,7 +3651,9 @@
      "mean": 3.96,
      "meanTopSpeed": 102.35095860799153,
      "survivors": 30,
-     "testScore": 33.96
+     "caught": 0,
+     "testScore": 33.96,
+     "testScoreHunted": 19.273333333333333
     }
    ]
   },
@@ -3058,7 +3668,9 @@
      "mean": 2.7066666666666666,
      "meanTopSpeed": 84.94489789326985,
      "survivors": 89,
-     "testScore": 2.44
+     "caught": 0,
+     "testScore": 2.44,
+     "testScoreHunted": 1.6666666666666667
     },
     {
      "generation": 2,
@@ -3068,7 +3680,9 @@
      "mean": 3.473333333333333,
      "meanTopSpeed": 86.49566139221191,
      "survivors": 81,
-     "testScore": 4.293333333333333
+     "caught": 0,
+     "testScore": 4.293333333333333,
+     "testScoreHunted": 2.62
     },
     {
      "generation": 3,
@@ -3078,7 +3692,9 @@
      "mean": 3.7733333333333334,
      "meanTopSpeed": 84.84575958251953,
      "survivors": 75,
-     "testScore": 8.306666666666667
+     "caught": 0,
+     "testScore": 8.306666666666667,
+     "testScoreHunted": 4.273333333333333
     },
     {
      "generation": 4,
@@ -3088,7 +3704,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 86.85692413330078,
      "survivors": 69,
-     "testScore": 11.82
+     "caught": 0,
+     "testScore": 11.82,
+     "testScoreHunted": 6.206666666666667
     },
     {
      "generation": 5,
@@ -3098,7 +3716,9 @@
      "mean": 3.92,
      "meanTopSpeed": 84.73274810791015,
      "survivors": 76,
-     "testScore": 11.666666666666666
+     "caught": 0,
+     "testScore": 11.666666666666666,
+     "testScoreHunted": 6.5
     },
     {
      "generation": 6,
@@ -3108,7 +3728,9 @@
      "mean": 3.86,
      "meanTopSpeed": 79.84686798095703,
      "survivors": 80,
-     "testScore": 13.46
+     "caught": 0,
+     "testScore": 13.46,
+     "testScoreHunted": 7.193333333333333
     },
     {
      "generation": 7,
@@ -3118,7 +3740,9 @@
      "mean": 3.8733333333333335,
      "meanTopSpeed": 78.32245035807291,
      "survivors": 95,
-     "testScore": 14.56
+     "caught": 0,
+     "testScore": 14.56,
+     "testScoreHunted": 8.446666666666667
     },
     {
      "generation": 8,
@@ -3128,7 +3752,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 76.68737007141114,
      "survivors": 87,
-     "testScore": 14.473333333333333
+     "caught": 0,
+     "testScore": 14.473333333333333,
+     "testScoreHunted": 9.553333333333333
     },
     {
      "generation": 9,
@@ -3138,7 +3764,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 78.15106330871582,
      "survivors": 80,
-     "testScore": 17.033333333333335
+     "caught": 0,
+     "testScore": 17.033333333333335,
+     "testScoreHunted": 11.106666666666667
     },
     {
      "generation": 10,
@@ -3148,7 +3776,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 76.25920323689779,
      "survivors": 88,
-     "testScore": 17.253333333333334
+     "caught": 0,
+     "testScore": 17.253333333333334,
+     "testScoreHunted": 10.693333333333333
     },
     {
      "generation": 11,
@@ -3158,7 +3788,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 74.38252475738526,
      "survivors": 88,
-     "testScore": 17.98
+     "caught": 0,
+     "testScore": 17.98,
+     "testScoreHunted": 9.546666666666667
     },
     {
      "generation": 12,
@@ -3168,7 +3800,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 76.27973910013834,
      "survivors": 81,
-     "testScore": 20.726666666666667
+     "caught": 0,
+     "testScore": 20.726666666666667,
+     "testScoreHunted": 13.333333333333334
     },
     {
      "generation": 13,
@@ -3178,7 +3812,9 @@
      "mean": 3.96,
      "meanTopSpeed": 77.96253664652507,
      "survivors": 79,
-     "testScore": 20.76
+     "caught": 0,
+     "testScore": 20.76,
+     "testScoreHunted": 11.953333333333333
     },
     {
      "generation": 14,
@@ -3188,7 +3824,9 @@
      "mean": 3.94,
      "meanTopSpeed": 84.83645741780599,
      "survivors": 52,
-     "testScore": 21.933333333333334
+     "caught": 0,
+     "testScore": 21.933333333333334,
+     "testScoreHunted": 12.366666666666667
     },
     {
      "generation": 15,
@@ -3198,7 +3836,9 @@
      "mean": 3.86,
      "meanTopSpeed": 86.4811654663086,
      "survivors": 57,
-     "testScore": 22.82
+     "caught": 0,
+     "testScore": 22.82,
+     "testScoreHunted": 14.08
     },
     {
      "generation": 16,
@@ -3208,7 +3848,9 @@
      "mean": 3.96,
      "meanTopSpeed": 84.83325152079264,
      "survivors": 60,
-     "testScore": 24.666666666666668
+     "caught": 0,
+     "testScore": 24.666666666666668,
+     "testScoreHunted": 14.373333333333333
     },
     {
      "generation": 17,
@@ -3218,7 +3860,9 @@
      "mean": 3.9,
      "meanTopSpeed": 84.88998456319173,
      "survivors": 61,
-     "testScore": 24.093333333333334
+     "caught": 0,
+     "testScore": 24.093333333333334,
+     "testScoreHunted": 15.266666666666667
     },
     {
      "generation": 18,
@@ -3228,7 +3872,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 83.44557998657227,
      "survivors": 56,
-     "testScore": 25.52
+     "caught": 0,
+     "testScore": 25.52,
+     "testScoreHunted": 14.88
     },
     {
      "generation": 19,
@@ -3238,7 +3884,9 @@
      "mean": 3.96,
      "meanTopSpeed": 83.98466913859049,
      "survivors": 63,
-     "testScore": 25.946666666666665
+     "caught": 0,
+     "testScore": 25.946666666666665,
+     "testScoreHunted": 13.893333333333333
     },
     {
      "generation": 20,
@@ -3248,7 +3896,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 83.35042012532553,
      "survivors": 68,
-     "testScore": 28.14
+     "caught": 0,
+     "testScore": 28.14,
+     "testScoreHunted": 15.72
     },
     {
      "generation": 21,
@@ -3258,7 +3908,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 83.15335736592611,
      "survivors": 67,
-     "testScore": 26.433333333333334
+     "caught": 0,
+     "testScore": 26.433333333333334,
+     "testScoreHunted": 14.84
     },
     {
      "generation": 22,
@@ -3268,7 +3920,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 83.36644254048666,
      "survivors": 72,
-     "testScore": 23.76
+     "caught": 0,
+     "testScore": 23.76,
+     "testScoreHunted": 15.033333333333333
     },
     {
      "generation": 23,
@@ -3278,7 +3932,9 @@
      "mean": 3.98,
      "meanTopSpeed": 81.83507019042969,
      "survivors": 87,
-     "testScore": 24.386666666666667
+     "caught": 0,
+     "testScore": 24.386666666666667,
+     "testScoreHunted": 14.206666666666667
     },
     {
      "generation": 24,
@@ -3288,7 +3944,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 83.2435747273763,
      "survivors": 72,
-     "testScore": 26.32
+     "caught": 0,
+     "testScore": 26.32,
+     "testScoreHunted": 15.653333333333334
     },
     {
      "generation": 25,
@@ -3298,7 +3956,9 @@
      "mean": 3.98,
      "meanTopSpeed": 88.23655443827312,
      "survivors": 58,
-     "testScore": 27.166666666666668
+     "caught": 0,
+     "testScore": 27.166666666666668,
+     "testScoreHunted": 15.053333333333333
     },
     {
      "generation": 26,
@@ -3308,7 +3968,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 87.55165575663248,
      "survivors": 62,
-     "testScore": 24.86
+     "caught": 0,
+     "testScore": 24.86,
+     "testScoreHunted": 13.44
     },
     {
      "generation": 27,
@@ -3318,7 +3980,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 86.74280944824218,
      "survivors": 63,
-     "testScore": 23.706666666666667
+     "caught": 0,
+     "testScore": 23.706666666666667,
+     "testScoreHunted": 13.12
     },
     {
      "generation": 28,
@@ -3328,7 +3992,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 85.26904581705729,
      "survivors": 73,
-     "testScore": 26.233333333333334
+     "caught": 0,
+     "testScore": 26.233333333333334,
+     "testScoreHunted": 15.346666666666666
     },
     {
      "generation": 29,
@@ -3338,7 +4004,9 @@
      "mean": 4,
      "meanTopSpeed": 83.11496826171874,
      "survivors": 69,
-     "testScore": 27.72
+     "caught": 0,
+     "testScore": 27.72,
+     "testScoreHunted": 16.18
     },
     {
      "generation": 30,
@@ -3348,7 +4016,9 @@
      "mean": 3.94,
      "meanTopSpeed": 82.10199620564778,
      "survivors": 70,
-     "testScore": 26.26
+     "caught": 0,
+     "testScore": 26.26,
+     "testScoreHunted": 15.486666666666666
     },
     {
      "generation": 31,
@@ -3358,7 +4028,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 81.8074122873942,
      "survivors": 70,
-     "testScore": 25.006666666666668
+     "caught": 0,
+     "testScore": 25.006666666666668,
+     "testScoreHunted": 16.206666666666667
     },
     {
      "generation": 32,
@@ -3368,7 +4040,9 @@
      "mean": 4.02,
      "meanTopSpeed": 82.31906875610352,
      "survivors": 77,
-     "testScore": 25.186666666666667
+     "caught": 0,
+     "testScore": 25.186666666666667,
+     "testScoreHunted": 14.253333333333334
     },
     {
      "generation": 33,
@@ -3378,7 +4052,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 84.98779947916667,
      "survivors": 68,
-     "testScore": 24.746666666666666
+     "caught": 0,
+     "testScore": 24.746666666666666,
+     "testScoreHunted": 15.166666666666666
     },
     {
      "generation": 34,
@@ -3388,7 +4064,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 83.57651110331217,
      "survivors": 74,
-     "testScore": 23.493333333333332
+     "caught": 0,
+     "testScore": 23.493333333333332,
+     "testScoreHunted": 13.94
     },
     {
      "generation": 35,
@@ -3398,7 +4076,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 83.86837328592937,
      "survivors": 72,
-     "testScore": 25.453333333333333
+     "caught": 0,
+     "testScore": 25.453333333333333,
+     "testScoreHunted": 14.673333333333334
     },
     {
      "generation": 36,
@@ -3408,7 +4088,9 @@
      "mean": 4,
      "meanTopSpeed": 85.2729495493571,
      "survivors": 60,
-     "testScore": 25.64
+     "caught": 0,
+     "testScore": 25.64,
+     "testScoreHunted": 15.493333333333334
     },
     {
      "generation": 37,
@@ -3418,7 +4100,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 85.6591473642985,
      "survivors": 64,
-     "testScore": 25.7
+     "caught": 0,
+     "testScore": 25.7,
+     "testScoreHunted": 13.44
     },
     {
      "generation": 38,
@@ -3428,7 +4112,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 88.0856179300944,
      "survivors": 50,
-     "testScore": 30.16
+     "caught": 0,
+     "testScore": 30.16,
+     "testScoreHunted": 17.066666666666666
     },
     {
      "generation": 39,
@@ -3438,7 +4124,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 87.77752632141113,
      "survivors": 62,
-     "testScore": 28.126666666666665
+     "caught": 0,
+     "testScore": 28.126666666666665,
+     "testScoreHunted": 18.04
     },
     {
      "generation": 40,
@@ -3448,7 +4136,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 89.81691452026367,
      "survivors": 52,
-     "testScore": 29.72
+     "caught": 0,
+     "testScore": 29.72,
+     "testScoreHunted": 14.86
     },
     {
      "generation": 41,
@@ -3458,7 +4148,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 94.180576171875,
      "survivors": 44,
-     "testScore": 28.006666666666668
+     "caught": 0,
+     "testScore": 28.006666666666668,
+     "testScoreHunted": 13.946666666666667
     },
     {
      "generation": 42,
@@ -3468,7 +4160,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 94.09603243509929,
      "survivors": 51,
-     "testScore": 27.62
+     "caught": 0,
+     "testScore": 27.62,
+     "testScoreHunted": 14.513333333333334
     },
     {
      "generation": 43,
@@ -3478,7 +4172,9 @@
      "mean": 3.98,
      "meanTopSpeed": 94.80214561462402,
      "survivors": 46,
-     "testScore": 31.333333333333332
+     "caught": 0,
+     "testScore": 31.333333333333332,
+     "testScoreHunted": 16.06
     },
     {
      "generation": 44,
@@ -3488,7 +4184,9 @@
      "mean": 3.94,
      "meanTopSpeed": 94.33857668558757,
      "survivors": 46,
-     "testScore": 29.78
+     "caught": 0,
+     "testScore": 29.78,
+     "testScoreHunted": 16.326666666666668
     },
     {
      "generation": 45,
@@ -3498,7 +4196,9 @@
      "mean": 4.02,
      "meanTopSpeed": 93.70752784729004,
      "survivors": 64,
-     "testScore": 29.933333333333334
+     "caught": 0,
+     "testScore": 29.933333333333334,
+     "testScoreHunted": 17.373333333333335
     },
     {
      "generation": 46,
@@ -3508,7 +4208,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 91.07609464009603,
      "survivors": 54,
-     "testScore": 29.966666666666665
+     "caught": 0,
+     "testScore": 29.966666666666665,
+     "testScoreHunted": 16.666666666666668
     },
     {
      "generation": 47,
@@ -3518,7 +4220,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 95.40488245646159,
      "survivors": 50,
-     "testScore": 31.266666666666666
+     "caught": 0,
+     "testScore": 31.266666666666666,
+     "testScoreHunted": 16.72
     },
     {
      "generation": 48,
@@ -3528,7 +4232,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 90.76371187845866,
      "survivors": 47,
-     "testScore": 34.63333333333333
+     "caught": 0,
+     "testScore": 34.63333333333333,
+     "testScoreHunted": 18.80666666666667
     },
     {
      "generation": 49,
@@ -3538,7 +4244,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 89.04602869669597,
      "survivors": 62,
-     "testScore": 33.666666666666664
+     "caught": 0,
+     "testScore": 33.666666666666664,
+     "testScoreHunted": 19.013333333333332
     },
     {
      "generation": 50,
@@ -3548,7 +4256,9 @@
      "mean": 4.02,
      "meanTopSpeed": 88.88989774068196,
      "survivors": 56,
-     "testScore": 34.82666666666667
+     "caught": 0,
+     "testScore": 34.82666666666667,
+     "testScoreHunted": 18.473333333333333
     },
     {
      "generation": 51,
@@ -3558,7 +4268,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 90.03279759724934,
      "survivors": 48,
-     "testScore": 32.193333333333335
+     "caught": 0,
+     "testScore": 32.193333333333335,
+     "testScoreHunted": 18.54
     },
     {
      "generation": 52,
@@ -3568,7 +4280,9 @@
      "mean": 4.02,
      "meanTopSpeed": 89.69850929260254,
      "survivors": 51,
-     "testScore": 33.58
+     "caught": 0,
+     "testScore": 33.58,
+     "testScoreHunted": 18.566666666666666
     },
     {
      "generation": 53,
@@ -3578,7 +4292,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 89.34607020060221,
      "survivors": 68,
-     "testScore": 31.133333333333333
+     "caught": 0,
+     "testScore": 31.133333333333333,
+     "testScoreHunted": 17.246666666666666
     },
     {
      "generation": 54,
@@ -3588,7 +4304,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 88.88600746154785,
      "survivors": 62,
-     "testScore": 32.913333333333334
+     "caught": 0,
+     "testScore": 32.913333333333334,
+     "testScoreHunted": 20.313333333333333
     },
     {
      "generation": 55,
@@ -3598,7 +4316,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 87.53639376322428,
      "survivors": 58,
-     "testScore": 32.70666666666666
+     "caught": 0,
+     "testScore": 32.70666666666666,
+     "testScoreHunted": 19.013333333333332
     },
     {
      "generation": 56,
@@ -3608,7 +4328,9 @@
      "mean": 3.98,
      "meanTopSpeed": 87.20685824076335,
      "survivors": 68,
-     "testScore": 33.3
+     "caught": 0,
+     "testScore": 33.3,
+     "testScoreHunted": 18.346666666666668
     },
     {
      "generation": 57,
@@ -3618,7 +4340,9 @@
      "mean": 4.02,
      "meanTopSpeed": 85.91518760681153,
      "survivors": 61,
-     "testScore": 31.873333333333335
+     "caught": 0,
+     "testScore": 31.873333333333335,
+     "testScoreHunted": 18.26
     },
     {
      "generation": 58,
@@ -3628,7 +4352,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 87.78072466532389,
      "survivors": 59,
-     "testScore": 31.253333333333334
+     "caught": 0,
+     "testScore": 31.253333333333334,
+     "testScoreHunted": 18.906666666666666
     },
     {
      "generation": 59,
@@ -3638,7 +4364,9 @@
      "mean": 3.98,
      "meanTopSpeed": 89.98048561096192,
      "survivors": 56,
-     "testScore": 34.446666666666665
+     "caught": 0,
+     "testScore": 34.446666666666665,
+     "testScoreHunted": 18.953333333333333
     },
     {
      "generation": 60,
@@ -3648,7 +4376,9 @@
      "mean": 4.04,
      "meanTopSpeed": 90.38691230773925,
      "survivors": 61,
-     "testScore": 33.586666666666666
+     "caught": 0,
+     "testScore": 33.586666666666666,
+     "testScoreHunted": 18.44
     }
    ]
   },
@@ -3663,7 +4393,9 @@
      "mean": 1.6066666666666667,
      "meanTopSpeed": 86.85435197194417,
      "survivors": 83,
-     "testScore": 2.2866666666666666
+     "caught": 0,
+     "testScore": 2.2866666666666666,
+     "testScoreHunted": 0.88
     },
     {
      "generation": 2,
@@ -3673,7 +4405,9 @@
      "mean": 3.0533333333333332,
      "meanTopSpeed": 76.34753398895263,
      "survivors": 99,
-     "testScore": 3.8066666666666666
+     "caught": 0,
+     "testScore": 3.8066666666666666,
+     "testScoreHunted": 2.1466666666666665
     },
     {
      "generation": 3,
@@ -3683,7 +4417,9 @@
      "mean": 3.506666666666667,
      "meanTopSpeed": 82.16267333984375,
      "survivors": 79,
-     "testScore": 5.253333333333333
+     "caught": 0,
+     "testScore": 5.253333333333333,
+     "testScoreHunted": 2.8333333333333335
     },
     {
      "generation": 4,
@@ -3693,7 +4429,9 @@
      "mean": 3.54,
      "meanTopSpeed": 83.65340752919515,
      "survivors": 82,
-     "testScore": 6.386666666666667
+     "caught": 0,
+     "testScore": 6.386666666666667,
+     "testScoreHunted": 3.48
     },
     {
      "generation": 5,
@@ -3703,7 +4441,9 @@
      "mean": 3.7466666666666666,
      "meanTopSpeed": 89.5794896697998,
      "survivors": 84,
-     "testScore": 7.806666666666667
+     "caught": 0,
+     "testScore": 7.806666666666667,
+     "testScoreHunted": 4.406666666666666
     },
     {
      "generation": 6,
@@ -3713,7 +4453,9 @@
      "mean": 3.68,
      "meanTopSpeed": 97.15248174031575,
      "survivors": 66,
-     "testScore": 10.093333333333334
+     "caught": 0,
+     "testScore": 10.093333333333334,
+     "testScoreHunted": 5.373333333333333
     },
     {
      "generation": 7,
@@ -3723,7 +4465,9 @@
      "mean": 3.7066666666666666,
      "meanTopSpeed": 102.02145034790038,
      "survivors": 61,
-     "testScore": 9.453333333333333
+     "caught": 0,
+     "testScore": 9.453333333333333,
+     "testScoreHunted": 6.44
     },
     {
      "generation": 8,
@@ -3733,7 +4477,9 @@
      "mean": 3.5866666666666664,
      "meanTopSpeed": 107.99593752543132,
      "survivors": 43,
-     "testScore": 12.88
+     "caught": 0,
+     "testScore": 12.88,
+     "testScoreHunted": 8.253333333333334
     },
     {
      "generation": 9,
@@ -3743,7 +4489,9 @@
      "mean": 3.7,
      "meanTopSpeed": 105.46482907613118,
      "survivors": 52,
-     "testScore": 13.306666666666667
+     "caught": 0,
+     "testScore": 13.306666666666667,
+     "testScoreHunted": 8.053333333333333
     },
     {
      "generation": 10,
@@ -3753,7 +4501,9 @@
      "mean": 3.6466666666666665,
      "meanTopSpeed": 111.36723589579265,
      "survivors": 32,
-     "testScore": 14.073333333333334
+     "caught": 0,
+     "testScore": 14.073333333333334,
+     "testScoreHunted": 8.253333333333334
     },
     {
      "generation": 11,
@@ -3763,7 +4513,9 @@
      "mean": 3.66,
      "meanTopSpeed": 112.77127983093261,
      "survivors": 33,
-     "testScore": 17.066666666666666
+     "caught": 0,
+     "testScore": 17.066666666666666,
+     "testScoreHunted": 8.64
     },
     {
      "generation": 12,
@@ -3773,7 +4525,9 @@
      "mean": 3.8733333333333335,
      "meanTopSpeed": 112.4222792561849,
      "survivors": 37,
-     "testScore": 18.64
+     "caught": 0,
+     "testScore": 18.64,
+     "testScoreHunted": 10.68
     },
     {
      "generation": 13,
@@ -3783,7 +4537,9 @@
      "mean": 3.88,
      "meanTopSpeed": 104.59591112772624,
      "survivors": 50,
-     "testScore": 20.126666666666665
+     "caught": 0,
+     "testScore": 20.126666666666665,
+     "testScoreHunted": 11.693333333333333
     },
     {
      "generation": 14,
@@ -3793,7 +4549,9 @@
      "mean": 3.8466666666666667,
      "meanTopSpeed": 97.80391675313314,
      "survivors": 57,
-     "testScore": 20.433333333333334
+     "caught": 0,
+     "testScore": 20.433333333333334,
+     "testScoreHunted": 11.026666666666667
     },
     {
      "generation": 15,
@@ -3803,7 +4561,9 @@
      "mean": 3.9266666666666667,
      "meanTopSpeed": 96.62218233744304,
      "survivors": 69,
-     "testScore": 21.346666666666668
+     "caught": 0,
+     "testScore": 21.346666666666668,
+     "testScoreHunted": 13.293333333333333
     },
     {
      "generation": 16,
@@ -3813,7 +4573,9 @@
      "mean": 3.94,
      "meanTopSpeed": 89.05736750284831,
      "survivors": 62,
-     "testScore": 24.566666666666666
+     "caught": 0,
+     "testScore": 24.566666666666666,
+     "testScoreHunted": 14.053333333333333
     },
     {
      "generation": 17,
@@ -3823,7 +4585,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 91.40044522603353,
      "survivors": 53,
-     "testScore": 24.06
+     "caught": 0,
+     "testScore": 24.06,
+     "testScoreHunted": 14.96
     },
     {
      "generation": 18,
@@ -3833,7 +4597,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 89.03475392659506,
      "survivors": 54,
-     "testScore": 26.80666666666667
+     "caught": 0,
+     "testScore": 26.80666666666667,
+     "testScoreHunted": 13.853333333333333
     },
     {
      "generation": 19,
@@ -3843,7 +4609,9 @@
      "mean": 3.9,
      "meanTopSpeed": 88.17159322102864,
      "survivors": 51,
-     "testScore": 27.733333333333334
+     "caught": 0,
+     "testScore": 27.733333333333334,
+     "testScoreHunted": 15.726666666666667
     },
     {
      "generation": 20,
@@ -3853,7 +4621,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 88.02431449890136,
      "survivors": 46,
-     "testScore": 27.166666666666668
+     "caught": 0,
+     "testScore": 27.166666666666668,
+     "testScoreHunted": 14.346666666666666
     },
     {
      "generation": 21,
@@ -3863,7 +4633,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 86.50258160909017,
      "survivors": 55,
-     "testScore": 26.626666666666665
+     "caught": 0,
+     "testScore": 26.626666666666665,
+     "testScoreHunted": 14.52
     },
     {
      "generation": 22,
@@ -3873,7 +4645,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 91.41220469156902,
      "survivors": 55,
-     "testScore": 28.9
+     "caught": 0,
+     "testScore": 28.9,
+     "testScoreHunted": 16.686666666666667
     },
     {
      "generation": 23,
@@ -3883,7 +4657,9 @@
      "mean": 3.98,
      "meanTopSpeed": 88.22672299702963,
      "survivors": 50,
-     "testScore": 29.626666666666665
+     "caught": 0,
+     "testScore": 29.626666666666665,
+     "testScoreHunted": 15.38
     },
     {
      "generation": 24,
@@ -3893,7 +4669,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 85.73012619018554,
      "survivors": 58,
-     "testScore": 28.14666666666667
+     "caught": 0,
+     "testScore": 28.14666666666667,
+     "testScoreHunted": 16.993333333333332
     },
     {
      "generation": 25,
@@ -3903,7 +4681,9 @@
      "mean": 3.92,
      "meanTopSpeed": 90.69664525349936,
      "survivors": 54,
-     "testScore": 29.533333333333335
+     "caught": 0,
+     "testScore": 29.533333333333335,
+     "testScoreHunted": 17.453333333333333
     },
     {
      "generation": 26,
@@ -3913,7 +4693,9 @@
      "mean": 3.96,
      "meanTopSpeed": 91.1467307027181,
      "survivors": 55,
-     "testScore": 30.206666666666667
+     "caught": 0,
+     "testScore": 30.206666666666667,
+     "testScoreHunted": 19.106666666666666
     },
     {
      "generation": 27,
@@ -3923,7 +4705,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 88.3426606241862,
      "survivors": 54,
-     "testScore": 31.313333333333333
+     "caught": 0,
+     "testScore": 31.313333333333333,
+     "testScoreHunted": 16.066666666666666
     },
     {
      "generation": 28,
@@ -3933,7 +4717,9 @@
      "mean": 3.94,
      "meanTopSpeed": 93.2635897318522,
      "survivors": 54,
-     "testScore": 30.16
+     "caught": 0,
+     "testScore": 30.16,
+     "testScoreHunted": 14.84
     },
     {
      "generation": 29,
@@ -3943,7 +4729,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 93.72642740885416,
      "survivors": 49,
-     "testScore": 30.246666666666666
+     "caught": 0,
+     "testScore": 30.246666666666666,
+     "testScoreHunted": 17.94
     },
     {
      "generation": 30,
@@ -3953,7 +4741,9 @@
      "mean": 3.94,
      "meanTopSpeed": 95.91164212544759,
      "survivors": 42,
-     "testScore": 30.04
+     "caught": 0,
+     "testScore": 30.04,
+     "testScoreHunted": 16.753333333333334
     },
     {
      "generation": 31,
@@ -3963,7 +4753,9 @@
      "mean": 3.9133333333333336,
      "meanTopSpeed": 97.30652623494466,
      "survivors": 40,
-     "testScore": 29.846666666666668
+     "caught": 0,
+     "testScore": 29.846666666666668,
+     "testScoreHunted": 16.72
     },
     {
      "generation": 32,
@@ -3973,7 +4765,9 @@
      "mean": 3.94,
      "meanTopSpeed": 97.76256474812826,
      "survivors": 43,
-     "testScore": 30.30666666666667
+     "caught": 0,
+     "testScore": 30.30666666666667,
+     "testScoreHunted": 15.74
     },
     {
      "generation": 33,
@@ -3983,7 +4777,9 @@
      "mean": 3.9,
      "meanTopSpeed": 102.99234675089518,
      "survivors": 35,
-     "testScore": 30
+     "caught": 0,
+     "testScore": 30,
+     "testScoreHunted": 17.393333333333334
     },
     {
      "generation": 34,
@@ -3993,7 +4789,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 103.79199272155762,
      "survivors": 31,
-     "testScore": 29.833333333333332
+     "caught": 0,
+     "testScore": 29.833333333333332,
+     "testScoreHunted": 16.42
     },
     {
      "generation": 35,
@@ -4003,7 +4801,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 106.61916302998861,
      "survivors": 33,
-     "testScore": 30.113333333333333
+     "caught": 0,
+     "testScore": 30.113333333333333,
+     "testScoreHunted": 17.746666666666666
     },
     {
      "generation": 36,
@@ -4013,7 +4813,9 @@
      "mean": 3.9066666666666667,
      "meanTopSpeed": 103.17706924438477,
      "survivors": 35,
-     "testScore": 30.113333333333333
+     "caught": 0,
+     "testScore": 30.113333333333333,
+     "testScoreHunted": 16.926666666666666
     },
     {
      "generation": 37,
@@ -4023,7 +4825,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 104.05839177449545,
      "survivors": 34,
-     "testScore": 32.88
+     "caught": 0,
+     "testScore": 32.88,
+     "testScoreHunted": 18.786666666666665
     },
     {
      "generation": 38,
@@ -4033,7 +4837,9 @@
      "mean": 3.94,
      "meanTopSpeed": 102.8909319559733,
      "survivors": 33,
-     "testScore": 33.093333333333334
+     "caught": 0,
+     "testScore": 33.093333333333334,
+     "testScoreHunted": 20.08
     },
     {
      "generation": 39,
@@ -4043,7 +4849,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 104.08286814371745,
      "survivors": 37,
-     "testScore": 32.06666666666667
+     "caught": 0,
+     "testScore": 32.06666666666667,
+     "testScoreHunted": 18.253333333333334
     },
     {
      "generation": 40,
@@ -4053,7 +4861,9 @@
      "mean": 3.8466666666666667,
      "meanTopSpeed": 103.97193562825521,
      "survivors": 28,
-     "testScore": 31.986666666666668
+     "caught": 0,
+     "testScore": 31.986666666666668,
+     "testScoreHunted": 19.48
     },
     {
      "generation": 41,
@@ -4063,7 +4873,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 102.28334197998046,
      "survivors": 30,
-     "testScore": 31.986666666666668
+     "caught": 0,
+     "testScore": 31.986666666666668,
+     "testScoreHunted": 19.833333333333332
     },
     {
      "generation": 42,
@@ -4073,7 +4885,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 99.37200642903646,
      "survivors": 34,
-     "testScore": 33.473333333333336
+     "caught": 0,
+     "testScore": 33.473333333333336,
+     "testScoreHunted": 20.18
     },
     {
      "generation": 43,
@@ -4083,7 +4897,9 @@
      "mean": 3.8933333333333335,
      "meanTopSpeed": 99.6004670715332,
      "survivors": 29,
-     "testScore": 34.00666666666667
+     "caught": 0,
+     "testScore": 34.00666666666667,
+     "testScoreHunted": 21.52
     },
     {
      "generation": 44,
@@ -4093,7 +4909,9 @@
      "mean": 3.8333333333333335,
      "meanTopSpeed": 102.96738848368327,
      "survivors": 28,
-     "testScore": 32.54
+     "caught": 0,
+     "testScore": 32.54,
+     "testScoreHunted": 18.106666666666666
     },
     {
      "generation": 45,
@@ -4103,7 +4921,9 @@
      "mean": 3.8866666666666667,
      "meanTopSpeed": 103.42660163879394,
      "survivors": 33,
-     "testScore": 32.666666666666664
+     "caught": 0,
+     "testScore": 32.666666666666664,
+     "testScoreHunted": 18.366666666666667
     },
     {
      "generation": 46,
@@ -4113,7 +4933,9 @@
      "mean": 3.96,
      "meanTopSpeed": 106.83363082885742,
      "survivors": 33,
-     "testScore": 31.373333333333335
+     "caught": 0,
+     "testScore": 31.373333333333335,
+     "testScoreHunted": 18.1
     },
     {
      "generation": 47,
@@ -4123,7 +4945,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 109.68341926574708,
      "survivors": 29,
-     "testScore": 32.79333333333334
+     "caught": 0,
+     "testScore": 32.79333333333334,
+     "testScoreHunted": 17.86
     },
     {
      "generation": 48,
@@ -4133,7 +4957,9 @@
      "mean": 3.8933333333333335,
      "meanTopSpeed": 103.56833437601725,
      "survivors": 37,
-     "testScore": 30.793333333333333
+     "caught": 0,
+     "testScore": 30.793333333333333,
+     "testScoreHunted": 17.72
     },
     {
      "generation": 49,
@@ -4143,7 +4969,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 103.89044713338217,
      "survivors": 43,
-     "testScore": 32.06
+     "caught": 0,
+     "testScore": 32.06,
+     "testScoreHunted": 17.813333333333333
     },
     {
      "generation": 50,
@@ -4153,7 +4981,9 @@
      "mean": 4,
      "meanTopSpeed": 95.87719189961751,
      "survivors": 51,
-     "testScore": 32.81333333333333
+     "caught": 0,
+     "testScore": 32.81333333333333,
+     "testScoreHunted": 19.16
     },
     {
      "generation": 51,
@@ -4163,7 +4993,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 95.40118738810222,
      "survivors": 48,
-     "testScore": 28.85333333333333
+     "caught": 0,
+     "testScore": 28.85333333333333,
+     "testScoreHunted": 17.16
     },
     {
      "generation": 52,
@@ -4173,7 +5005,9 @@
      "mean": 3.86,
      "meanTopSpeed": 97.918771870931,
      "survivors": 48,
-     "testScore": 34.053333333333335
+     "caught": 0,
+     "testScore": 34.053333333333335,
+     "testScoreHunted": 18.986666666666668
     },
     {
      "generation": 53,
@@ -4183,7 +5017,9 @@
      "mean": 3.96,
      "meanTopSpeed": 101.24555295308431,
      "survivors": 39,
-     "testScore": 32.76
+     "caught": 0,
+     "testScore": 32.76,
+     "testScoreHunted": 17.22
     },
     {
      "generation": 54,
@@ -4193,7 +5029,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 99.90148058573405,
      "survivors": 45,
-     "testScore": 31.18
+     "caught": 0,
+     "testScore": 31.18,
+     "testScoreHunted": 18.386666666666667
     },
     {
      "generation": 55,
@@ -4203,7 +5041,9 @@
      "mean": 3.94,
      "meanTopSpeed": 98.42844952901204,
      "survivors": 39,
-     "testScore": 31.326666666666668
+     "caught": 0,
+     "testScore": 31.326666666666668,
+     "testScoreHunted": 17.666666666666668
     },
     {
      "generation": 56,
@@ -4213,7 +5053,9 @@
      "mean": 3.9,
      "meanTopSpeed": 102.56770118713379,
      "survivors": 33,
-     "testScore": 30.82
+     "caught": 0,
+     "testScore": 30.82,
+     "testScoreHunted": 16.42
     },
     {
      "generation": 57,
@@ -4223,7 +5065,9 @@
      "mean": 3.96,
      "meanTopSpeed": 97.38396492004395,
      "survivors": 42,
-     "testScore": 30.566666666666666
+     "caught": 0,
+     "testScore": 30.566666666666666,
+     "testScoreHunted": 18.453333333333333
     },
     {
      "generation": 58,
@@ -4233,7 +5077,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 95.86993222554524,
      "survivors": 51,
-     "testScore": 29.3
+     "caught": 0,
+     "testScore": 29.3,
+     "testScoreHunted": 16.88
     },
     {
      "generation": 59,
@@ -4243,7 +5089,9 @@
      "mean": 3.92,
      "meanTopSpeed": 102.1251981862386,
      "survivors": 47,
-     "testScore": 30.346666666666668
+     "caught": 0,
+     "testScore": 30.346666666666668,
+     "testScoreHunted": 18.226666666666667
     },
     {
      "generation": 60,
@@ -4253,7 +5101,9 @@
      "mean": 3.9,
      "meanTopSpeed": 105.30947980244954,
      "survivors": 33,
-     "testScore": 30.19333333333333
+     "caught": 0,
+     "testScore": 30.19333333333333,
+     "testScoreHunted": 18.666666666666668
     }
    ]
   },
@@ -4268,7 +5118,9 @@
      "mean": 1.4,
      "meanTopSpeed": 86.2887412516276,
      "survivors": 79,
-     "testScore": 1.78
+     "caught": 0,
+     "testScore": 1.78,
+     "testScoreHunted": 1.1866666666666668
     },
     {
      "generation": 2,
@@ -4278,7 +5130,9 @@
      "mean": 2.9133333333333336,
      "meanTopSpeed": 89.65605842590332,
      "survivors": 80,
-     "testScore": 2.973333333333333
+     "caught": 0,
+     "testScore": 2.973333333333333,
+     "testScoreHunted": 1.9666666666666666
     },
     {
      "generation": 3,
@@ -4288,7 +5142,9 @@
      "mean": 3.52,
      "meanTopSpeed": 90.50975413004558,
      "survivors": 65,
-     "testScore": 4.86
+     "caught": 0,
+     "testScore": 4.86,
+     "testScoreHunted": 2.6133333333333333
     },
     {
      "generation": 4,
@@ -4298,7 +5154,9 @@
      "mean": 3.5866666666666664,
      "meanTopSpeed": 88.20137493133545,
      "survivors": 71,
-     "testScore": 7.466666666666667
+     "caught": 0,
+     "testScore": 7.466666666666667,
+     "testScoreHunted": 4.12
     },
     {
      "generation": 5,
@@ -4308,7 +5166,9 @@
      "mean": 3.566666666666667,
      "meanTopSpeed": 90.74914257049561,
      "survivors": 65,
-     "testScore": 9.526666666666667
+     "caught": 0,
+     "testScore": 9.526666666666667,
+     "testScoreHunted": 4.973333333333334
     },
     {
      "generation": 6,
@@ -4318,7 +5178,9 @@
      "mean": 3.6666666666666665,
      "meanTopSpeed": 96.1819193649292,
      "survivors": 62,
-     "testScore": 10.086666666666666
+     "caught": 0,
+     "testScore": 10.086666666666666,
+     "testScoreHunted": 5.36
     },
     {
      "generation": 7,
@@ -4328,7 +5190,9 @@
      "mean": 3.7333333333333334,
      "meanTopSpeed": 98.14205535888672,
      "survivors": 59,
-     "testScore": 10.06
+     "caught": 0,
+     "testScore": 10.06,
+     "testScoreHunted": 5.366666666666666
     },
     {
      "generation": 8,
@@ -4338,7 +5202,9 @@
      "mean": 3.8333333333333335,
      "meanTopSpeed": 93.81467061360676,
      "survivors": 55,
-     "testScore": 10.993333333333334
+     "caught": 0,
+     "testScore": 10.993333333333334,
+     "testScoreHunted": 5.693333333333333
     },
     {
      "generation": 9,
@@ -4348,7 +5214,9 @@
      "mean": 3.8,
      "meanTopSpeed": 95.51284962972005,
      "survivors": 60,
-     "testScore": 14.4
+     "caught": 0,
+     "testScore": 14.4,
+     "testScoreHunted": 7.806666666666667
     },
     {
      "generation": 10,
@@ -4358,7 +5226,9 @@
      "mean": 3.8533333333333335,
      "meanTopSpeed": 99.17365272521972,
      "survivors": 50,
-     "testScore": 17.38
+     "caught": 0,
+     "testScore": 17.38,
+     "testScoreHunted": 7.693333333333333
     },
     {
      "generation": 11,
@@ -4368,7 +5238,9 @@
      "mean": 3.88,
      "meanTopSpeed": 101.26727711995443,
      "survivors": 43,
-     "testScore": 16.286666666666665
+     "caught": 0,
+     "testScore": 16.286666666666665,
+     "testScoreHunted": 8.586666666666666
     },
     {
      "generation": 12,
@@ -4378,7 +5250,9 @@
      "mean": 3.94,
      "meanTopSpeed": 98.45124707539877,
      "survivors": 50,
-     "testScore": 17.766666666666666
+     "caught": 0,
+     "testScore": 17.766666666666666,
+     "testScoreHunted": 10.206666666666667
     },
     {
      "generation": 13,
@@ -4388,7 +5262,9 @@
      "mean": 3.9,
      "meanTopSpeed": 97.5392674001058,
      "survivors": 48,
-     "testScore": 17.426666666666666
+     "caught": 0,
+     "testScore": 17.426666666666666,
+     "testScoreHunted": 10.073333333333334
     },
     {
      "generation": 14,
@@ -4398,7 +5274,9 @@
      "mean": 3.8133333333333335,
      "meanTopSpeed": 101.63354306538899,
      "survivors": 33,
-     "testScore": 22.626666666666665
+     "caught": 0,
+     "testScore": 22.626666666666665,
+     "testScoreHunted": 12.726666666666667
     },
     {
      "generation": 15,
@@ -4408,7 +5286,9 @@
      "mean": 3.7533333333333334,
      "meanTopSpeed": 106.01031768798828,
      "survivors": 30,
-     "testScore": 20.826666666666668
+     "caught": 0,
+     "testScore": 20.826666666666668,
+     "testScoreHunted": 12.293333333333333
     },
     {
      "generation": 16,
@@ -4418,7 +5298,9 @@
      "mean": 3.72,
      "meanTopSpeed": 109.10078727722168,
      "survivors": 30,
-     "testScore": 24.56
+     "caught": 0,
+     "testScore": 24.56,
+     "testScoreHunted": 12.826666666666666
     },
     {
      "generation": 17,
@@ -4428,7 +5310,9 @@
      "mean": 3.8133333333333335,
      "meanTopSpeed": 107.49371668497722,
      "survivors": 29,
-     "testScore": 24.2
+     "caught": 0,
+     "testScore": 24.2,
+     "testScoreHunted": 13.946666666666667
     },
     {
      "generation": 18,
@@ -4438,7 +5322,9 @@
      "mean": 3.7933333333333334,
      "meanTopSpeed": 108.5533054860433,
      "survivors": 26,
-     "testScore": 24.62
+     "caught": 0,
+     "testScore": 24.62,
+     "testScoreHunted": 12.906666666666666
     },
     {
      "generation": 19,
@@ -4448,7 +5334,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 107.57344515482585,
      "survivors": 32,
-     "testScore": 25.186666666666667
+     "caught": 0,
+     "testScore": 25.186666666666667,
+     "testScoreHunted": 13.913333333333334
     },
     {
      "generation": 20,
@@ -4458,7 +5346,9 @@
      "mean": 3.933333333333333,
      "meanTopSpeed": 103.48778081258138,
      "survivors": 36,
-     "testScore": 24.826666666666668
+     "caught": 0,
+     "testScore": 24.826666666666668,
+     "testScoreHunted": 14.16
     },
     {
      "generation": 21,
@@ -4468,7 +5358,9 @@
      "mean": 3.8466666666666667,
      "meanTopSpeed": 101.49208722432455,
      "survivors": 28,
-     "testScore": 27.906666666666666
+     "caught": 0,
+     "testScore": 27.906666666666666,
+     "testScoreHunted": 16.68
     },
     {
      "generation": 22,
@@ -4478,7 +5370,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 101.31831553141276,
      "survivors": 36,
-     "testScore": 27.973333333333333
+     "caught": 0,
+     "testScore": 27.973333333333333,
+     "testScoreHunted": 15.92
     },
     {
      "generation": 23,
@@ -4488,7 +5382,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 98.34616467793782,
      "survivors": 39,
-     "testScore": 27.726666666666667
+     "caught": 0,
+     "testScore": 27.726666666666667,
+     "testScoreHunted": 14.46
     },
     {
      "generation": 24,
@@ -4498,7 +5394,9 @@
      "mean": 3.92,
      "meanTopSpeed": 97.32170974731446,
      "survivors": 42,
-     "testScore": 25.44
+     "caught": 0,
+     "testScore": 25.44,
+     "testScoreHunted": 14.806666666666667
     },
     {
      "generation": 25,
@@ -4508,7 +5406,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 95.47330467224121,
      "survivors": 42,
-     "testScore": 24.486666666666668
+     "caught": 0,
+     "testScore": 24.486666666666668,
+     "testScoreHunted": 13.333333333333334
     },
     {
      "generation": 26,
@@ -4518,7 +5418,9 @@
      "mean": 3.96,
      "meanTopSpeed": 96.89780799865723,
      "survivors": 41,
-     "testScore": 27.733333333333334
+     "caught": 0,
+     "testScore": 27.733333333333334,
+     "testScoreHunted": 15.473333333333333
     },
     {
      "generation": 27,
@@ -4528,7 +5430,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 96.90256863911947,
      "survivors": 43,
-     "testScore": 27.246666666666666
+     "caught": 0,
+     "testScore": 27.246666666666666,
+     "testScoreHunted": 13.673333333333334
     },
     {
      "generation": 28,
@@ -4538,7 +5442,9 @@
      "mean": 3.94,
      "meanTopSpeed": 91.91138895670574,
      "survivors": 48,
-     "testScore": 25.793333333333333
+     "caught": 0,
+     "testScore": 25.793333333333333,
+     "testScoreHunted": 13.713333333333333
     },
     {
      "generation": 29,
@@ -4548,7 +5454,9 @@
      "mean": 3.98,
      "meanTopSpeed": 92.0408763885498,
      "survivors": 57,
-     "testScore": 25.813333333333333
+     "caught": 0,
+     "testScore": 25.813333333333333,
+     "testScoreHunted": 14.766666666666667
     },
     {
      "generation": 30,
@@ -4558,7 +5466,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 92.37362279256185,
      "survivors": 55,
-     "testScore": 27.593333333333334
+     "caught": 0,
+     "testScore": 27.593333333333334,
+     "testScoreHunted": 15.413333333333334
     },
     {
      "generation": 31,
@@ -4568,7 +5478,9 @@
      "mean": 3.94,
      "meanTopSpeed": 90.33836507161459,
      "survivors": 55,
-     "testScore": 26.166666666666668
+     "caught": 0,
+     "testScore": 26.166666666666668,
+     "testScoreHunted": 14.686666666666667
     },
     {
      "generation": 32,
@@ -4578,7 +5490,9 @@
      "mean": 3.98,
      "meanTopSpeed": 87.5239225769043,
      "survivors": 60,
-     "testScore": 27.24
+     "caught": 0,
+     "testScore": 27.24,
+     "testScoreHunted": 15.506666666666666
     },
     {
      "generation": 33,
@@ -4588,7 +5502,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 87.48296358744304,
      "survivors": 52,
-     "testScore": 27.24
+     "caught": 0,
+     "testScore": 27.24,
+     "testScoreHunted": 13.766666666666667
     },
     {
      "generation": 34,
@@ -4598,7 +5514,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 89.51036628723145,
      "survivors": 50,
-     "testScore": 30.213333333333335
+     "caught": 0,
+     "testScore": 30.213333333333335,
+     "testScoreHunted": 16.433333333333334
     },
     {
      "generation": 35,
@@ -4608,7 +5526,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 95.07664876302083,
      "survivors": 43,
-     "testScore": 29.64
+     "caught": 0,
+     "testScore": 29.64,
+     "testScoreHunted": 16.14666666666667
     },
     {
      "generation": 36,
@@ -4618,7 +5538,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 98.55003415425618,
      "survivors": 47,
-     "testScore": 31.26
+     "caught": 0,
+     "testScore": 31.26,
+     "testScoreHunted": 16.093333333333334
     },
     {
      "generation": 37,
@@ -4628,7 +5550,9 @@
      "mean": 4.026666666666666,
      "meanTopSpeed": 95.39226618448893,
      "survivors": 48,
-     "testScore": 32.3
+     "caught": 0,
+     "testScore": 32.3,
+     "testScoreHunted": 17.96
     },
     {
      "generation": 38,
@@ -4638,7 +5562,9 @@
      "mean": 4.02,
      "meanTopSpeed": 95.99992408752442,
      "survivors": 57,
-     "testScore": 31.906666666666666
+     "caught": 0,
+     "testScore": 31.906666666666666,
+     "testScoreHunted": 18.133333333333333
     },
     {
      "generation": 39,
@@ -4648,7 +5574,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 95.88450856526693,
      "survivors": 49,
-     "testScore": 31.4
+     "caught": 0,
+     "testScore": 31.4,
+     "testScoreHunted": 19.02
     },
     {
      "generation": 40,
@@ -4658,7 +5586,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 103.15893450419108,
      "survivors": 51,
-     "testScore": 30.786666666666665
+     "caught": 0,
+     "testScore": 30.786666666666665,
+     "testScoreHunted": 17.54
     },
     {
      "generation": 41,
@@ -4668,7 +5598,9 @@
      "mean": 4.013333333333334,
      "meanTopSpeed": 102.38471755981445,
      "survivors": 42,
-     "testScore": 30.666666666666668
+     "caught": 0,
+     "testScore": 30.666666666666668,
+     "testScoreHunted": 17.066666666666666
     },
     {
      "generation": 42,
@@ -4678,7 +5610,9 @@
      "mean": 3.993333333333333,
      "meanTopSpeed": 105.72201886494955,
      "survivors": 45,
-     "testScore": 32.78
+     "caught": 0,
+     "testScore": 32.78,
+     "testScoreHunted": 19.133333333333333
     },
     {
      "generation": 43,
@@ -4688,7 +5622,9 @@
      "mean": 3.98,
      "meanTopSpeed": 106.04392979939779,
      "survivors": 45,
-     "testScore": 33.28
+     "caught": 0,
+     "testScore": 33.28,
+     "testScoreHunted": 19.16
     },
     {
      "generation": 44,
@@ -4698,7 +5634,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 105.54973098754883,
      "survivors": 47,
-     "testScore": 33.84
+     "caught": 0,
+     "testScore": 33.84,
+     "testScoreHunted": 18.94
     },
     {
      "generation": 45,
@@ -4708,7 +5646,9 @@
      "mean": 3.94,
      "meanTopSpeed": 107.69532559712728,
      "survivors": 42,
-     "testScore": 33.32666666666667
+     "caught": 0,
+     "testScore": 33.32666666666667,
+     "testScoreHunted": 19.026666666666667
     },
     {
      "generation": 46,
@@ -4718,7 +5658,9 @@
      "mean": 4,
      "meanTopSpeed": 105.23188201904297,
      "survivors": 38,
-     "testScore": 33.38666666666666
+     "caught": 0,
+     "testScore": 33.38666666666666,
+     "testScoreHunted": 19.88
     },
     {
      "generation": 47,
@@ -4728,7 +5670,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 105.42586547851562,
      "survivors": 44,
-     "testScore": 33.71333333333333
+     "caught": 0,
+     "testScore": 33.71333333333333,
+     "testScoreHunted": 17.56
     },
     {
      "generation": 48,
@@ -4738,7 +5682,9 @@
      "mean": 3.966666666666667,
      "meanTopSpeed": 105.29301546732584,
      "survivors": 53,
-     "testScore": 33.96
+     "caught": 0,
+     "testScore": 33.96,
+     "testScoreHunted": 18.573333333333334
     },
     {
      "generation": 49,
@@ -4748,7 +5694,9 @@
      "mean": 3.986666666666667,
      "meanTopSpeed": 104.92140248616536,
      "survivors": 48,
-     "testScore": 33.026666666666664
+     "caught": 0,
+     "testScore": 33.026666666666664,
+     "testScoreHunted": 20.006666666666668
     },
     {
      "generation": 50,
@@ -4758,7 +5706,9 @@
      "mean": 4,
      "meanTopSpeed": 105.11409123738606,
      "survivors": 46,
-     "testScore": 31.44
+     "caught": 0,
+     "testScore": 31.44,
+     "testScoreHunted": 17.58
     },
     {
      "generation": 51,
@@ -4768,7 +5718,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 107.36671531677246,
      "survivors": 43,
-     "testScore": 33.52
+     "caught": 0,
+     "testScore": 33.52,
+     "testScoreHunted": 20.653333333333332
     },
     {
      "generation": 52,
@@ -4778,7 +5730,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 107.28665639241537,
      "survivors": 44,
-     "testScore": 32.92
+     "caught": 0,
+     "testScore": 32.92,
+     "testScoreHunted": 18.933333333333334
     },
     {
      "generation": 53,
@@ -4788,7 +5742,9 @@
      "mean": 3.9466666666666668,
      "meanTopSpeed": 106.20577321370443,
      "survivors": 46,
-     "testScore": 33.46666666666667
+     "caught": 0,
+     "testScore": 33.46666666666667,
+     "testScoreHunted": 19.186666666666667
     },
     {
      "generation": 54,
@@ -4798,7 +5754,9 @@
      "mean": 3.98,
      "meanTopSpeed": 103.56980158487956,
      "survivors": 49,
-     "testScore": 33.22
+     "caught": 0,
+     "testScore": 33.22,
+     "testScoreHunted": 18.22
     },
     {
      "generation": 55,
@@ -4808,7 +5766,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 103.5137696838379,
      "survivors": 45,
-     "testScore": 29.793333333333333
+     "caught": 0,
+     "testScore": 29.793333333333333,
+     "testScoreHunted": 15.726666666666667
     },
     {
      "generation": 56,
@@ -4818,7 +5778,9 @@
      "mean": 3.98,
      "meanTopSpeed": 103.31571314493816,
      "survivors": 53,
-     "testScore": 32.086666666666666
+     "caught": 0,
+     "testScore": 32.086666666666666,
+     "testScoreHunted": 17.153333333333332
     },
     {
      "generation": 57,
@@ -4828,7 +5790,9 @@
      "mean": 3.953333333333333,
      "meanTopSpeed": 104.56029040018717,
      "survivors": 43,
-     "testScore": 28.833333333333332
+     "caught": 0,
+     "testScore": 28.833333333333332,
+     "testScoreHunted": 17.253333333333334
     },
     {
      "generation": 58,
@@ -4838,7 +5802,9 @@
      "mean": 4.006666666666667,
      "meanTopSpeed": 104.02733434041342,
      "survivors": 45,
-     "testScore": 31.2
+     "caught": 0,
+     "testScore": 31.2,
+     "testScoreHunted": 18.56
     },
     {
      "generation": 59,
@@ -4848,7 +5814,9 @@
      "mean": 3.973333333333333,
      "meanTopSpeed": 105.30043421427409,
      "survivors": 40,
-     "testScore": 33.29333333333334
+     "caught": 0,
+     "testScore": 33.29333333333334,
+     "testScoreHunted": 20.393333333333334
     },
     {
      "generation": 60,
@@ -4858,7 +5826,9 @@
      "mean": 3.98,
      "meanTopSpeed": 101.94561197916667,
      "survivors": 50,
-     "testScore": 30.826666666666668
+     "caught": 0,
+     "testScore": 30.826666666666668,
+     "testScoreHunted": 17.74
     }
    ]
   }

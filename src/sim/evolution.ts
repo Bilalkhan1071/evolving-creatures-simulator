@@ -1,5 +1,6 @@
 import { BODY, DT, type Settings } from './config.ts';
-import { testBrains } from './evaluate.ts';
+import { Chaser } from './chaser.ts';
+import { testBrains, TEST_PREDATORS } from './evaluate.ts';
 import { clamp } from './math.ts';
 import { deriveSeed, Rng } from './rng.ts';
 import { INPUTS } from './senses.ts';
@@ -51,11 +52,15 @@ export interface GenerationRecord {
   /** Average over everyone born, not only the survivors. */
   meanTopSpeed: number;
   survivors: number;
+  /** How many predators caught. The rest of the dead starved. */
+  caught: number;
   /**
    * Food eaten in the test worlds, in standard bodies. Fitness cannot show
    * progress by itself: when everyone improves, they compete for the same food.
    */
   testScore: number;
+  /** The same test with scripted predators added. */
+  testScoreHunted: number;
 }
 
 export function firstPopulation(seed: number, size: number): Population {
@@ -170,6 +175,7 @@ export class Evolution {
   population: Population;
   world!: World;
   thinker!: Thinker;
+  private hunter!: Chaser;
 
   constructor(from: Checkpoint) {
     this.settings = { ...from.settings };
@@ -194,11 +200,12 @@ export class Evolution {
     const seed = deriveSeed(this.settings.seed, 'world', this.generation);
     this.world = new World({ ...this.settings, seed }, this.population.topSpeeds);
     this.thinker = new Thinker(this.population.brains);
+    this.hunter = new Chaser(seed, this.settings.predators);
   }
 
   /** Advances one tick. Returns true if that began a new generation. */
   step(): boolean {
-    this.world.step(this.thinker);
+    this.world.step(this.thinker, this.hunter);
     const over = this.world.tick * DT >= this.evolution.seconds - 1e-9;
     if (!over && this.world.aliveCount > 0) return false;
     this.finish();
@@ -206,11 +213,13 @@ export class Evolution {
   }
 
   private finish(): void {
-    const { eaten, aliveCount } = this.world;
+    const { eaten, aliveCount, caughtCount } = this.world;
     this.history.push({
       ...summarise(this.generation, eaten, this.population.topSpeeds),
       survivors: aliveCount,
+      caught: caughtCount,
       testScore: testBrains(this.population.brains),
+      testScoreHunted: testBrains(this.population.brains, TEST_PREDATORS),
     });
     // A fresh stream per generation, so a checkpoint needs no generator state.
     const rng = new Rng(deriveSeed(this.settings.seed, 'breed', this.generation));
@@ -239,7 +248,7 @@ export function summarise(
   generation: number,
   fitness: ArrayLike<number>,
   topSpeeds: ArrayLike<number>,
-): Omit<GenerationRecord, 'survivors' | 'testScore'> {
+): Omit<GenerationRecord, 'survivors' | 'caught' | 'testScore' | 'testScoreHunted'> {
   const sorted = Array.from(fitness).sort((a, b) => a - b);
   const n = sorted.length;
   const mean = (values: ArrayLike<number>): number => {

@@ -75,7 +75,7 @@ main::after {
 /* Evolution's progress, printed in the chart's lower margin. */
 .progress { grid-column: 1; min-width: 0; margin-right: 26px; padding: 0 26px 0.75rem; }
 .progress[hidden] { display: none; }
-#charts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; }
+#charts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
 figure { min-width: 0; margin: 0; display: flex; flex-direction: column; }
 figcaption { flex: 1; font-size: 1rem; line-height: 1.2; font-weight: 700; }
 .readout { display: block; font-weight: 400; font-variant-numeric: lining-nums tabular-nums; }

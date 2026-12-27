@@ -1,7 +1,7 @@
 import { brainSize, forward } from './brain.ts';
 import type { Controller } from './controller.ts';
 import { Rng } from './rng.ts';
-import { ENERGY_AT, FOOD_AT, INPUTS, RAYS, sense, SPEED_AT, WALL_AT } from './senses.ts';
+import { ENERGY_AT, FOOD_AT, INPUTS, PREDATOR_AT, RAYS, sense, SPEED_AT, WALL_AT } from './senses.ts';
 import type { World } from './world.ts';
 
 export const HIDDEN = 12;
@@ -37,8 +37,8 @@ export function randomBrains(seed: number, creatures: number): Float32Array {
 }
 
 /**
- * A brain with weights chosen by a person: steer toward food, away from walls,
- * and cruise. It shows what this network is capable of, and gives evolution
+ * A brain with weights chosen by a person: steer toward food, away from walls
+ * and predators, and cruise. It shows what this network is capable of, and gives evolution
  * something to beat.
  */
 export function handWiredBrain(): Float32Array {
@@ -62,6 +62,12 @@ export function handWiredBrain(): Float32Array {
   // Neuron 3 tracks speed, and neuron 4 tracks energy.
   intoHidden(3, SPEED_AT, 2);
   intoHidden(4, ENERGY_AT, 2);
+  // Neurons 5 and 6 notice predators: one leans away from them, one says to hurry.
+  // Turning matters most when the predator is ahead or beside, not behind.
+  [2, 5, 4, 4, -4, -5, -2].forEach((weight, slice) => intoHidden(5, PREDATOR_AT + slice, weight));
+  for (let slice = 0; slice < RAYS; slice++) intoHidden(6, PREDATOR_AT + slice, 4);
+  intoOutput(0, 5, 5);
+  intoOutput(1, 6, 3);
   intoOutput(0, 0, 2.5);
   intoOutput(0, 1, 1.5);
   intoOutput(1, 2, 1.2);

@@ -1,5 +1,5 @@
 import { WORLD_HEIGHT, WORLD_WIDTH } from './config.ts';
-import { cos, sin, TAU } from './math.ts';
+import { clamp, cos, sin, TAU } from './math.ts';
 import type { Rng } from './rng.ts';
 
 const CELL = 50;
@@ -54,6 +54,39 @@ export class Land {
       if (dx * dx + dy * dy < reach * reach) return true;
     }
     return false;
+  }
+
+  /** Moves a body out of land and back inside the world. Returns true if it had to. */
+  pushOut(at: { x: number; y: number }, radius: number): boolean {
+    let { x, y } = at;
+    let hit = false;
+    // Leaving one circle can enter its neighbour, so repeat a few times.
+    for (let pass = 0; pass < 4; pass++) {
+      let moved = false;
+      for (const id of this.near(x, y)) {
+        const dx = x - this.x[id]!;
+        const dy = y - this.y[id]!;
+        const reach = radius + this.r[id]!;
+        const d2 = dx * dx + dy * dy;
+        // The small tolerance stops rounding from counting as a fresh hit.
+        if (d2 >= reach * reach - 1e-6) continue;
+        const d = Math.sqrt(d2);
+        // Exactly at a centre there is no outward direction. Pick +x.
+        x = this.x[id]! + (d > 0 ? dx / d : 1) * reach;
+        y = this.y[id]! + (d > 0 ? dy / d : 0) * reach;
+        moved = true;
+      }
+      const cx = clamp(x, radius, WORLD_WIDTH - radius);
+      const cy = clamp(y, radius, WORLD_HEIGHT - radius);
+      if (cx !== x || cy !== y) moved = true;
+      x = cx;
+      y = cy;
+      if (!moved) break;
+      hit = true;
+    }
+    at.x = x;
+    at.y = y;
+    return hit;
   }
 
   /** Distance from a point to the nearest shore; negative inside land. */

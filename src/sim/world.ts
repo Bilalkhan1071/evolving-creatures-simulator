@@ -3,6 +3,7 @@ import type { Controller } from './controller.ts';
 import { PointGrid } from './grid.ts';
 import { generateIslands, Land } from './land.ts';
 import { clamp, cos, PI, sin, wrapAngle } from './math.ts';
+import { PREDATOR, Predators } from './predators.ts';
 import { Rng } from './rng.ts';
 
 /**
@@ -31,6 +32,11 @@ export class World {
   /** 1 if the creature hit land or the world's edge on the last tick. */
   readonly bumped: Uint8Array;
   aliveCount: number;
+  /** 1 if a predator caught it. A dead creature that was not caught starved. */
+  readonly caught: Uint8Array;
+  caughtCount = 0;
+
+  readonly predators: Predators;
 
   // One entry per piece of food. Only the first foodCount are real.
   foodCount = 0;
@@ -52,6 +58,8 @@ export class World {
   private readonly claimDistance: Float64Array;
   private readonly action = new Float64Array(2);
   private readonly actions: Float64Array;
+  private readonly hunts: Float64Array;
+  private readonly position = { x: 0, y: 0 };
 
   /** Without `topSpeeds`, bodies are random. */
   constructor(settings: Settings, topSpeeds?: ArrayLike<number>) {
@@ -70,6 +78,9 @@ export class World {
     this.eaten = new Int32Array(n);
     this.alive = new Uint8Array(n).fill(1);
     this.bumped = new Uint8Array(n);
+    this.caught = new Uint8Array(n);
+    this.predators = new Predators(settings.predators);
+    this.hunts = new Float64Array(settings.predators * 2);
     this.actions = new Float64Array(n * 2);
 
     this.foodX = new Float64Array(capacity);
@@ -93,6 +104,14 @@ export class World {
       this.topSpeed[i] = topSpeeds ? topSpeeds[i]! : random;
     }
 
+    const lairs = new Rng(settings.seed, 'predators');
+    for (let p = 0; p < settings.predators; p++) {
+      this.findWater(lairs, PREDATOR.radius, at);
+      this.predators.x[p] = at.x;
+      this.predators.y[p] = at.y;
+      this.predators.heading[p] = lairs.range(-PI, PI);
+    }
+
     this.foodRng = new Rng(settings.seed, 'food');
     for (let p = 0; p < FOOD.patches; p++) {
       this.findWater(this.foodRng, BODY.radius, at);
@@ -105,8 +124,13 @@ export class World {
     this.foodGrid.rebuild(this.foodX, this.foodY, this.foodCount);
   }
 
-  /** Advances the world by one fixed tick. */
-  step(controller: Controller): void {
+  /**
+   * Advances the world by one fixed tick. `hunter` steers the predators, and is
+   * needed only if there are any.
+   */
+  step(controller: Controller, hunter?: Controller): void {
+    const { predators } = this;
+    if (predators.count > 0 && !hunter) throw new Error('This world has predators, but nothing steers them.');
     // Everyone decides before anyone moves, so nobody reacts to a later moment
     // just because of where they sit in memory.
     for (let i = 0; i < this.count; i++) {
@@ -115,9 +139,17 @@ export class World {
       this.actions[i * 2] = this.action[0]!;
       this.actions[i * 2 + 1] = this.action[1]!;
     }
+    for (let p = 0; p < predators.count; p++) {
+      if (predators.resting[p]! > 0) continue;
+      hunter!.act(this, p, this.action);
+      this.hunts[p * 2] = this.action[0]!;
+      this.hunts[p * 2 + 1] = this.action[1]!;
+    }
     for (let i = 0; i < this.count; i++) {
       if (this.alive[i]) this.move(i, this.actions[i * 2]!, this.actions[i * 2 + 1]!);
     }
+    for (let p = 0; p < predators.count; p++) this.prowl(p);
+    this.hunt();
     this.eat();
     for (let i = 0; i < this.count; i++) {
       if (this.alive[i] && this.energy[i]! <= 0) this.die(i);
@@ -136,9 +168,12 @@ export class World {
 
     const x0 = this.x[i]!;
     const y0 = this.y[i]!;
-    this.x[i] = x0 + cos(heading) * speed * DT;
-    this.y[i] = y0 + sin(heading) * speed * DT;
-    this.bumped[i] = this.collide(i) ? 1 : 0;
+    const at = this.position;
+    at.x = x0 + cos(heading) * speed * DT;
+    at.y = y0 + sin(heading) * speed * DT;
+    this.bumped[i] = this.land.pushOut(at, BODY.radius) ? 1 : 0;
+    this.x[i] = at.x;
+    this.y[i] = at.y;
 
     if (this.bumped[i]) {
       // Keep only the speed that produced real movement.
@@ -154,39 +189,55 @@ export class World {
       (ENERGY.resting + ENERGY.moving * speed * speed + ENERGY.upkeep * top * top) * DT;
   }
 
-  /** Pushes a creature out of land and back inside the world. */
-  private collide(i: number): boolean {
-    const { land } = this;
-    let x = this.x[i]!;
-    let y = this.y[i]!;
-    let hit = false;
-    // Leaving one circle can enter its neighbour, so repeat a few times.
-    for (let pass = 0; pass < 4; pass++) {
-      let moved = false;
-      for (const id of land.near(x, y)) {
-        const dx = x - land.x[id]!;
-        const dy = y - land.y[id]!;
-        const reach = BODY.radius + land.r[id]!;
-        const d2 = dx * dx + dy * dy;
-        // The small tolerance stops rounding from counting as a fresh hit.
-        if (d2 >= reach * reach - 1e-6) continue;
-        const d = Math.sqrt(d2);
-        // Exactly at a centre there is no outward direction. Pick +x.
-        x = land.x[id]! + (d > 0 ? dx / d : 1) * reach;
-        y = land.y[id]! + (d > 0 ? dy / d : 0) * reach;
-        moved = true;
-      }
-      const cx = clamp(x, BODY.radius, WORLD_WIDTH - BODY.radius);
-      const cy = clamp(y, BODY.radius, WORLD_HEIGHT - BODY.radius);
-      if (cx !== x || cy !== y) moved = true;
-      x = cx;
-      y = cy;
-      if (!moved) break;
-      hit = true;
+  private prowl(p: number): void {
+    const { predators, position: at } = this;
+    if (predators.resting[p]! > 0) {
+      predators.resting[p] = Math.max(0, predators.resting[p]! - DT);
+      return;
     }
-    this.x[i] = x;
-    this.y[i] = y;
-    return hit;
+    const turn = clamp(this.hunts[p * 2]!, -1, 1);
+    const push = clamp(this.hunts[p * 2 + 1]!, -1, 1);
+    const heading = wrapAngle(predators.heading[p]! + turn * PREDATOR.turnRate * DT);
+    const speed = clamp(predators.speed[p]! + push * PREDATOR.acceleration * DT, 0, PREDATOR.topSpeed);
+    const x0 = predators.x[p]!;
+    const y0 = predators.y[p]!;
+    at.x = x0 + cos(heading) * speed * DT;
+    at.y = y0 + sin(heading) * speed * DT;
+    const bumped = this.land.pushOut(at, PREDATOR.radius);
+    const dx = at.x - x0;
+    const dy = at.y - y0;
+    predators.heading[p] = heading;
+    predators.speed[p] = bumped ? Math.min(speed, Math.sqrt(dx * dx + dy * dy) / DT) : speed;
+    predators.x[p] = at.x;
+    predators.y[p] = at.y;
+  }
+
+  /** Each hungry predator catches the nearest creature it touches, then stops to eat. */
+  private hunt(): void {
+    const { predators } = this;
+    const reach = PREDATOR.radius + BODY.radius;
+    for (let p = 0; p < predators.count; p++) {
+      if (predators.resting[p]! > 0) continue;
+      let prey = -1;
+      let nearest = reach * reach;
+      for (let i = 0; i < this.count; i++) {
+        if (!this.alive[i]) continue;
+        const dx = this.x[i]! - predators.x[p]!;
+        const dy = this.y[i]! - predators.y[p]!;
+        const d2 = dx * dx + dy * dy;
+        if (d2 < nearest) {
+          nearest = d2;
+          prey = i;
+        }
+      }
+      if (prey < 0) continue;
+      this.caught[prey] = 1;
+      this.caughtCount++;
+      this.die(prey);
+      predators.caught[p]!++;
+      predators.speed[p] = 0;
+      predators.resting[p] = PREDATOR.rest;
+    }
   }
 
   /**
@@ -303,6 +354,11 @@ export class World {
     mix(Float64Array.of(this.tick, this.foodCount, this.growth, ...this.foodRng.state()));
     for (const field of [this.x, this.y, this.heading, this.speed, this.topSpeed, this.energy]) {
       mix(field);
+    }
+    if (this.predators.count > 0) {
+      const { x, y, heading, speed, resting, caught } = this.predators;
+      for (const field of [x, y, heading, speed, resting]) mix(field);
+      mix(caught);
     }
     mix(this.eaten);
     mix(this.alive);

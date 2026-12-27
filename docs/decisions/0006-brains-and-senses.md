@@ -15,4 +15,4 @@
 - *Learning by gradient descent:* needs a correct answer to learn from at each moment. We only know how well a whole life went.
 - *An ML library:* the network is about 15 lines, and writing it is part of the point.
 
-**Limits.** A wall in the middle of a slice hides food across the whole slice. A creature cannot see behind itself.
+**Limits.** A wall in the middle of a slice hides food across the whole slice. A creature cannot see food or land behind itself, though it does sense predators there (see record 9).

@@ -41,4 +41,8 @@ Evolution on the same laptop, including the skill test after each generation:
 - Command line: 8 runs of 60 generations took 49 seconds on 8 processes.
 - Fast-forward in headless Chromium: 16 generations in 8.2 seconds, with two other browsers running at the same time.
 
+## Scripted predators
+
+Same laptop, headless Chrome, 1440 × 900 at 2x, 500 evolving creatures and 6 predators: median frame 16.7 ms, 99th percentile 16.8 ms, which is 60 fps. Eight runs of 60 generations, now with a second skill test that includes predators, took 1.1 to 1.3 minutes on 8 processes.
+
 No phone has been measured yet.

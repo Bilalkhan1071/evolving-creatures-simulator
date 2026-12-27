@@ -1,5 +1,6 @@
 import { ENERGY, WORLD_HEIGHT, WORLD_WIDTH } from './config.ts';
-import { cos, PI, sin } from './math.ts';
+import { cos, PI, sin, TAU } from './math.ts';
+import { PREDATOR } from './predators.ts';
 import type { Land } from './land.ts';
 import type { World } from './world.ts';
 
@@ -16,6 +17,20 @@ export const ENERGY_AT = RAYS * 3;
 export const SPEED_AT = RAYS * 3 + 1;
 export const INPUTS = RAYS * 3 + 2;
 
+// The same, for a predator.
+export const PREY_AT = 0;
+export const HUNTER_WALL_AT = RAYS;
+export const HUNTER_SPEED_AT = RAYS * 2;
+export const HUNTER_INPUTS = RAYS * 2 + 1;
+
+/**
+ * Creatures sense predators all around them, in seven wider slices. Slice 3 is
+ * straight ahead, and slices 0 and 6 meet directly behind. If prey could not
+ * notice a chase from behind, running faster would be their only defence, and
+ * the experiment could give only one answer.
+ */
+export const DANGER_WIDTH = TAU / RAYS;
+
 /** Slopes of the lines between neighbouring rays, in the creature's own frame. */
 const EDGES = Float64Array.from({ length: RAYS + 1 }, (_, i) => {
   const angle = (i - RAYS / 2) * RAY_WIDTH;
@@ -24,6 +39,9 @@ const EDGES = Float64Array.from({ length: RAYS + 1 }, (_, i) => {
 
 const wall = new Float64Array(RAYS);
 const food = new Float64Array(RAYS);
+const danger = new Float64Array(RAYS);
+const DANGER_COS = Float64Array.from({ length: RAYS }, (_, k) => cos((k - (RAYS - 1) / 2) * DANGER_WIDTH));
+const DANGER_SIN = Float64Array.from({ length: RAYS }, (_, k) => sin((k - (RAYS - 1) / 2) * DANGER_WIDTH));
 /** Circles of land close enough to see. Grows as needed. */
 const visibleLand: number[] = [];
 
@@ -40,21 +58,8 @@ export function sense(world: World, i: number, out: Float64Array): void {
   const y = world.y[i]!;
   const heading = world.heading[i]!;
 
-  // Most land is out of sight. Ruling it out once is cheaper than once per ray.
-  const { land } = world;
-  let visible = 0;
-  for (let id = 0; id < land.count; id++) {
-    const dx = land.x[id]! - x;
-    const dy = land.y[id]! - y;
-    const reach = VIEW_RANGE + land.r[id]!;
-    if (dx * dx + dy * dy < reach * reach) visibleLand[visible++] = id;
-  }
-
-  for (let ray = 0; ray < RAYS; ray++) {
-    const angle = heading + (ray - (RAYS - 1) / 2) * RAY_WIDTH;
-    wall[ray] = distanceToWall(land, visible, x, y, cos(angle), sin(angle));
-    food[ray] = VIEW_RANGE;
-  }
+  const visible = lookAtLand(world.land, x, y, heading);
+  food.fill(VIEW_RANGE);
 
   const c = cos(heading);
   const s = sin(heading);
@@ -68,21 +73,119 @@ export function sense(world: World, i: number, out: Float64Array): void {
     const d2 = dx * dx + dy * dy;
     if (d2 >= VIEW_RANGE * VIEW_RANGE) continue;
     const right = dy * c - dx * s;
-    let ray = -1;
-    while (ray < RAYS && right >= ahead * EDGES[ray + 1]!) ray++;
-    if (ray < 0 || ray >= RAYS) continue;
+    const ray = rayToward(ahead, right);
+    if (ray < 0) continue;
     const d = Math.sqrt(d2);
     if (d < food[ray]! && d < wall[ray]!) food[ray] = d;
   }
 
+  senseDanger(world, x, y, c, s, visible);
   for (let ray = 0; ray < RAYS; ray++) {
     out[FOOD_AT + ray] = 1 - food[ray]! / VIEW_RANGE;
-    out[PREDATOR_AT + ray] = 0; // Predators arrive in milestone 5.
+    out[PREDATOR_AT + ray] = 1 - danger[ray]! / VIEW_RANGE;
     out[WALL_AT + ray] = 1 - wall[ray]! / VIEW_RANGE;
   }
   out[ENERGY_AT] = world.energy[i]! / ENERGY.max;
   // A share of its own top speed, so a brain still makes sense in another body.
   out[SPEED_AT] = world.speed[i]! / world.topSpeed[i]!;
+}
+
+/** Fills `out` with what a predator senses: prey, walls, and its own speed. */
+export function senseAsPredator(world: World, p: number, out: Float64Array): void {
+  const { predators } = world;
+  const x = predators.x[p]!;
+  const y = predators.y[p]!;
+  const heading = predators.heading[p]!;
+  lookAtLand(world.land, x, y, heading);
+  const prey = food; // The same scratch space, holding distances to prey here.
+  prey.fill(VIEW_RANGE);
+
+  const c = cos(heading);
+  const s = sin(heading);
+  for (let i = 0; i < world.count; i++) {
+    if (!world.alive[i]) continue;
+    const dx = world.x[i]! - x;
+    const dy = world.y[i]! - y;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= VIEW_RANGE * VIEW_RANGE) continue;
+    const ray = rayToward(dx * c + dy * s, dy * c - dx * s);
+    if (ray < 0) continue;
+    const d = Math.sqrt(d2);
+    if (d < prey[ray]! && d < wall[ray]!) prey[ray] = d;
+  }
+  for (let ray = 0; ray < RAYS; ray++) {
+    out[PREY_AT + ray] = 1 - prey[ray]! / VIEW_RANGE;
+    out[HUNTER_WALL_AT + ray] = 1 - wall[ray]! / VIEW_RANGE;
+  }
+  out[HUNTER_SPEED_AT] = predators.speed[p]! / PREDATOR.topSpeed;
+}
+
+/** Which forward ray covers a point, given how far ahead and to the right it is. -1 if none. */
+function rayToward(ahead: number, right: number): number {
+  if (ahead <= 0) return -1;
+  let ray = -1;
+  while (ray < RAYS && right >= ahead * EDGES[ray + 1]!) ray++;
+  return ray < RAYS ? ray : -1;
+}
+
+/** Fills `danger` with the distance to the nearest predator in each slice. */
+function senseDanger(world: World, x: number, y: number, c: number, s: number, visible: number): void {
+  danger.fill(VIEW_RANGE);
+  const { predators, land } = world;
+  for (let p = 0; p < predators.count; p++) {
+    const dx = predators.x[p]! - x;
+    const dy = predators.y[p]! - y;
+    const d2 = dx * dx + dy * dy;
+    if (d2 >= VIEW_RANGE * VIEW_RANGE) continue;
+    if (isHidden(land, visible, x, y, dx, dy, d2)) continue;
+    const ahead = dx * c + dy * s;
+    const right = dy * c - dx * s;
+    // The slice whose middle points most nearly at the predator.
+    let slice = 0;
+    let best = -1e9;
+    for (let k = 0; k < RAYS; k++) {
+      const facing = ahead * DANGER_COS[k]! + right * DANGER_SIN[k]!;
+      if (facing > best) {
+        best = facing;
+        slice = k;
+      }
+    }
+    danger[slice] = Math.min(danger[slice]!, Math.sqrt(d2));
+  }
+}
+
+/** True if land lies on the straight line to a point (dx, dy) away. */
+function isHidden(land: Land, visible: number, x: number, y: number, dx: number, dy: number, d2: number): boolean {
+  if (d2 === 0) return false;
+  for (let k = 0; k < visible; k++) {
+    const id = visibleLand[k]!;
+    const lx = land.x[id]! - x;
+    const ly = land.y[id]! - y;
+    const r = land.r[id]!;
+    // The point on the line that is nearest the circle's centre.
+    const t = Math.max(0, Math.min(1, (lx * dx + ly * dy) / d2));
+    const ex = lx - dx * t;
+    const ey = ly - dy * t;
+    if (ex * ex + ey * ey < r * r) return true;
+  }
+  return false;
+}
+
+/** Fills `wall` for each ray. Returns how many circles of land are near enough to see. */
+function lookAtLand(land: Land, x: number, y: number, heading: number): number {
+  // Most land is out of sight. Ruling it out once is cheaper than once per ray.
+  let visible = 0;
+  for (let id = 0; id < land.count; id++) {
+    const dx = land.x[id]! - x;
+    const dy = land.y[id]! - y;
+    const reach = VIEW_RANGE + land.r[id]!;
+    if (dx * dx + dy * dy < reach * reach) visibleLand[visible++] = id;
+  }
+  for (let ray = 0; ray < RAYS; ray++) {
+    const angle = heading + (ray - (RAYS - 1) / 2) * RAY_WIDTH;
+    wall[ray] = distanceToWall(land, visible, x, y, cos(angle), sin(angle));
+  }
+  return visible;
 }
 
 /** Distance along a direction to land or the world's edge, at most VIEW_RANGE. */

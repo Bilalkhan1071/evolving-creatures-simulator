@@ -7,6 +7,7 @@ export interface Settings {
   /** Pieces of food that regrow each second, while below capacity. */
   foodPerSecond: number;
   islands: number;
+  predators: number;
 }
 
 export const DEFAULT_SETTINGS: Readonly<Settings> = {
@@ -15,6 +16,7 @@ export const DEFAULT_SETTINGS: Readonly<Settings> = {
   foodCapacity: 260,
   foodPerSecond: 9,
   islands: 7,
+  predators: 0,
 };
 
 export const WORLD_WIDTH = 1600;

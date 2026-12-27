@@ -27,6 +27,7 @@ const seedInput = element<HTMLInputElement>('seed');
 const creaturesSelect = element<HTMLSelectElement>('creatures');
 const status = element('status');
 
+const predatorsSelect = element<HTMLSelectElement>('predators');
 const brainsSelect = element<HTMLSelectElement>('brains');
 const chartCanvas = element<HTMLCanvasElement>('chart');
 const renderer = new ChartRenderer(chartCanvas);
@@ -76,9 +77,10 @@ function showStats(stats: Stats): void {
   const living = stats.alive > 0;
   const evolving = stats.generation > 0;
   const seconds = Math.floor(stats.tick * DT);
-  element('generation').textContent = evolving ? String(stats.generation) : 'Not evolving';
+  element('generation').textContent = evolving ? String(stats.generation) : '–';
   element('time').textContent = evolving ? `${seconds} of ${DEFAULT_EVOLUTION.seconds} s` : `${seconds} s`;
   element('tick').textContent = String(stats.tick);
+  element('caught').textContent = String(stats.caught);
   element('alive').textContent = String(stats.alive);
   element('food').textContent = String(stats.food);
   element('energy').textContent = living ? stats.meanEnergy.toFixed(0) : '–';
@@ -92,7 +94,7 @@ function showStats(stats: Stats): void {
     extinct = true;
     playing = false;
     setFastForward(false);
-    status.textContent = `Every creature had starved by ${seconds} seconds.`;
+    status.textContent = `No creatures were left after ${seconds} seconds.`;
     updateButtons();
   }
 }
@@ -230,6 +232,7 @@ function loadFromForm(): void {
     ...DEFAULT_SETTINGS,
     seed: seedInput.valueAsNumber,
     creatures: Number(creaturesSelect.value),
+    predators: Number(predatorsSelect.value),
   }, brainsSelect.value as BrainKind);
 }
 

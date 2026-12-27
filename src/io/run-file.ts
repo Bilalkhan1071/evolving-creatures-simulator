@@ -7,7 +7,7 @@ import { BRAIN_SIZE } from '../sim/thinker.ts';
  * so a replay is the real simulation, not a recording.
  */
 const FORMAT = 'evolving-creatures-run';
-const VERSION = 1;
+const VERSION = 2;
 
 export function saveRun(run: Checkpoint): string {
   const { population, ...rest } = run;

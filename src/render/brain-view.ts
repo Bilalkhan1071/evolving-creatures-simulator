@@ -77,10 +77,7 @@ export class BrainView {
     ctx.fillText('Walls', inX - 10, inY(WALL_AT + middle));
     ctx.fillText('Energy', inX - 10, inY(ENERGY_AT) - 3);
     ctx.fillText('Speed', inX - 10, inY(SPEED_AT) + 3);
-    ctx.globalAlpha = 0.6;
-    ctx.fillText('Predators', inX - 10, inY(PREDATOR_AT + middle) - 7);
-    ctx.fillText('(none yet)', inX - 10, inY(PREDATOR_AT + middle) + 7);
-    ctx.globalAlpha = 1;
+    ctx.fillText('Predators', inX - 10, inY(PREDATOR_AT + middle));
     ctx.textAlign = 'left';
     ctx.font = `700 14px ${FONT}`;
     ctx.fillText(turnWord(outputs[0]!), outX + 15, outY(0));
@@ -122,6 +119,12 @@ export class BrainView {
   }
 }
 
+/** Joins phrases: "a", "a and b", "a, b, and c". */
+function list(items: (string | false)[]): string {
+  if (items.length < 3) return items.join(' and ');
+  return `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`;
+}
+
 function turnWord(turn: number): string {
   if (Math.abs(turn) < STILL) return 'Straight';
   return turn < 0 ? 'Turn left' : 'Turn right';
@@ -150,8 +153,13 @@ export function describe(seen: Inspection, withAction: boolean): string {
   };
   const food = places(FOOD_AT, 0);
   const wall = places(WALL_AT, 0.6);
-  const sees = [food && `food ${food}`, wall && `a wall close by ${wall}`].filter(Boolean);
-  const text = `Creature ${seen.creature + 1} sees ${sees.join(', and ') || 'nothing nearby'}.`;
+  const danger = seen.inputs.subarray(PREDATOR_AT, PREDATOR_AT + RAYS);
+  const closest = danger.indexOf(Math.max(...danger));
+  // Predators are sensed all around: slice 3 is ahead, and 0 and 6 are behind.
+  const direction = ['behind it', 'to its left', 'to its left', 'ahead', 'to its right', 'to its right', 'behind it'];
+  const predator = danger[closest]! > 0 ? `a predator ${direction[closest]}` : '';
+  const sees = [predator, food && `food ${food}`, wall && `a wall close by ${wall}`].filter(Boolean);
+  const text = `Creature ${seen.creature + 1} senses ${list(sees) || 'nothing nearby'}.`;
   if (!withAction) return text;
   const turn = seen.outputs[0]!;
   const push = seen.outputs[1]!;

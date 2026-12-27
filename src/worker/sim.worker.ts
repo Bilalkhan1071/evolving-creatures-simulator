@@ -1,8 +1,10 @@
+import { Chaser } from '../sim/chaser.ts';
 import { Evolution, type GenerationRecord } from '../sim/evolution.ts';
 import { BRAIN_SIZE, clones, handWiredBrain, randomBrains, Thinker } from '../sim/thinker.ts';
 import { World } from '../sim/world.ts';
 import {
   FIELDS,
+  PREDATOR_FIELDS,
   type Frame,
   type FromWorker,
   type Inspection,
@@ -15,6 +17,7 @@ const FAST_FORWARD_CHUNK = 40;
 
 let world: World | null = null;
 let thinker: Thinker | null = null;
+let hunter: Chaser | null = null;
 /** Set only while evolving. It then owns the world and the brains. */
 let evolution: Evolution | null = null;
 let unsent: GenerationRecord[] = [];
@@ -29,7 +32,7 @@ function post(message: FromWorker, transfer: Transferable[] = []): void {
 /** Advances one tick. Returns true if a new generation, and so a new map, began. */
 function step(): boolean {
   if (!evolution) {
-    world!.step(thinker!);
+    world!.step(thinker!, hunter!);
     return false;
   }
   if (!evolution.step()) return false;
@@ -69,6 +72,7 @@ function measure(w: World): Stats {
     generation: evolution?.generation ?? 0,
     tick: w.tick,
     alive: w.aliveCount,
+    caught: w.caughtCount,
     food: w.foodCount,
     meanEnergy: energy / n,
     meanTopSpeed: topSpeed / n,
@@ -99,13 +103,19 @@ function capture(w: World, t: Thinker): Frame {
     creatures[k++] = w.energy[i]!;
     creatures[k++] = w.topSpeed[i]!;
     creatures[k++] = w.alive[i]!;
+    creatures[k++] = w.caught[i]!;
   }
   const food = new Float32Array(w.foodCount * 2);
   for (let f = 0; f < w.foodCount; f++) {
     food[f * 2] = w.foodX[f]!;
     food[f * 2 + 1] = w.foodY[f]!;
   }
-  return { stats: measure(w), creatures, food, inspection: inspect(w, t) };
+  const { predators: p } = w;
+  const predators = new Float32Array(p.count * PREDATOR_FIELDS);
+  for (let i = 0; i < p.count; i++) {
+    predators.set([p.x[i]!, p.y[i]!, p.heading[i]!, p.resting[i]! > 0 ? 1 : 0], i * PREDATOR_FIELDS);
+  }
+  return { stats: measure(w), creatures, food, predators, inspection: inspect(w, t) };
 }
 
 function sendFrame(w: World, t: Thinker): void {
@@ -140,6 +150,7 @@ self.onmessage = (event: MessageEvent<ToWorker>): void => {
       } else {
         evolution = null;
         world = new World(message.settings);
+        hunter = new Chaser(message.settings.seed, message.settings.predators);
         thinker = new Thinker(
           message.brains === 'random'
             ? randomBrains(message.settings.seed, world.count)
