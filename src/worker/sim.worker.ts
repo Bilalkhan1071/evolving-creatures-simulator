@@ -46,12 +46,18 @@ function step(): boolean {
   }
   if (!evolution.step()) return false;
   unsent.push(evolution.history[evolution.history.length - 1]!);
-  world = evolution.world;
-  thinker = evolution.thinker;
-  hunter = evolution.hunter;
-  // Children are ordered with the elites first, so this follows the best brain so far.
-  if (!followHunter) selected = 0;
+  show(evolution);
   return true;
+}
+
+/** Puts a group on the map and follows the best brain of the generation before. */
+function show(run: Evolution): void {
+  const group = run.shown;
+  world = group.world;
+  thinker = group.prey;
+  hunter = group.hunter;
+  // Children are ordered with the elites first, so creature 0 has the best brain.
+  if (!followHunter) selected = group.members.indexOf(0);
 }
 
 function takeRecords(): GenerationRecord[] {
@@ -149,12 +155,14 @@ function fastForward(): void {
   if (!fastForwarding || !world || !thinker) return;
   const start = performance.now();
   // The clock decides how much work fits in a chunk. It never affects a tick's result.
-  while (performance.now() - start < FAST_FORWARD_CHUNK && world.aliveCount > 0) {
-    for (let t = 0; t < 20 && world.aliveCount > 0; t++) step();
+  // An evolving run goes on after the group on show has died out.
+  const over = (): boolean => !evolution && world!.aliveCount === 0;
+  while (performance.now() - start < FAST_FORWARD_CHUNK && !over()) {
+    for (let t = 0; t < 20 && !over(); t++) step();
   }
-  post({ type: 'progress', world: worldId, stats: measure(world), records: takeRecords() });
-  if (world.aliveCount > 0) setTimeout(fastForward, 0);
-  else fastForwarding = false;
+  post({ type: 'progress', world: worldId, stats: measure(world!), records: takeRecords() });
+  if (over()) fastForwarding = false;
+  else setTimeout(fastForward, 0);
 }
 
 self.onmessage = (event: MessageEvent<ToWorker>): void => {
@@ -169,11 +177,10 @@ self.onmessage = (event: MessageEvent<ToWorker>): void => {
       if (message.brains === 'evolving') {
         evolution = Evolution.start(message.settings, {
           ...DEFAULT_EVOLUTION,
+          population: Math.max(DEFAULT_EVOLUTION.population, message.settings.creatures),
           hunters: message.huntersLearn ? HUNTER_POPULATION : 0,
         });
-        world = evolution.world;
-        thinker = evolution.thinker;
-        hunter = evolution.hunter;
+        show(evolution);
       } else {
         evolution = null;
         world = new World(message.settings);
@@ -184,7 +191,7 @@ self.onmessage = (event: MessageEvent<ToWorker>): void => {
             : clones(handWiredBrain(), world.count),
         );
       }
-      sendMap(world, thinker);
+      sendMap(world!, thinker!);
       break;
     }
     case 'select':

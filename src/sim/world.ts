@@ -35,6 +35,8 @@ export class World {
   /** 1 if a predator caught it. A dead creature that was not caught starved. */
   readonly caught: Uint8Array;
   caughtCount = 0;
+  /** The tick of every catch, in order. */
+  readonly catchTicks: number[] = [];
 
   readonly predators: Predators;
 
@@ -120,8 +122,8 @@ export class World {
       this.patchX.push(at.x);
       this.patchY.push(at.y);
     }
-    while (this.foodCount < capacity && this.growOne()) {
-      // Start full.
+    while (this.foodCount < capacity * settings.foodAtStart && this.growOne()) {
+      // Keep adding.
     }
     this.foodGrid.rebuild(this.foodX, this.foodY, this.foodCount);
   }
@@ -198,12 +200,25 @@ export class World {
     const { predators, position: at } = this;
     if (predators.resting[p]! > 0) {
       predators.resting[p] = Math.max(0, predators.resting[p]! - DT);
+      this.recover(p);
       return;
     }
     const turn = clamp(this.hunts[p * 2]!, -1, 1);
     const push = clamp(this.hunts[p * 2 + 1]!, -1, 1);
     const heading = wrapAngle(predators.heading[p]! + turn * PREDATOR.turnRate * DT);
-    const speed = clamp(predators.speed[p]! + push * PREDATOR.acceleration * DT, 0, PREDATOR.topSpeed);
+    const easy = PREDATOR.topSpeed * PREDATOR.easyPace;
+    const step = PREDATOR.acceleration * DT;
+    // A winded predator slows to an easy pace, at the rate it could brake.
+    const limit = predators.winded[p]
+      ? Math.max(easy, predators.speed[p]! - step)
+      : PREDATOR.topSpeed;
+    const speed = clamp(predators.speed[p]! + push * step, 0, limit);
+    if (speed > easy) {
+      predators.stamina[p] = Math.max(0, predators.stamina[p]! - DT);
+      if (predators.stamina[p] === 0) predators.winded[p] = 1;
+    } else {
+      this.recover(p);
+    }
     const x0 = predators.x[p]!;
     const y0 = predators.y[p]!;
     at.x = x0 + cos(heading) * speed * DT;
@@ -215,6 +230,35 @@ export class World {
     predators.speed[p] = bumped ? Math.min(speed, Math.sqrt(dx * dx + dy * dy) / DT) : speed;
     predators.x[p] = at.x;
     predators.y[p] = at.y;
+  }
+
+  private recover(p: number): void {
+    const { stamina, winded } = this.predators;
+    stamina[p] = Math.min(PREDATOR.stamina, stamina[p]! + PREDATOR.recovery * DT);
+    if (stamina[p]! >= PREDATOR.stamina * PREDATOR.secondWind) winded[p] = 0;
+  }
+
+  /**
+   * Kills one living creature chosen at random, as if a predator had caught it.
+   * Used by the control condition in which death by predator cannot be avoided.
+   */
+  takeAtRandom(rng: Rng): void {
+    if (this.aliveCount === 0) return;
+    let skip = rng.int(this.aliveCount);
+    for (let i = 0; i < this.count; i++) {
+      if (this.alive[i] && skip-- === 0) {
+        // This runs between ticks, so the death belongs to the one just finished.
+        this.markCaught(i, this.tick - 1);
+        return;
+      }
+    }
+  }
+
+  private markCaught(i: number, tick = this.tick): void {
+    this.caught[i] = 1;
+    this.caughtCount++;
+    this.catchTicks.push(tick);
+    this.die(i);
   }
 
   /** Each hungry predator catches the nearest creature it touches, then stops to eat. */
@@ -236,9 +280,7 @@ export class World {
         }
       }
       if (prey < 0) continue;
-      this.caught[prey] = 1;
-      this.caughtCount++;
-      this.die(prey);
+      this.markCaught(prey);
       predators.caught[p]!++;
       predators.speed[p] = 0;
       predators.resting[p] = PREDATOR.rest;
@@ -363,8 +405,8 @@ export class World {
       mix(field);
     }
     if (this.predators.count > 0) {
-      const { x, y, heading, speed, resting, caught } = this.predators;
-      for (const field of [x, y, heading, speed, resting]) mix(field);
+      const { x, y, heading, speed, resting, stamina, caught } = this.predators;
+      for (const field of [x, y, heading, speed, resting, stamina]) mix(field);
       mix(caught);
     }
     mix(this.eaten);

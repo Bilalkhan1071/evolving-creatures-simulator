@@ -2,7 +2,7 @@ import { DEFAULT_SETTINGS, DT, type Settings } from './config.ts';
 import { Chaser } from './chaser.ts';
 import type { Controller } from './controller.ts';
 import { deriveSeed } from './rng.ts';
-import { BRAIN_SIZE, handWiredBrain, HUNTER_BRAIN_SIZE, pickBrains, Thinker } from './thinker.ts';
+import { BRAIN_SIZE, handWiredBrain, HIDDEN, HUNTER_BRAIN_SIZE, pickBrains, preyBrainSize, Thinker } from './thinker.ts';
 import { World } from './world.ts';
 
 /** The one body every brain is tested in, so that no brain can win by being fast. */
@@ -13,40 +13,74 @@ export const STANDARD_TOP_SPEED = 80;
  * training worlds. In a crowd, good foragers eat nearly everything and all score
  * the same, because food runs out and not because they are equally clever.
  */
-export const TEST_SETTINGS: Readonly<Settings> = { ...DEFAULT_SETTINGS, creatures: 10 };
-export const TEST_SECONDS = 40;
-export const TEST_WORLDS = 15;
+const TEST_SETTINGS: Readonly<Settings> = { ...DEFAULT_SETTINGS, creatures: 10 };
+const TEST_SECONDS = 60;
 /** Scripted hunters in each test world, when testing with predators. */
 export const TEST_PREDATORS = 3;
 
-/**
- * Average food eaten per creature over the test worlds. The worlds depend only
- * on their number, so everything tested faces exactly the same ones.
- *
- * `controllerFor` receives the world number and returns who steers in it.
- */
-export function testScore(controllerFor: (world: number) => Controller, predators = 0): number {
-  const speeds = new Float32Array(TEST_SETTINGS.creatures).fill(STANDARD_TOP_SPEED);
-  const ticks = Math.floor(TEST_SECONDS / DT + 0.5);
-  let eaten = 0;
-  for (let n = 0; n < TEST_WORLDS; n++) {
-    const seed = deriveSeed(0, 'test', n);
-    const world = new World({ ...TEST_SETTINGS, seed, predators }, speeds);
-    const hunter = new Chaser(seed, predators);
-    const controller = controllerFor(n);
-    for (let t = 0; t < ticks && world.aliveCount > 0; t++) world.step(controller, hunter);
-    for (const meals of world.eaten) eaten += meals;
-  }
-  return eaten / (TEST_WORLDS * TEST_SETTINGS.creatures);
+export interface TestOptions {
+  predators?: number;
+  worlds?: number;
+  /** One speed for everyone, or a population's own speeds to test its bodies. */
+  topSpeed?: number | Float32Array;
+  /**
+   * Names a set of worlds. The default set is seen while settings are being
+   * tuned, so the final experiment uses a set of its own.
+   */
+  set?: string;
 }
 
-/** Test score of a set of brains, spread evenly over the test worlds. */
-export function testBrains(brains: Float32Array, predators = 0): number {
-  const size = brains.length / BRAIN_SIZE;
-  return testScore((n) => {
-    const chosen = spread(size, TEST_SETTINGS.creatures, n, TEST_WORLDS);
-    return new Thinker(pickBrains(brains, BRAIN_SIZE, chosen));
-  }, predators);
+export interface TestResult {
+  /** Average food eaten per creature. */
+  food: number;
+  /** Share of creatures caught, from 0 to 1. */
+  caught: number;
+}
+
+/**
+ * Lets something steer standard-bodied prey through a set of worlds that were
+ * never used for training. A world depends only on its set and number, so
+ * everything tested faces exactly the same ones.
+ *
+ * `controllerFor` receives the world number and how many creatures it steers.
+ */
+export function testPrey(
+  controllerFor: (world: number, creatures: number, worlds: number) => Controller,
+  { predators = 0, worlds = 15, topSpeed = STANDARD_TOP_SPEED, set = 'test' }: TestOptions = {},
+): TestResult {
+  const { creatures } = TEST_SETTINGS;
+  const ticks = Math.floor(TEST_SECONDS / DT + 0.5);
+  let food = 0;
+  let caught = 0;
+  for (let n = 0; n < worlds; n++) {
+    const seed = deriveSeed(0, set, n);
+    const speeds =
+      typeof topSpeed === 'number'
+        ? new Float32Array(creatures).fill(topSpeed)
+        : spread(topSpeed.length, creatures, n, worlds).map((i) => topSpeed[i]!);
+    const world = new World({ ...TEST_SETTINGS, seed, predators }, speeds);
+    const hunter = new Chaser(seed, predators);
+    const controller = controllerFor(n, creatures, worlds);
+    for (let t = 0; t < ticks && world.aliveCount > 0; t++) world.step(controller, hunter);
+    for (const meals of world.eaten) food += meals;
+    caught += world.caughtCount;
+  }
+  return { food: food / (worlds * creatures), caught: caught / (worlds * creatures) };
+}
+
+/** Tests a set of brains, spread evenly over the worlds. */
+export function testBrains(
+  brains: Float32Array,
+  options: TestOptions & { blindfolded?: boolean; hidden?: number } = {},
+): TestResult {
+  const { blindfolded = false, hidden = HIDDEN } = options;
+  const size = preyBrainSize(hidden);
+  return testPrey((n, creatures, worlds) => {
+    const chosen = spread(brains.length / size, creatures, n, worlds);
+    const thinker = new Thinker(pickBrains(brains, size, chosen), 'prey', hidden);
+    thinker.blindfolded = blindfolded;
+    return thinker;
+  }, options);
 }
 
 export const HUNTER_TEST = { worlds: 16, hunters: 3, prey: 30, seconds: 20 } as const;

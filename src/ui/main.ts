@@ -57,6 +57,7 @@ function load(settings: Settings, brains: BrainKind, huntersLearn: boolean): voi
   fresh = true;
   progress.clear(huntersLearn);
   element('progress').hidden = brains !== 'evolving';
+  element('sample').hidden = brains !== 'evolving' || settings.creatures !== DEFAULT_SETTINGS.creatures;
   extinct = false;
   stepping = false;
   setFastForward(false, false);
@@ -233,10 +234,15 @@ function loadFromForm(): void {
   const brains = brainsSelect.value as BrainKind;
   // Hunters can only learn alongside prey that are evolving too.
   const huntersLearn = predatorsSelect.value === 'learning' && brains === 'evolving';
+  const creatures = Number(creaturesSelect.value);
+  // A crowd needs more food, though there is not room for ten times as much.
+  const extra = creatures > DEFAULT_SETTINGS.creatures ? 4 : 1;
   load({
     ...DEFAULT_SETTINGS,
     seed: seedInput.valueAsNumber,
-    creatures: Number(creaturesSelect.value),
+    creatures,
+    foodCapacity: DEFAULT_SETTINGS.foodCapacity * extra,
+    foodPerSecond: DEFAULT_SETTINGS.foodPerSecond * extra,
     predators: predatorsSelect.value === 'none' ? 0 : 6,
   }, brains, huntersLearn);
 }

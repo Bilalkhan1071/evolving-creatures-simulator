@@ -15,10 +15,12 @@ import {
 } from './senses.ts';
 import type { World } from './world.ts';
 
+/** Hidden neurons in a standard brain. */
 export const HIDDEN = 12;
 /** Output 0 turns (negative is left). Output 1 speeds up or slows down. */
 export const OUTPUTS = 2;
-export const BRAIN_SIZE = brainSize(INPUTS, HIDDEN, OUTPUTS);
+export const preyBrainSize = (hidden = HIDDEN): number => brainSize(INPUTS, hidden, OUTPUTS);
+export const BRAIN_SIZE = preyBrainSize();
 
 export const HUNTER_BRAIN_SIZE = brainSize(HUNTER_INPUTS, HIDDEN, OUTPUTS);
 
@@ -27,22 +29,27 @@ export class Thinker implements Controller {
   readonly inputs: Float64Array;
   /** Numbers in one brain. */
   readonly size: number;
-  readonly hidden = new Float64Array(HIDDEN);
+  readonly hidden: Float64Array;
   readonly outputs = new Float64Array(OUTPUTS);
+  /** Hides predators from prey, to test whether a brain makes use of seeing them. */
+  blindfolded = false;
 
   /** `brains` holds one brain per creature, back to back. */
   constructor(
     readonly brains: Float32Array,
     private readonly kind: 'prey' | 'hunter' = 'prey',
+    hidden = HIDDEN,
   ) {
+    this.hidden = new Float64Array(hidden);
     this.inputs = new Float64Array(kind === 'prey' ? INPUTS : HUNTER_INPUTS);
-    this.size = kind === 'prey' ? BRAIN_SIZE : HUNTER_BRAIN_SIZE;
+    this.size = kind === 'prey' ? preyBrainSize(hidden) : HUNTER_BRAIN_SIZE;
   }
 
   /** Leaves the activations in inputs, hidden, and outputs. Changes nothing in the world. */
   think(world: World, i: number): void {
     if (this.kind === 'prey') sense(world, i, this.inputs);
     else senseAsPredator(world, i, this.inputs);
+    if (this.blindfolded) this.inputs.fill(0, PREDATOR_AT, PREDATOR_AT + RAYS);
     forward(this.brains, i * this.size, this.inputs, this.hidden, this.outputs);
   }
 
@@ -53,9 +60,9 @@ export class Thinker implements Controller {
   }
 }
 
-export function randomBrains(seed: number, creatures: number): Float32Array {
+export function randomBrains(seed: number, creatures: number, hidden = HIDDEN): Float32Array {
   const rng = new Rng(seed, 'brains');
-  return Float32Array.from({ length: creatures * BRAIN_SIZE }, () => rng.range(-1, 1));
+  return Float32Array.from({ length: creatures * preyBrainSize(hidden) }, () => rng.range(-1, 1));
 }
 
 export function randomHunterBrains(seed: number, hunters: number): Float32Array {

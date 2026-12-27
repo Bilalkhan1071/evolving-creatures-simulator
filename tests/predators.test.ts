@@ -2,9 +2,11 @@ import { describe, expect, it } from 'vitest';
 import { Chaser } from '../src/sim/chaser.ts';
 import { DEFAULT_SETTINGS, WORLD_WIDTH } from '../src/sim/config.ts';
 import { PREDATOR } from '../src/sim/predators.ts';
+import { Rng } from '../src/sim/rng.ts';
 import {
   DANGER_WIDTH, HUNTER_INPUTS, INPUTS, PREDATOR_AT, PREY_AT, RAYS, sense, senseAsPredator, VIEW_RANGE,
 } from '../src/sim/senses.ts';
+import { randomBrains, Thinker } from '../src/sim/thinker.ts';
 import { Wander } from '../src/sim/wander.ts';
 import { World } from '../src/sim/world.ts';
 import { always, emptyWorld, place } from './helpers.ts';
@@ -60,6 +62,56 @@ describe('catching', () => {
 
   it('insists on something to steer the predators', () => {
     expect(() => hunted().step(still)).toThrow('nothing steers them');
+  });
+});
+
+describe('stamina', () => {
+  it('lets a predator sprint briefly, then forces it to slow down and recover', () => {
+    const world = hunted();
+    place(world, 0, 100, 100);
+    const sprint = always(0.3, 1); // Turning, so that it stays clear of the edges.
+    const speeds: number[] = [];
+    for (let t = 0; t < 30 * 12; t++) {
+      world.step(still, sprint);
+      speeds.push(world.predators.speed[0]!);
+    }
+    const easy = PREDATOR.topSpeed * PREDATOR.easyPace;
+    expect(Math.max(...speeds)).toBeCloseTo(PREDATOR.topSpeed);
+    const winded = speeds.findIndex((v, t) => t > 60 && v <= easy + 1e-9);
+    // It accelerates for a moment, sprints for its stamina, then brakes.
+    expect(winded / 30).toBeGreaterThan(PREDATOR.stamina);
+    expect(winded / 30).toBeLessThan(PREDATOR.stamina + 1.5);
+    // Later it gets its second wind.
+    expect(Math.max(...speeds.slice(winded))).toBeCloseTo(PREDATOR.topSpeed);
+  });
+});
+
+describe('random deaths', () => {
+  it('take one living creature at a time, and count as caught', () => {
+    const world = emptyWorld({ creatures: 3 });
+    const rng = new Rng(1);
+    for (let n = 1; n <= 3; n++) {
+      world.takeAtRandom(rng);
+      expect(world.aliveCount).toBe(3 - n);
+      expect(world.caughtCount).toBe(n);
+    }
+    world.takeAtRandom(rng);
+    expect(world.caughtCount).toBe(3);
+  });
+});
+
+describe('a blindfold', () => {
+  it('hides predators and nothing else', () => {
+    const world = hunted();
+    place(world, 0, 700, 500);
+    const thinker = new Thinker(randomBrains(1, 1));
+    thinker.think(world, 0);
+    const open = [...thinker.inputs];
+    thinker.blindfolded = true;
+    thinker.think(world, 0);
+    expect(Math.max(...open.slice(PREDATOR_AT, PREDATOR_AT + RAYS))).toBeGreaterThan(0);
+    const expected = open.map((v, i) => (i >= PREDATOR_AT && i < PREDATOR_AT + RAYS ? 0 : v));
+    expect([...thinker.inputs]).toEqual(expected);
   });
 });
 

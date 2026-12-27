@@ -21,7 +21,8 @@ export const INPUTS = RAYS * 3 + 2;
 export const PREY_AT = 0;
 export const HUNTER_WALL_AT = RAYS;
 export const HUNTER_SPEED_AT = RAYS * 2;
-export const HUNTER_INPUTS = RAYS * 2 + 1;
+export const HUNTER_STAMINA_AT = RAYS * 2 + 1;
+export const HUNTER_INPUTS = RAYS * 2 + 2;
 
 /**
  * Creatures sense predators all around them, in seven wider slices. Slice 3 is
@@ -92,7 +93,7 @@ export function sense(world: World, i: number, out: Float64Array): void {
   out[SPEED_AT] = world.speed[i]! / world.topSpeed[i]!;
 }
 
-/** Fills `out` with what a predator senses: prey, walls, and its own speed. */
+/** Fills `out` with what a predator senses: prey, walls, its own speed, and its stamina. */
 export function senseAsPredator(world: World, p: number, out: Float64Array): void {
   const { predators } = world;
   const x = predators.x[p]!;
@@ -120,6 +121,7 @@ export function senseAsPredator(world: World, p: number, out: Float64Array): voi
     out[HUNTER_WALL_AT + ray] = 1 - wall[ray]! / VIEW_RANGE;
   }
   out[HUNTER_SPEED_AT] = predators.speed[p]! / PREDATOR.topSpeed;
+  out[HUNTER_STAMINA_AT] = predators.stamina[p]! / PREDATOR.stamina;
 }
 
 /** Which forward ray covers a point, given how far ahead and to the right it is. -1 if none. */

@@ -5,6 +5,9 @@ import { Rng } from './rng.ts';
 import { HUNTER_INPUTS, HUNTER_WALL_AT, PREY_AT, RAYS, senseAsPredator } from './senses.ts';
 import type { World } from './world.ts';
 
+/** Just under an easy pace, so that patrolling restores stamina. */
+const PATROL_SPEED = PREDATOR.topSpeed * (PREDATOR.easyPace - 0.04);
+
 /**
  * The scripted predator: chase the nearest visible creature, otherwise patrol.
  *
@@ -46,6 +49,6 @@ export class Chaser implements Controller {
       turn = left > right ? 1 : -1;
     }
     out[0] = turn;
-    out[1] = world.predators.speed[p]! < PREDATOR.topSpeed * 0.6 ? 1 : 0;
+    out[1] = world.predators.speed[p]! < PATROL_SPEED ? 1 : 0;
   }
 }

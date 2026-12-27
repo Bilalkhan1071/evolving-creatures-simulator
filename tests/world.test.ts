@@ -207,6 +207,6 @@ describe('determinism', () => {
   it('matches a recorded fingerprint on every platform', () => {
     // If you changed the rules on purpose, update this value. If you did not,
     // something made the simulation behave differently.
-    expect(run(1, 3600)).toBe('8e7b6f82');
+    expect(run(1, 3600)).toBe('3de721f3');
   });
 });

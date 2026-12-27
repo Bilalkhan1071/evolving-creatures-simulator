@@ -1,6 +1,6 @@
 import type { Checkpoint, Population } from '../sim/evolution.ts';
 import { HUNTER_INPUTS, INPUTS } from '../sim/senses.ts';
-import { BRAIN_SIZE, HUNTER_BRAIN_SIZE } from '../sim/thinker.ts';
+import { HIDDEN, HUNTER_BRAIN_SIZE, preyBrainSize } from '../sim/thinker.ts';
 
 /**
  * Saved runs. The file holds a population at the start of a generation and the
@@ -8,7 +8,7 @@ import { BRAIN_SIZE, HUNTER_BRAIN_SIZE } from '../sim/thinker.ts';
  * so a replay is the real simulation, not a recording.
  */
 const FORMAT = 'evolving-creatures-run';
-const VERSION = 3;
+const VERSION = 4;
 
 interface PackedPopulation {
   size: number;
@@ -38,7 +38,7 @@ function pack({ size, brains, topSpeeds }: Population): PackedPopulation {
 }
 
 /** Returns null if anything is missing or damaged. */
-function unpack(packed: PackedPopulation | undefined, inputs: number, brainSize: number): Population | null {
+function unpack(packed: PackedPopulation | undefined, inputs: number, hidden: number, brainSize: number): Population | null {
   const size = Number(packed?.size);
   const brains = fromBase64(packed?.brains);
   const topSpeeds = fromBase64(packed?.topSpeeds);
@@ -48,7 +48,7 @@ function unpack(packed: PackedPopulation | undefined, inputs: number, brainSize:
     brains.length === size * brainSize &&
     brains.every(Number.isFinite) &&
     topSpeeds.every(Number.isFinite);
-  return complete ? { size, inputs, brains, topSpeeds } : null;
+  return complete ? { size, inputs, hidden, brains, topSpeeds } : null;
 }
 
 export function loadRun(text: string): Checkpoint {
@@ -62,20 +62,22 @@ export function loadRun(text: string): Checkpoint {
   if (file.version !== VERSION) {
     throw new Error(`This run was saved as version ${String(file.version)}. Only version ${VERSION} can be opened.`);
   }
-  const { settings, evolution, generation, history } = file;
-  const population = unpack(file.population, INPUTS, BRAIN_SIZE);
-  const hunters = file.hunters ? unpack(file.hunters, HUNTER_INPUTS, HUNTER_BRAIN_SIZE) : null;
+  const { settings, evolution, generation, history, toll } = file;
+  const hidden = evolution?.hidden ?? HIDDEN;
+  const population = unpack(file.population, INPUTS, hidden, preyBrainSize(hidden));
+  const hunters = file.hunters ? unpack(file.hunters, HUNTER_INPUTS, HIDDEN, HUNTER_BRAIN_SIZE) : null;
   if (
     !population ||
-    settings?.creatures !== population.size ||
-    typeof evolution?.seconds !== 'number' ||
+    !settings ||
+    evolution?.population !== population.size ||
+    typeof evolution.seconds !== 'number' ||
     evolution.hunters !== (hunters?.size ?? 0) ||
     typeof generation !== 'number' ||
     !Array.isArray(history)
   ) {
     throw new Error('This saved run is damaged or incomplete.');
   }
-  return { settings, evolution, generation, history, population, hunters };
+  return { settings, evolution, generation, history, population, hunters, ...(toll && { toll }) };
 }
 
 function toBase64(values: Float32Array): string {

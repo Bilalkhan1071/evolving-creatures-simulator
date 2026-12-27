@@ -7,10 +7,10 @@ import { deriveSeed, Rng } from './rng.ts';
 import { PREDATOR } from './predators.ts';
 import { HUNTER_INPUTS, INPUTS } from './senses.ts';
 import {
-  BRAIN_SIZE,
   HIDDEN,
   HUNTER_BRAIN_SIZE,
   pickBrains,
+  preyBrainSize,
   randomBrains,
   randomHunterBrains,
   Thinker,
@@ -18,6 +18,8 @@ import {
 import { World } from './world.ts';
 
 export interface EvolutionSettings {
+  /** Prey in each generation. They are split into groups that live in separate worlds. */
+  population: number;
   /** Length of every generation, in simulated seconds. */
   seconds: number;
   /** How many of the best are copied unchanged. */
@@ -34,10 +36,15 @@ export interface EvolutionSettings {
   speedMutation: number;
   /** Hunters that evolve alongside the prey. 0 means predators follow the script. */
   hunters: number;
+  /** Hidden neurons in each prey brain. */
+  hidden: number;
+  /** Skill is measured in the first generation and every so many after it. */
+  skillEvery: number;
 }
 
 export const DEFAULT_EVOLUTION: Readonly<EvolutionSettings> = {
-  seconds: 40,
+  population: 150,
+  seconds: 60,
   elites: 4,
   tournament: 4,
   crossover: 0.5,
@@ -45,18 +52,20 @@ export const DEFAULT_EVOLUTION: Readonly<EvolutionSettings> = {
   mutationSize: 0.4,
   speedMutation: 5,
   hunters: 0,
+  hidden: HIDDEN,
+  skillEvery: 5,
 };
 
 /** Enough hunters to keep some variety, since only a few fit in a world at once. */
 export const HUNTER_POPULATION = 48;
-/** Prey in each world where hunters are scored. */
-const TRIAL_PREY = 50;
+
 
 /** Every heritable trait. Entry i of each array belongs to creature i. */
 export interface Population {
   size: number;
   /** How many inputs each brain has, which sets its layout. */
   inputs: number;
+  hidden: number;
   /** Brains back to back. 32-bit, so saved files are compact and still exact. */
   brains: Float32Array;
   topSpeeds: Float32Array;
@@ -76,7 +85,7 @@ export interface GenerationRecord {
   caught: number;
   /** Catches per hunter in their own trials. Only when hunters evolve. */
   hunters?: { best: number; mean: number };
-  /** Measured in the first generation and every SKILL_EVERY after that, otherwise null. */
+  /** Measured in the first generation and at intervals after that, otherwise null. */
   skill: Skill | null;
 }
 
@@ -94,15 +103,13 @@ export interface Skill {
   hunters?: number;
 }
 
-/** Testing takes about as long as living, so it is not done every generation. */
-export const SKILL_EVERY = 5;
-
-export function firstPopulation(seed: number, size: number): Population {
+export function firstPopulation(seed: number, size: number, hidden = HIDDEN): Population {
   const rng = new Rng(seed, 'bodies');
   return {
     size,
     inputs: INPUTS,
-    brains: randomBrains(seed, size),
+    hidden,
+    brains: randomBrains(seed, size, hidden),
     topSpeeds: Float32Array.from({ length: size }, () =>
       rng.range(BODY.minTopSpeed, BODY.maxTopSpeed),
     ),
@@ -113,6 +120,7 @@ export function firstHunters(seed: number, size: number): Population {
   return {
     size,
     inputs: HUNTER_INPUTS,
+    hidden: HIDDEN,
     brains: randomHunterBrains(seed, size),
     // All alike. Only their brains evolve, so they match the scripted predators' bodies.
     topSpeeds: new Float32Array(size).fill(PREDATOR.topSpeed),
@@ -147,10 +155,11 @@ export function crossBrains(
   child: Float32Array,
   rng: Rng,
   inputs = INPUTS,
+  hidden = HIDDEN,
 ): void {
   let w = 0;
   while (w < child.length) {
-    const neuronSize = w < HIDDEN * (inputs + 1) ? inputs + 1 : HIDDEN + 1;
+    const neuronSize = w < hidden * (inputs + 1) ? inputs + 1 : hidden + 1;
     const from = rng.next() < 0.5 ? a : b;
     for (let end = w + neuronSize; w < end; w++) child[w] = from[w]!;
   }
@@ -170,11 +179,12 @@ export function breed(
   settings: EvolutionSettings,
   rng: Rng,
 ): Population {
-  const { size, inputs } = parents;
+  const { size, inputs, hidden } = parents;
   const brainSize = parents.brains.length / size;
   const children: Population = {
     size,
     inputs,
+    hidden,
     brains: new Float32Array(parents.brains.length),
     topSpeeds: new Float32Array(size),
   };
@@ -195,14 +205,14 @@ export function breed(
     let speed = parents.topSpeeds[a]!;
     if (rng.next() < settings.crossover) {
       const b = pickParent(fitness, settings.tournament, rng);
-      crossBrains(brainOf(parents, a), brainOf(parents, b), brain, rng, inputs);
+      crossBrains(brainOf(parents, a), brainOf(parents, b), brain, rng, inputs, hidden);
       if (rng.next() < 0.5) speed = parents.topSpeeds[b]!;
     } else {
       brain.set(brainOf(parents, a));
     }
     mutateBrain(brain, settings.mutationRate, settings.mutationSize, rng);
     speed += rng.normal() * settings.speedMutation;
-    children.topSpeeds[child] = clamp(speed, BODY.minTopSpeed, BODY.maxTopSpeed);
+    children.topSpeeds[child] = clamp(speed, BODY.minTopSpeed, BODY.topSpeedLimit);
   }
   return children;
 }
@@ -216,19 +226,25 @@ export interface Checkpoint {
   /** Null when predators follow the script. */
   hunters: Population | null;
   history: GenerationRecord[];
+  /**
+   * For the control condition only: the ticks at which a creature dies at random,
+   * by generation and then by group. They are copied from a run with scripted
+   * predators, so equally many die, at the same moments, but nobody can avoid it.
+   */
+  toll?: number[][][];
 }
 
-/** A world where some of the hunters are scored. */
-interface Trial {
+/** One world and those who live in it. */
+interface Group {
   world: World;
   prey: Thinker;
-  hunter: Thinker;
-  /** Which hunters are in it. */
+  hunter: Controller;
+  /** Population index of each creature, or of each hunter in a trial. */
   members: number[];
 }
 
 /**
- * One evolutionary run. Each generation lives in a new world, so creatures must
+ * One evolutionary run. Each generation lives in new worlds, so creatures must
  * learn to find food in general, not memorise one map.
  */
 export class Evolution {
@@ -238,11 +254,13 @@ export class Evolution {
   generation: number;
   population: Population;
   hunters: Population | null;
-  world!: World;
-  thinker!: Thinker;
-  /** Steers the predators in the main world. A Thinker if hunters evolve. */
-  hunter!: Controller;
-  private trials: Trial[] = [];
+  private readonly toll: number[][][] | undefined;
+  /** The ticks at which predators caught someone, by generation and then by group. */
+  readonly catches: number[][][] = [];
+  private tick = 0;
+  private groups: Group[] = [];
+  /** Extra worlds that score hunters. What happens in them never counts for prey. */
+  private trials: Group[] = [];
 
   constructor(from: Checkpoint) {
     this.settings = { ...from.settings };
@@ -250,41 +268,70 @@ export class Evolution {
     this.generation = from.generation;
     this.population = from.population;
     this.hunters = from.hunters;
-    const { predators } = this.settings;
+    this.toll = from.toll;
+    this.history = [...from.history];
+    const { creatures, predators } = this.settings;
+    if (this.population.size % creatures !== 0) {
+      throw new Error('The population must divide evenly into worlds.');
+    }
     if (this.hunters && (predators === 0 || this.hunters.size % predators !== 0)) {
       throw new Error('Evolving hunters must divide evenly into groups of the size that hunts in one world.');
     }
-    this.history = [...from.history];
     this.begin();
   }
 
-  static start(settings: Settings, evolution: EvolutionSettings = DEFAULT_EVOLUTION): Evolution {
+  static start(
+    settings: Settings,
+    evolution: EvolutionSettings = DEFAULT_EVOLUTION,
+    toll?: number[][][],
+  ): Evolution {
     return new Evolution({
       settings,
       evolution,
       generation: 1,
-      population: firstPopulation(settings.seed, settings.creatures),
+      population: firstPopulation(settings.seed, evolution.population, evolution.hidden),
       hunters: evolution.hunters > 0 ? firstHunters(settings.seed, evolution.hunters) : null,
       history: [],
+      ...(toll && { toll }),
     });
   }
 
+  /** The group on show: the one with the best brain of the generation before. */
+  get shown(): Group {
+    return this.groups.find((g) => g.members.includes(0))!;
+  }
+
   private begin(): void {
-    const seed = deriveSeed(this.settings.seed, 'world', this.generation);
-    this.world = new World({ ...this.settings, seed }, this.population.topSpeeds);
-    this.thinker = new Thinker(this.population.brains);
+    const { creatures, predators, seed } = this.settings;
+    const { size, topSpeeds } = this.population;
+    this.tick = 0;
+    this.groups = [];
     this.trials = [];
-    if (this.hunters) {
-      const rng = new Rng(deriveSeed(this.settings.seed, 'hunting groups', this.generation));
-      const { predators } = this.settings;
-      // Prey live as they would in any other mode, among as many predators. The
-      // ones they meet are drawn at random, not the best.
-      const visitors = rng.shuffled(this.hunters.size).slice(0, predators);
-      this.hunter = this.hunting(this.hunters, visitors);
-      this.beginTrials(this.hunters, rng);
-    } else {
-      this.hunter = new Chaser(seed, this.settings.predators);
+
+    const order = new Rng(deriveSeed(seed, 'groups', this.generation)).shuffled(size);
+    const rng = new Rng(deriveSeed(seed, 'hunting groups', this.generation));
+    // Prey live as they would in any other mode, among as many predators. The
+    // ones they meet are drawn at random, not the best.
+    const visitors = this.hunters ? rng.shuffled(this.hunters.size) : [];
+
+    for (let from = 0, g = 0; from < size; from += creatures, g++) {
+      const members = order.slice(from, from + creatures);
+      const worldSeed = deriveSeed(deriveSeed(seed, 'world', this.generation), 'group', g);
+      this.groups.push({
+        world: new World({ ...this.settings, seed: worldSeed }, members.map((i) => topSpeeds[i]!)),
+        prey: this.steering(members),
+        hunter: this.hunters
+          ? this.hunting(this.hunters, Array.from({ length: predators }, (_, p) => visitors[(g * predators + p) % visitors.length]!))
+          : new Chaser(worldSeed, predators),
+        members,
+      });
     }
+    if (this.hunters) this.beginTrials(this.hunters, rng);
+  }
+
+  private steering(members: number[]): Thinker {
+    const { hidden } = this.evolution;
+    return new Thinker(pickBrains(this.population.brains, preyBrainSize(hidden), members), 'prey', hidden);
   }
 
   private hunting(hunters: Population, members: number[]): Thinker {
@@ -296,76 +343,77 @@ export class Evolution {
    * map, so that scores differ because of the hunters and not their luck.
    */
   private beginTrials(hunters: Population, rng: Rng): void {
-    const { predators } = this.settings;
-    const seed = deriveSeed(this.settings.seed, 'trial', this.generation);
-    const chosen = rng.shuffled(this.population.size).slice(0, TRIAL_PREY);
-    const brains = pickBrains(this.population.brains, BRAIN_SIZE, chosen);
+    const { creatures, predators } = this.settings;
+    const settings = { ...this.settings, seed: deriveSeed(this.settings.seed, 'trial', this.generation) };
+    const chosen = rng.shuffled(this.population.size).slice(0, creatures);
     const speeds = chosen.map((i) => this.population.topSpeeds[i]!);
-    // Fewer prey than in the main world, so less food too: the same amount for each.
-    const share = chosen.length / this.population.size;
-    const settings = {
-      ...this.settings,
-      creatures: chosen.length,
-      foodCapacity: Math.floor(this.settings.foodCapacity * share),
-      foodPerSecond: this.settings.foodPerSecond * share,
-      seed,
-    };
     // Shuffled, or the elites would always share a group and compete for prey.
     const order = rng.shuffled(hunters.size);
     for (let from = 0; from < order.length; from += predators) {
       const members = order.slice(from, from + predators);
       this.trials.push({
         world: new World(settings, speeds),
-        prey: new Thinker(brains),
+        prey: this.steering(chosen),
         hunter: this.hunting(hunters, members),
         members,
       });
     }
   }
 
-  /** Advances the trials by one tick. They run beside the main world, so finishing takes no pause. */
-  private stepTrials(): void {
+  /**
+   * Advances every world by one tick. Returns true if that began a new
+   * generation. Trials run beside the main worlds, so finishing takes no pause.
+   */
+  step(): boolean {
+    this.groups.forEach(({ world, prey, hunter }, g) => {
+      world.step(prey, hunter);
+      const due = this.toll?.[this.generation - 1]?.[g] ?? [];
+      for (const at of due) {
+        if (at === this.tick) world.takeAtRandom(new Rng(deriveSeed(world.settings.seed, 'toll', world.caughtCount)));
+      }
+    });
     for (const { world, prey, hunter } of this.trials) {
       if (world.aliveCount > 0) world.step(prey, hunter);
     }
-  }
-
-  private get ticks(): number {
-    return Math.floor(this.evolution.seconds / DT + 0.5);
-  }
-
-  /** Advances one tick. Returns true if that began a new generation. */
-  step(): boolean {
-    this.world.step(this.thinker, this.hunter);
-    this.stepTrials();
-    if (this.world.tick < this.ticks && this.world.aliveCount > 0) return false;
+    this.tick++;
+    const worlds = [...this.groups, ...this.trials];
+    if (this.tick * DT < this.evolution.seconds - 1e-9 && worlds.some((g) => g.world.aliveCount > 0)) {
+      return false;
+    }
     this.finish();
     return true;
   }
 
   private finish(): void {
-    // If every prey died early, let the hunters finish their full time.
-    for (let t = this.world.tick; t < this.ticks; t++) this.stepTrials();
-    const { eaten, aliveCount, caughtCount } = this.world;
+    const fitness = new Int32Array(this.population.size);
+    let survivors = 0;
+    let caught = 0;
+    for (const { world, members } of this.groups) {
+      members.forEach((creature, i) => (fitness[creature] = world.eaten[i]!));
+      survivors += world.aliveCount;
+      caught += world.caughtCount;
+    }
+    this.catches.push(this.groups.map((g) => g.world.catchTicks));
     this.history.push({
-      ...summarise(this.generation, eaten, this.population.topSpeeds),
-      survivors: aliveCount,
-      caught: caughtCount,
+      ...summarise(this.generation, fitness, this.population.topSpeeds),
+      survivors,
+      caught,
       skill: this.measureSkill(),
       ...(this.hunters && { hunters: this.finishHunters(this.hunters) }),
     });
     // A fresh stream per generation, so a checkpoint needs no generator state.
     const rng = new Rng(deriveSeed(this.settings.seed, 'breed', this.generation));
-    this.population = breed(this.population, eaten, this.evolution, rng);
+    this.population = breed(this.population, fitness, this.evolution, rng);
     this.generation++;
     this.begin();
   }
 
   private measureSkill(): Skill | null {
-    if (this.generation !== 1 && this.generation % SKILL_EVERY !== 0) return null;
+    if (this.generation !== 1 && this.generation % this.evolution.skillEvery !== 0) return null;
+    const { hidden } = this.evolution;
     return {
-      alone: testBrains(this.population.brains),
-      hunted: testBrains(this.population.brains, TEST_PREDATORS),
+      alone: testBrains(this.population.brains, { hidden }).food,
+      hunted: testBrains(this.population.brains, { predators: TEST_PREDATORS, hidden }).food,
       ...(this.hunters && { hunters: testHunterBrains(this.hunters.brains) }),
     };
   }
@@ -398,6 +446,7 @@ export class Evolution {
       population: this.population,
       hunters: this.hunters,
       history: [...this.history],
+      ...(this.toll && { toll: this.toll }),
     };
   }
 }

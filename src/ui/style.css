@@ -145,6 +145,7 @@ dl div {
 }
 dl .wide { grid-column: 1 / -1; }
 dd { margin: 0; font-weight: 700; font-variant-numeric: lining-nums tabular-nums; }
+#sample { margin-top: 0.6rem; }
 .status { min-height: 1.4em; margin: 0.5rem 0 0; color: var(--magenta); font-weight: 700; }
 
 .brain-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; }

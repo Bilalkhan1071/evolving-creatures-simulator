@@ -14,7 +14,10 @@ import { HUNTER_TEST, testBrains, testHunters, TEST_PREDATORS } from '../src/sim
 import { BRAIN_SIZE, clones, handWiredBrain, HIDDEN, randomBrains } from '../src/sim/thinker.ts';
 
 const small = (): Evolution =>
-  Evolution.start({ ...DEFAULT_SETTINGS, creatures: 20, predators: 2 }, { ...DEFAULT_EVOLUTION, seconds: 5 });
+  Evolution.start(
+    { ...DEFAULT_SETTINGS, creatures: 10, predators: 2 },
+    { ...DEFAULT_EVOLUTION, population: 20, seconds: 5 },
+  );
 
 describe('selection', () => {
   it('ranks by fitness and keeps ties in order', () => {
@@ -96,7 +99,7 @@ describe('breeding', () => {
     const wild = breed(parents, fitness, { ...DEFAULT_EVOLUTION, speedMutation: 500 }, new Rng(7));
     for (const v of wild.topSpeeds) {
       expect(v).toBeGreaterThanOrEqual(BODY.minTopSpeed);
-      expect(v).toBeLessThanOrEqual(BODY.maxTopSpeed);
+      expect(v).toBeLessThanOrEqual(BODY.topSpeedLimit);
     }
   });
 
@@ -115,10 +118,10 @@ describe('a run', () => {
   it('is repeatable, and moves to a new world each generation', () => {
     const a = small();
     const b = small();
-    const firstWorld = a.world.settings.seed;
+    const firstWorld = a.shown.world.settings.seed;
     for (let g = 0; g < 2; g++) expect(a.runGeneration()).toEqual(b.runGeneration());
     expect(a.population).toEqual(b.population);
-    expect(a.world.settings.seed).not.toBe(firstWorld);
+    expect(a.shown.world.settings.seed).not.toBe(firstWorld);
   }, 30_000);
 
   it('continues exactly after saving and loading', () => {
@@ -128,6 +131,31 @@ describe('a run', () => {
     for (let g = 0; g < 2; g++) expect(restored.runGeneration()).toEqual(original.runGeneration());
     expect(restored.population).toEqual(original.population);
     expect(restored.history).toEqual(original.history);
+  }, 30_000);
+
+  it('puts every creature in exactly one world', () => {
+    const run = small();
+    const seen = new Set<number>();
+    expect(run.shown.members).toContain(0);
+    expect(run.shown.members).toHaveLength(10);
+    run.shown.members.forEach((i) => seen.add(i));
+    expect(seen.size).toBe(10);
+    expect(() =>
+      Evolution.start({ ...DEFAULT_SETTINGS, creatures: 7 }, { ...DEFAULT_EVOLUTION, population: 20 }),
+    ).toThrow('divide evenly');
+  });
+
+  it('supports other brain sizes, including in saved files', () => {
+    const run = Evolution.start(
+      { ...DEFAULT_SETTINGS, creatures: 10 },
+      { ...DEFAULT_EVOLUTION, population: 20, seconds: 2, hidden: 5, skillEvery: 100 },
+    );
+    run.runGeneration();
+    const restored = new Evolution(loadRun(saveRun(run.checkpoint())));
+    run.runGeneration();
+    restored.runGeneration();
+    expect(restored.population).toEqual(run.population);
+    expect(run.population.brains).toHaveLength(20 * (5 * 24 + 2 * 6));
   }, 30_000);
 
   it('refuses files it cannot trust', () => {
@@ -144,8 +172,8 @@ describe('a run', () => {
 describe('hunters that learn', () => {
   const start = (hunters = 8): Evolution =>
     Evolution.start(
-      { ...DEFAULT_SETTINGS, creatures: 20, predators: 2 },
-      { ...DEFAULT_EVOLUTION, seconds: 5, hunters },
+      { ...DEFAULT_SETTINGS, creatures: 10, predators: 2 },
+      { ...DEFAULT_EVOLUTION, population: 20, seconds: 5, hunters },
     );
 
   it('breeds new hunters, but never changes their bodies', () => {
@@ -162,8 +190,8 @@ describe('hunters that learn', () => {
     const learning = start();
     const scripted = start(0);
     expect(learning.population).toEqual(scripted.population);
-    expect(learning.world.settings).toEqual(scripted.world.settings);
-    expect(learning.world.fingerprint()).toBe(scripted.world.fingerprint());
+    expect(learning.shown.world.settings).toEqual(scripted.shown.world.settings);
+    expect(learning.shown.world.fingerprint()).toBe(scripted.shown.world.fingerprint());
   });
 
   it('continues exactly after saving and loading', () => {
@@ -187,14 +215,29 @@ describe('hunters that learn', () => {
   }, 30_000);
 });
 
+describe('the random-death control', () => {
+  const settings = { ...DEFAULT_SETTINGS, creatures: 10 };
+  const evolution = { ...DEFAULT_EVOLUTION, population: 20, seconds: 8, skillEvery: 100 };
+
+  it('kills as many, at the same moments, as the run it copies', () => {
+    const scripted = Evolution.start({ ...settings, predators: 3 }, evolution);
+    const model = [scripted.runGeneration(), scripted.runGeneration()];
+    expect(model[0]!.caught).toBeGreaterThan(0);
+    const control = Evolution.start(settings, evolution, scripted.catches);
+    const copy = [control.runGeneration(), control.runGeneration()];
+    expect(copy.map((r) => r.caught)).toEqual(model.map((r) => r.caught));
+    expect(control.catches).toEqual(scripted.catches);
+  }, 30_000);
+});
+
 describe('reference lines on the progress chart', () => {
   it('match what the baselines really score', () => {
     const hand = clones(handWiredBrain(), 150);
     const random = randomBrains(0, 150);
-    expect(testBrains(hand)).toBeCloseTo(HAND_WIRED.alone, 1);
-    expect(testBrains(hand, TEST_PREDATORS)).toBeCloseTo(HAND_WIRED.hunted, 1);
-    expect(testBrains(random)).toBeCloseTo(RANDOM.alone, 1);
-    expect(testBrains(random, TEST_PREDATORS)).toBeCloseTo(RANDOM.hunted, 1);
+    expect(testBrains(hand).food).toBeCloseTo(HAND_WIRED.alone, 1);
+    expect(testBrains(hand, { predators: TEST_PREDATORS }).food).toBeCloseTo(HAND_WIRED.hunted, 1);
+    expect(testBrains(random).food).toBeCloseTo(RANDOM.alone, 1);
+    expect(testBrains(random, { predators: TEST_PREDATORS }).food).toBeCloseTo(RANDOM.hunted, 1);
     expect(testHunters((_, seed) => new Chaser(seed, HUNTER_TEST.hunters))).toBeCloseTo(HUNTER.scripted, 1);
   }, 30_000);
 });

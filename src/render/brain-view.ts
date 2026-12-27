@@ -2,6 +2,7 @@ import {
   ENERGY_AT,
   FOOD_AT,
   HUNTER_SPEED_AT,
+  HUNTER_STAMINA_AT,
   HUNTER_WALL_AT,
   PREDATOR_AT,
   PREY_AT,
@@ -29,6 +30,7 @@ const GROUPS: Record<Inspection['kind'], [string, number, number][]> = {
     ['Prey', PREY_AT, RAYS],
     ['Walls', HUNTER_WALL_AT, RAYS],
     ['Speed', HUNTER_SPEED_AT, 1],
+    ['Stamina', HUNTER_STAMINA_AT, 1],
   ],
 };
 /** Outputs smaller than this are too gentle to call a turn or a change of speed. */
@@ -99,7 +101,11 @@ export class BrainView {
     ctx.textBaseline = 'middle';
     ctx.textAlign = 'right';
     ctx.font = `400 14px ${FONT}`;
-    for (const [label, first, count] of groups) ctx.fillText(label, inX - 10, inY(first + (count - 1) / 2));
+    groups.forEach(([label, first, count], g) => {
+      // The last two are single inputs close together. Nudge their labels apart.
+      const nudge = g === groups.length - 2 ? -3 : g === groups.length - 1 ? 3 : 0;
+      ctx.fillText(label, inX - 10, inY(first + (count - 1) / 2) + nudge);
+    });
     ctx.textAlign = 'left';
     ctx.font = `700 14px ${FONT}`;
     ctx.fillText(turnWord(outputs[0]!), outX + 15, outY(0));

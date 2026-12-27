@@ -24,9 +24,9 @@ interface ChartSpec {
 }
 
 /** Scores measured once with `npm run evolve`. Tests check that they still hold. */
-export const HAND_WIRED = { alone: 30.9, hunted: 19.1 };
-export const HUNTER = { scripted: 2.0 };
-export const RANDOM = { alone: 1.6, hunted: 0.9 };
+export const HAND_WIRED = { alone: 42.8, hunted: 26.6 };
+export const HUNTER = { scripted: 1.0 };
+export const RANDOM = { alone: 1.3, hunted: 0.9 };
 
 const CHARTS: ChartSpec[] = [
   {
@@ -36,7 +36,7 @@ const CHARTS: ChartSpec[] = [
       { value: HAND_WIRED.alone, label: 'wired by hand' },
       { value: RANDOM.alone, label: 'random' },
     ],
-    atLeast: 36,
+    atLeast: 50,
     read: (r) => `${r.skill?.alone.toFixed(1)} food`,
   },
   {
@@ -47,7 +47,7 @@ const CHARTS: ChartSpec[] = [
       { value: RANDOM.hunted, label: 'random' },
     ],
     // The same scale as the chart beside it, so the two can be compared by eye.
-    atLeast: 36,
+    atLeast: 50,
     read: (r) => `${r.skill?.hunted.toFixed(1)} food`,
   },
   {
@@ -55,7 +55,7 @@ const CHARTS: ChartSpec[] = [
     hunters: true,
     value: (r) => r.skill?.hunters ?? null,
     references: [{ value: HUNTER.scripted, label: 'scripted' }],
-    atLeast: 2.4,
+    atLeast: 1.5,
     read: (r) => `${r.skill?.hunters?.toFixed(1)} catches`,
   },
   {
@@ -173,7 +173,7 @@ export class ProgressCharts {
       spec.atLeast,
       ...measured.map((r) => (spec.range ? spec.range(r)[1] : valueOf(r))),
     );
-    const step = [1, 2, 5, 10, 20, 50, 100, 200].find((s) => highest / s <= 4) ?? 500;
+    const step = [0.5, 1, 2, 5, 10, 20, 50, 100, 200].find((s) => highest / s <= 4) ?? 500;
     const top = Math.max(highest, step);
     const x = (generation: number): number =>
       PAD.left + ((generation - 1) / (this.span - 1)) * (width - PAD.left - PAD.right);
